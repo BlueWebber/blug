@@ -60,7 +60,7 @@
   height: 3rem;
   justify-content: center;
   align-items: center;
-  animation: logo-text-appear 2s forwards ease-in-out;
+  animation: logo-text-appear var(--entry-animation-time) forwards ease-in-out;
 
   & > * {
     font-size: 2.5rem;
@@ -83,7 +83,7 @@
     height: 100%;
     display: flex;
     flex-direction: column;
-    animation: logo-spread 2s forwards ease-in-out;
+    animation: logo-spread var(--entry-animation-time) forwards ease-in-out;
         
     & > * {
       width: 125%;
@@ -100,23 +100,23 @@
       height: 100%;
       width: 50%;
       margin-left: 15%;
-      animation: logo-rotate-top 2s forwards ease-in-out;
+      animation: logo-rotate-top var(--entry-animation-time) forwards ease-in-out;
     }
   }
 
   & #left, & #right {
     gap: 1rem;
     & > * {
-      animation: logo-rotate-top 2s forwards ease-in-out;
+      animation: logo-rotate-top var(--entry-animation-time) forwards ease-in-out;
     }
     & :nth-child(odd) {
-      animation: logo-rotate-bottom 2s forwards ease-in-out;
+      animation: logo-rotate-bottom var(--entry-animation-time) forwards ease-in-out;
     }
   }
 
   & #right {
     scale: -1 1;
-    animation: logo-widen 2s forwards ease-in-out;
+    animation: logo-widen var(--entry-animation-time) forwards ease-in-out;
   }
 }
 

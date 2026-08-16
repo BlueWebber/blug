@@ -1,5 +1,12 @@
 extends ../../global/index.pug
 
+block append head
+  link(rel="stylesheet", href="/login/css/index.css")
+
 block append content
-  label
-    | Login
+  div(id="login-form")
+    form(action="none")
+      input(name="username" placeholder="Username..." autofocus=true)
+      input(name="password" type="password" placeholder="Password...")
+      button
+        | Login

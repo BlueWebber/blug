@@ -1,5 +1,27 @@
 extends ../../global/index.pug
 
+block append head
+  link(rel="stylesheet", href="/contact/css/index.css")
+
 block append content
-  label
-    | Contact
+  div(id="container")
+    h1 
+      | Contacts 
+    p 
+      | Personal Email: 
+      a(href="mailto:cfbuddy124@gmail.com") 
+        | cfbuddy124@gmail.com
+    p
+      | Work Email: 
+      a(href="mailto:boodycloud@icloud.com")
+        | boodycloud@icloud.com
+    p 
+      | Support Email: 
+      a(href="mailto:boodyboody202@hotmail.com")
+        | boodyboody202@hotmail.com
+    p 
+      | Academic Email: 
+      a(href="mailto:ug_31202210@ics.tanta.edu.eg") 
+        | ug_31202210@ics.tanta.edu.eg
+    p
+      | Old Work Email (Archival Only): boodyh402@gmail.com

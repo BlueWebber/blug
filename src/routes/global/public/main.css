@@ -42,6 +42,9 @@
     --logo-shadow: #0000FF;
     --nav-toggle: #4188ff30;
     --nav-toggle-hover: #4188ff70;
+    --button-background: #5C5CFF;
+    --button-shadow: #ffffff80;
+    --entry-animation-time: 2s;
 }
 
 html, body {
@@ -68,8 +71,57 @@ a {
         text-decoration: underline;
     }
 
+    &:hover {
+        cursor: pointer;
+    }
+
     &[aria-current="page"] {
         pointer-events: none;
+    }
+
+    &[aria-current="page"] {
+        pointer-events: none;
+    }
+}
+
+p {
+    margin: 0;
+}
+
+input {
+    font-family: 'Inter';
+    outline: none;
+    border: 2px solid var(--logo-shadow);
+    font-size: 1rem;
+    border-radius: 5px;
+    line-height: 2rem;
+    padding: 0.5rem;
+    transition: 0.15s ease-in;
+    &:hover, &:focus {
+        box-shadow: 0px 0px 10px var(--logo-shadow);
+        border: 2px solid var(--logo);
+        transform: scale(1.05);
+    }
+}
+
+button {
+    border: 2px solid var(--text);
+    background-color: var(--button-background);
+    color: var(--text);
+    border-radius: 5px;
+    font-family: 'Inter';
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    outline: none;
+    transition: 0.15s ease-in;
+    &:hover {
+        cursor: pointer;
+        box-shadow: 0px 0px 10px var(--button-shadow);
+        border: 2px solid var(--logo-shadow);
+        transform: scale(1.05);
     }
 }
 
@@ -89,7 +141,7 @@ nav {
     justify-content: space-around;
     align-items: center;
     border-bottom: 1px solid var(--logo-shadow);
-    animation: shadow-in 2s forwards ease-in-out;
+    animation: shadow-in var(--entry-animation-time) forwards ease-in-out;
     position: relative;
 
     & > #nav-links {
@@ -132,9 +184,11 @@ nav {
 }
 
 main {
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0.5rem;
     top: 5.5rem;
     background: transparent;
-    height: 100%;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -143,10 +197,10 @@ main {
     margin: 1rem;
     position: absolute;
     width: calc(100% - 2rem);
-    height: calc(100% - 8.5rem);
+    height: calc(100% - 10rem);
     border-radius: 15px;
     border: 1px solid var(--logo);
-    animation: shadow-in 2s forwards ease-in-out, blur-in 2s forwards ease-in-out;
+    animation: shadow-in var(--entry-animation-time) forwards ease-in-out, blur-in var(--entry-animation-time) forwards ease-in-out;
 }
 
 @media (max-width: 60rem) {
@@ -193,7 +247,6 @@ main {
     main {
         margin: 0.5rem;
         top: 7.5rem;
-        height: calc(100% - 10rem);
         width: calc(100% - 1rem);
     }
 }
@@ -206,7 +259,7 @@ footer {
     text-align: center;
     align-items: center;
     justify-content: center;
-    margin-bottom: 0.2rem;
+    margin-bottom: 0.5rem;
 }
 
 #background-image {
@@ -217,5 +270,5 @@ footer {
     width: 50vw;
     max-height: 50vh;
     object-fit: contain;
-    animation: drop-shadow-in 2s forwards ease-in-out;
+    animation: drop-shadow-in var(--entry-animation-time) forwards ease-in-out;
 }
