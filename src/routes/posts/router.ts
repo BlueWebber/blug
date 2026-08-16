@@ -14,7 +14,7 @@ postsRouter.use('/js', expressStatic(js));
 postsRouter.use('/css', expressStatic(css));
 
 postsRouter.get('/', (req, res) => {
-  return res.send(renderFile(pathJoin(html, 'index.pug'), {title: "Home"}));
+  return res.send(renderFile(pathJoin(html, 'index.pug'), {title: "Posts"}));
 });
 
 export { postsRouter as default };

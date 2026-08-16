@@ -3,6 +3,11 @@ import { join as pathJoin } from 'path';
 import pug from 'pug';
 
 import postsRouter from './routes/posts/router.ts';
+import loginRouter from './routes/login/router.ts';
+import registerRouter from './routes/register/router.ts';
+import contactRouter from './routes/contact/router.ts';
+import aboutRouter from './routes/about/router.ts';
+import homeRouter from './routes/home/router.ts';
 
 const __dirname = import.meta.dirname;
 const globalDir = pathJoin(__dirname, 'routes', 'global');
@@ -11,8 +16,12 @@ const template = pathJoin(globalDir, 'index.pug');
 
 const indexRouter = Router();
 
+indexRouter.use('/', homeRouter);
 indexRouter.use('/public', expressStatic(publicDir));
 indexRouter.use('/posts', postsRouter);
+indexRouter.use('/login', loginRouter);
+indexRouter.use('/register', registerRouter);
+indexRouter.use('/contact', contactRouter);
+indexRouter.use('/about-blug', aboutRouter);
 
-indexRouter.get("/", (req, res) => res.send(pug.renderFile(template, {title: "Home"})));
 export default indexRouter;
