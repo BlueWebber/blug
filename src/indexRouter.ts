@@ -8,6 +8,7 @@ import registerRouter from './routes/register/router.ts';
 import contactRouter from './routes/contact/router.ts';
 import aboutRouter from './routes/about/router.ts';
 import homeRouter from './routes/home/router.ts';
+import adminRouter from './routes/adminPanel/router.ts';
 
 const __dirname = import.meta.dirname;
 const globalDir = pathJoin(__dirname, 'routes', 'global');
@@ -23,5 +24,6 @@ indexRouter.use('/login', loginRouter);
 indexRouter.use('/register', registerRouter);
 indexRouter.use('/contact', contactRouter);
 indexRouter.use('/about-blug', aboutRouter);
+indexRouter.use('/admin', adminRouter);
 
 export default indexRouter;
