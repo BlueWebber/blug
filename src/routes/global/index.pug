@@ -1,0 +1,41 @@
+doctype html
+html(lang="en")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport", content="width=device-width, initial-scale=1.0")
+        link(rel="stylesheet", href="/public/main.css")
+        link(rel="stylesheet", href="/public/logo.css")
+        link(rel="preconnect", href="https://fonts.googleapis.com")
+        link(rel="preconnect", href="https://fonts.gstatic.com", crossorigin)
+        link(href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap", rel="stylesheet")
+        script(src="/public/main.js", type="module", defer=true)
+        title
+            ="Blug: " + title
+    body
+        nav
+            button(id="nav-toggle")
+                | ☰
+            div(id="logo-container")
+                div(id="logo-text")
+                    label lug
+                div(id="logo")
+                    div(id="left")
+                        div
+                        div
+                    div(id="center")
+                        div
+                    div(id="right")
+                        div
+                        div
+            div(id="nav-links")
+                a(href="/") Home
+                a(href="/posts") Posts
+                a(href="/about-blug") About Blug
+                a(href="/register") Register
+                a(href="/login") Login
+                a(href="/contact") Contact
+        img(id="background-image" src="/public/sapphire.png")
+        main
+            block content
+        footer 
+            | Made with 💗 by BlueWebber

@@ -1,0 +1,221 @@
+@keyframes shadow-in {
+  from {
+    box-shadow: 0px 0px 0px var(--logo-shadow);
+  }
+  to {
+    box-shadow: 0px 0px 20px var(--logo-shadow);
+  }
+}
+
+@keyframes drop-shadow-in {
+  from {
+    filter: drop-shadow(1px 1px 0px var(--logo-shadow));
+  }
+  to {
+    filter: drop-shadow(1px 1px 20px var(--logo-shadow));
+  }
+}
+
+@keyframes blur-in {
+  from {
+    backdrop-filter: blur(0px);
+    background-color: #00000000;
+  }
+  to {
+    backdrop-filter: blur(10px);
+    background-color: #00000070;
+  }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --nav: #252530;
+    --nav-hover: #353545;
+    --text: #ffffff;
+    --background: #101010;
+    --url: #649eff;
+    --url-visited: #528AAE;
+    --logo: #4188ff;
+    --logo-shadow: #0000FF;
+    --nav-toggle: #4188ff30;
+    --nav-toggle-hover: #4188ff70;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    color: var(--text);
+    font-family: Inter;
+    font-size: 16px;
+}
+
+a {
+    font-family: Inter;
+    text-decoration: none;
+    color: var(--url);
+
+    &:visited {
+        color: var(--url-visited);
+    }
+
+    &:hover, &[aria-current="page"] {
+        color: var(--text);
+        text-decoration: underline;
+    }
+
+    &[aria-current="page"] {
+        pointer-events: none;
+    }
+}
+
+
+body {
+    background-color: var(--background);
+}
+
+nav {
+    z-index: 2;
+    position: absolute;
+    width: 100%;
+    height: 5.5rem;
+    background-color: var(--nav);
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    border-bottom: 1px solid var(--logo-shadow);
+    animation: shadow-in 2s forwards ease-in-out;
+    position: relative;
+
+    & > #nav-links {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-around;
+        font-size: 1.5rem;
+        margin-left: 2rem;
+        overflow: hidden;
+        transition: height 0.5s ease-in-out;
+    }
+}
+
+#nav-toggle {
+    display: none;
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    border-radius: 50%;
+    background-color: var(--nav-toggle);
+    color: var(--logo);
+    box-shadow: 0px 0px 5px var(--logo-shadow);
+    border: 1px solid var(--logo-shadow);
+    width: 2rem;
+    height: 2rem;
+    font-size: 1rem;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s ease-in;
+
+    &:hover {
+        cursor: pointer;
+        transform: rotate(90deg);
+        font-size: 1.5rem;
+        width: 2.5rem;
+        height: 2.5rem;
+        background-color: var(--nav-toggle-hover);
+    }
+}
+
+main {
+    top: 5.5rem;
+    background: transparent;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin: 1rem;
+    position: absolute;
+    width: calc(100% - 2rem);
+    height: calc(100% - 8.5rem);
+    border-radius: 15px;
+    border: 1px solid var(--logo);
+    animation: shadow-in 2s forwards ease-in-out, blur-in 2s forwards ease-in-out;
+}
+
+@media (max-width: 60rem) {
+    nav {
+        flex-direction: column;
+        height: fit-content;
+        padding: 2rem 0rem;
+        justify-content: center;
+        gap: 2rem;
+
+         & > #nav-links {
+            flex-direction: column;
+            justify-content: stretch;
+            height: 0.1rem;
+            margin-left: 0;
+
+            & > a {
+                border-top: 2px solid var(--logo);
+                padding: 1rem;
+                text-align: center;
+                &:hover, &[aria-current="page"] {
+                    box-shadow: inset 0px 0px 30px var(--logo);
+                    color: var(--text);
+                    text-decoration: none;
+                }
+            }
+
+            & > :nth-child(1) {
+                border-top: none;
+                margin-top: 2rem;
+            }
+        }
+    }
+
+    #nav-toggle {
+        display: flex;
+    }
+
+    .nav-visible {
+        height: calc(100vh - 15rem) !important;
+        text-shadow: 0px 5px 20px var(--logo-shadow);
+    }
+
+    main {
+        margin: 0.5rem;
+        top: 7.5rem;
+        height: calc(100% - 10rem);
+        width: calc(100% - 1rem);
+    }
+}
+
+footer {
+    display: flex;
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.2rem;
+}
+
+#background-image {
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 50vw;
+    max-height: 50vh;
+    object-fit: contain;
+    animation: drop-shadow-in 2s forwards ease-in-out;
+}

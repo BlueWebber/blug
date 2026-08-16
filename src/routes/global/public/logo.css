@@ -1,0 +1,127 @@
+@keyframes logo-widen {
+  from {
+    width: 20%;
+  }
+  to {
+    width: 33%;
+  }
+}
+
+@keyframes logo-spread {
+  from {
+    margin-left: 0rem;
+    margin-right: 0rem;
+  }
+
+  to {
+    margin-left: 1rem;
+    margin-right: 1rem;
+  }
+}
+
+@keyframes logo-rotate-top {
+  from {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(45deg);
+  }
+}
+
+@keyframes logo-rotate-bottom {
+  from {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(-45deg);
+  }
+}
+
+@keyframes logo-text-appear {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(10rem);
+  }
+}
+
+#logo-container {
+  display: flex;
+  flex-direction: row;
+  position: relative;
+  width: 15rem;
+
+#logo-text {
+  position: absolute;
+  z-index: 0;
+  display: flex;
+  flex-direction: row;
+  height: 3rem;
+  justify-content: center;
+  align-items: center;
+  animation: logo-text-appear 2s forwards ease-in-out;
+
+  & > * {
+    font-size: 2.5rem;
+    color: var(--logo);
+    text-shadow: 0px 0px 10px var(--logo-shadow);
+  } 
+}
+}
+
+#logo {
+  z-index: 1;
+  width: 10rem;
+  height: 3rem;
+  background-color: var(--nav);
+  display: flex;
+  flex-direction: row;
+
+  & > * {
+    width: 20%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    animation: logo-spread 2s forwards ease-in-out;
+        
+    & > * {
+      width: 125%;
+      height: 50%;
+      background-color: var(--logo);
+      box-shadow: 0px 0px 10px var(--logo-shadow);
+      transform: rotate(45deg);
+      border-radius: 15px;
+    }
+  }
+
+  & #center {
+    & > * {
+      height: 100%;
+      width: 50%;
+      margin-left: 15%;
+      animation: logo-rotate-top 2s forwards ease-in-out;
+    }
+  }
+
+  & #left, & #right {
+    gap: 1rem;
+    & > * {
+      animation: logo-rotate-top 2s forwards ease-in-out;
+    }
+    & :nth-child(odd) {
+      animation: logo-rotate-bottom 2s forwards ease-in-out;
+    }
+  }
+
+  & #right {
+    scale: -1 1;
+    animation: logo-widen 2s forwards ease-in-out;
+  }
+}
+
+@media (max-width: 60rem) {
+    #logo-container {
+        height: 1rem;
+    }
+}
