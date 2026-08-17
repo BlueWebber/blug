@@ -1,0 +1,12 @@
+extends ../../global/index.pug
+
+block append head
+  link(rel="stylesheet", href="/posts/css/post.css")
+
+block append content
+  div(id="post")
+    img(src= post.imgUrl alt= post.imgAlt)
+    h1= post.title
+    hr
+    | !{post.body}
+    canvas(id="gutter")

@@ -1,5 +1,15 @@
 extends ../../global/index.pug
 
+block append head
+  link(rel="stylesheet", href="/posts/css/index.css")
+
 block append content
-  label
-    | Posts
+  div(id="posts")
+    h1 Posts
+    each post in posts
+      div
+        a(href= "/posts/" + post.id)
+          label= post.title
+          p= post.excerpt
+          img(src= post.imgUrl alt= post.imgAlt)
+    canvas(id="gutter")
