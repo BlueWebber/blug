@@ -1,0 +1,11 @@
+extends ../../global/index.pug
+
+block append head
+  link(rel="stylesheet", href="/error/css/index.css")
+
+block append content
+  div(id="container")
+    h1 
+      ="Error: " + err.code
+    h3 
+      =err.desc

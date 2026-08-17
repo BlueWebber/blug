@@ -191,6 +191,8 @@ nav {
 }
 
 main {
+    scrollbar-width: thin;
+    scrollbar-color: var(--button-background) #00000000;
     overflow-y: auto;
     overflow-x: hidden;
     padding: 0.5rem;
