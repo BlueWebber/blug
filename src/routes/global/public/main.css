@@ -227,6 +227,7 @@ main {
             & > a {
                 border-top: 2px solid var(--logo);
                 border-radius: 15px;
+                margin: 0rem 1rem;
                 padding: 1rem;
                 text-align: center;
                 &:hover, &[aria-current="page"] {
