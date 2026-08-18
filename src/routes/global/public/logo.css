@@ -47,12 +47,13 @@
 }
 
 #logo-container {
+  margin-left: 1rem;
   display: flex;
   flex-direction: row;
   position: relative;
   width: 15rem;
 
-#logo-text {
+  #logo-text {
   position: absolute;
   z-index: 0;
   display: flex;
@@ -62,12 +63,12 @@
   align-items: center;
   animation: logo-text-appear var(--entry-animation-time) forwards ease-in-out;
 
-  & > * {
-    font-size: 2.5rem;
-    color: var(--logo);
-    text-shadow: 0px 0px 10px var(--logo-shadow);
-  } 
-}
+    & > * {
+      font-size: 2.5rem;
+      color: var(--logo);
+      text-shadow: 0px 0px 10px var(--logo-shadow);
+    } 
+  }
 }
 
 #logo {
@@ -123,5 +124,6 @@
 @media (max-width: 60rem) {
     #logo-container {
         height: 1rem;
+        margin-left: 0;
     }
 }

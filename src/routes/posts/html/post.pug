@@ -1,12 +1,27 @@
 extends ../../global/index.pug
 
 block append head
+  link(rel="stylesheet", href="/posts/css/shared.css")
   link(rel="stylesheet", href="/posts/css/post.css")
 
 block append content
   div(id="post")
+    span(class="comment-count")
+      =post.commentCount + " 💬"
     img(src= post.imgUrl alt= post.imgAlt)
     h1= post.title
     hr
     | !{post.body}
+    hr
+    div(class="reactions")
+          each reaction in post.reactions 
+            if (reaction.isOwn) 
+              span(class="own-reaction")
+                =reaction.emoji + " " +  reaction.count
+            else 
+              span
+                =reaction.emoji + " " +  reaction.count
+    hr
+    h2
+      | Comments
     canvas(id="gutter")

@@ -156,18 +156,16 @@ nav {
         flex-direction: row;
         justify-content: space-around;
         font-size: 1.5rem;
-        margin-left: 2rem;
+        margin-left: 5rem;
+        margin-right: 3rem;
         overflow: hidden;
         transition: height 0.5s ease-in-out;
         text-shadow: 0px 0px 5px var(--button-background);
     }
 }
 
-#nav-toggle {
-    display: none;
+#nav-toggle, #notif-toggle {
     position: absolute;
-    top: 1rem;
-    left: 1rem;
     border-radius: 50%;
     background-color: var(--nav-toggle);
     color: var(--logo);
@@ -182,12 +180,26 @@ nav {
 
     &:hover {
         cursor: pointer;
-        transform: rotate(90deg);
-        font-size: 1.5rem;
         width: 2.5rem;
         height: 2.5rem;
         background-color: var(--nav-toggle-hover);
     }
+}
+
+#nav-toggle {
+    display: none;
+    top: 1rem;
+    left: 1rem;
+
+    &:hover {
+        transform: rotate(90deg);
+        font-size: 1.5rem;
+    }
+}
+
+#notif-toggle {
+    top: 1rem;
+    right: 1rem;
 }
 
 main {
@@ -225,9 +237,10 @@ main {
             justify-content: stretch;
             height: 0.1rem;
             margin-left: 0;
+            margin-right: 0;
 
             & > a {
-                border-top: 2px solid var(--logo);
+                border-top: 4px solid var(--logo);
                 border-radius: 15px;
                 margin: 0rem 1rem;
                 padding: 1rem;

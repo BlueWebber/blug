@@ -1,6 +1,7 @@
 extends ../../global/index.pug
 
 block append head
+  link(rel="stylesheet", href="/posts/css/shared.css")
   link(rel="stylesheet", href="/posts/css/index.css")
 
 block append content
@@ -8,8 +9,18 @@ block append content
     h1 Posts
     each post in posts
       div
+        span(class="comment-count")
+            =post.commentCount + " 💬"
         a(href= "/posts/" + post.id)
           label= post.title
           p= post.excerpt
           img(src= post.imgUrl alt= post.imgAlt)
+        div(class="reactions")
+          each reaction in post.reactions 
+            if (reaction.isOwn) 
+              span(class="own-reaction")
+                =reaction.emoji + " " +  reaction.count
+            else 
+              span
+                =reaction.emoji + " " +  reaction.count
     canvas(id="gutter")

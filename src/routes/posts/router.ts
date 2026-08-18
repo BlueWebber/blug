@@ -1,10 +1,18 @@
+type reaction = {
+  emoji: string;
+  count: number;
+  isOwn?: boolean;
+};
+
 type post = {
   title: string;
   excerpt: string;
   body: string;
   imgUrl: string;
   imgAlt: string;
+  commentCount: number;
   id: string;
+  reactions?: reaction[];
 };
 
 const postExample: post = {
@@ -13,7 +21,19 @@ const postExample: post = {
     body: "<h2>lorem ipsum</h2> <p>lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsumlorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum </p> <p>lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum</p>",
     imgUrl: "/public/sapphire.png",
     imgAlt: "hello hello",
-    id: "123"
+    id: "123",
+    commentCount: 1,
+    reactions: [
+      {emoji: "💗", count: 1},
+      {emoji: "💗", count: 1},
+      {emoji: "💗", count: 1},
+      {emoji: "💗", count: 1},
+      {emoji: "💗", count: 1},
+      {emoji: "💗", count: 1},
+      {emoji: "💗", count: 1},
+      {emoji: "💗", count: 1},
+      {emoji: "😀", count: 3, isOwn: true}
+    ]
   };
 
 const posts: post[] = Array(10).fill(postExample);

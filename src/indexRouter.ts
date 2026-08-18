@@ -25,7 +25,7 @@ indexRouter.use('/register', registerRouter);
 indexRouter.use('/contact', contactRouter);
 indexRouter.use('/about-blug', aboutRouter);
 indexRouter.use('/admin', adminRouter);
-
+/*
 indexRouter.use((req, res, next) => {
   return res.status(404).send(renderFile(pathJoin(errorDir, 'html', 'index.pug'), {title: "404", err: {code: "404", desc: "Sorry, this page doesn't exist!"}}));
 });
@@ -34,5 +34,5 @@ indexRouter.use((req, res, next) => {
 indexRouter.use((err, req, res, next) => {
   return res.status(500).send(renderFile(pathJoin(errorDir, 'html', 'index.pug'), {title: "500", err: {code: "500", desc: "Sorry, technical difficulties!"}}));
 });
-
+*/
 export default indexRouter;
