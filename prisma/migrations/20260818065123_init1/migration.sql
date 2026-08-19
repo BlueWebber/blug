@@ -1,0 +1,10 @@
+-- DropForeignKey
+ALTER TABLE "User" DROP CONSTRAINT "User_pfpId_fkey";
+
+-- AlterTable
+ALTER TABLE "User" ALTER COLUMN "verificationCode" DROP NOT NULL,
+ALTER COLUMN "state" SET DEFAULT 'VERIFICATION',
+ALTER COLUMN "pfpId" DROP NOT NULL;
+
+-- AddForeignKey
+ALTER TABLE "User" ADD CONSTRAINT "User_pfpId_fkey" FOREIGN KEY ("pfpId") REFERENCES "Media"("id") ON DELETE SET NULL ON UPDATE CASCADE;

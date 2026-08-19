@@ -7,16 +7,29 @@
   "type": "module",
   "main": "build/index.js",
   "scripts": {
-    "buildAndRunWindows": "npx tsc && npx copyfiles -u 1 \"src/**/*.html\" \"src/**/*.css\" \"src/**/*.pug\" \"src/**/*.png\" \"src/**/*.svg\" \"src/**/*.jpg\" build && node ./build/index.js"
+    "buildAndRunWindows": "npx tsc && npx copyfiles -u 1 \"src/**/*.html\" \"src/**/*.html\" \"*.env\" \"src/**/*.css\" \"src/**/*.pug\" \"src/**/*.png\" \"src/**/*.svg\" \"src/**/*.jpg\" build/src && node ./build/src/index.js"
   },
   "dependencies": {
+    "@prisma/adapter-pg": "^7.9.1",
+    "@prisma/client": "^7.9.1",
+    "argon2": "^0.45.1",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^17.4.2",
     "express": "^5.2.1",
+    "joi": "^18.2.3",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.23.0",
     "prettier": "^3.9.6",
+    "prisma": "^7.9.1",
     "pug": "^3.0.4"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@types/argon2": "^0.14.1",
+    "@types/cookie-parser": "^1.4.10",
     "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/pg": "^8.23.1",
     "@types/pug": "^2.0.10",
     "@types/showdown": "^2.0.6",
     "copyfiles": "^2.4.1",

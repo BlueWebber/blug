@@ -1,0 +1,15 @@
+extends ../../global/index.pug
+
+block append head
+  link(rel="stylesheet", href="/login/css/index.css")
+  script(src="/admin/js/login.js", type="module", defer=true)
+
+block append content
+  div(id="login-form")
+    form(id="form-data")
+      input(name="username" placeholder="Username..." autofocus=true)
+      input(name="password" type="password" placeholder="Password...")
+      button(id="submit-btn" type="submit")
+        | Submit
+      label(id="message" class="error")
+  canvas(id="gutter")

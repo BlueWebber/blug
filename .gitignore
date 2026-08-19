@@ -2,3 +2,5 @@ env
 src/.env
 node_modules
 build
+secrets
+.env

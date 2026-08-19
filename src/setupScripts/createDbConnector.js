@@ -1,0 +1,10 @@
+// dbUser - dbUserPassword - domain - port - dbName
+// "postgresql://myuser:mypassword@localhost:5432/mydbname"
+
+import { setEnvValue } from "./envHandler.js";
+
+const args = process.argv.slice(2, process.argv.length);
+
+setEnvValue('DB_URL', `postgresql://${args[0]}:${args[1]}@${args[2]}:${args[3]}/${args[4]}`);
+
+console.log("Created DB Connector");

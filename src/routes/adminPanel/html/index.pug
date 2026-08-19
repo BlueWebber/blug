@@ -1,6 +1,9 @@
 extends ../../global/index.pug
 
+block append head
+  link(rel="stylesheet", href="/admin/index.css")
+
 block append content
-  label
-    | Contact
+  h1 Admin
+  div(id="forms")
   canvas(id="gutter")

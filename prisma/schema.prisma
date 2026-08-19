@@ -1,0 +1,115 @@
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+model Post {
+  id          String     @id @default(uuid())
+  title       String     @db.VarChar(255)
+  excerpt     String     @db.VarChar(255)
+  body        String
+  createdAt   DateTime   @default(now())
+  thumbnailId String
+  thumbnail   Media      @relation(fields: [thumbnailId], references: [id])
+  comments    Comment[]
+  reactions   Reaction[]
+}
+
+model Media {
+  id            String         @id @default(uuid())
+  alt           String         @db.VarChar(255)
+  fileDesc      String?        @db.VarChar(255)
+  fileType      String         @db.VarChar(255)
+  mimeType      String         @db.VarChar(255)
+  sizeBytes     Decimal        @db.Decimal(10, 0)
+  createdAt     DateTime       @default(now())
+  posts         Post[]
+  user          User?
+  notifications Notification[]
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum UserState {
+  NEUTRAL
+  VERIFICATION
+  CHANGEPASSWORD
+  BANNED
+}
+
+model User {
+  id               String         @id @default(uuid())
+  username         String         @db.VarChar(30) @unique
+  passwordhash     String         @db.VarChar(255)
+  email            String         @db.VarChar(255)
+  verificationCode String?        @db.VarChar(10)
+  role             Role           @default(USER)
+  state            UserState      @default(VERIFICATION)
+  createdAt        DateTime       @default(now())
+  sessionAfter     DateTime       @default(now())
+  comments         Comment[]
+  reactions        Reaction[]
+  notifications    Notification[]
+  userReactions    UserReactions[]
+  pfp              Media?         @relation(fields: [pfpId], references: [id])
+  pfpId            String?        @unique
+}
+
+model Comment {
+  id              String     @id @default(uuid())
+  user            User       @relation(fields: [userId], references: [id])
+  userId          String
+  body            String     @db.VarChar(5000)
+  createdAt       DateTime   @default(now())
+  editedAt        DateTime?  @default(now())
+  reactions       Reaction[]
+  comments        Comment[]  @relation("comments")
+  parentPost      Post       @relation(fields: [parentPostId], references: [id])
+  parentPostId    String
+  parentComment   Comment?   @relation("comments", fields: [parentCommentId], references: [id])
+  parentCommentId String?
+}
+
+enum Notif {
+  POST
+  COMMENT
+}
+
+model Notification {
+  id          String   @id @default(uuid())
+  type        Notif
+  body        String
+  url         String
+  createdAt   DateTime @default(now())
+  thumbnail   Media    @relation(fields: [thumbnailId], references: [id])
+  thumbnailId String
+  sendTo      User[]
+}
+
+model Reaction {
+  id            String          @id @default(uuid())
+  emoji         String          @db.VarChar(1)
+  count         Int             @default(1)
+  post          Post            @relation(fields: [postId], references: [id])
+  postId        String
+  comment       Comment?        @relation(fields: [commentId], references: [id])
+  commentId     String?
+  users         User[]
+  userReactions UserReactions[]
+}
+
+model UserReactions {
+  id         String   @id @default(uuid())
+  createdAt  DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id])
+  userId     String
+  reaction   Reaction @relation(fields: [reactionId], references: [id])
+  reactionId String
+}

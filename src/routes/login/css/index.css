@@ -3,10 +3,16 @@
     box-shadow: 0px 0px 20px var(--logo-shadow);
     padding: 2rem;
     border-radius: 15px;
+    width: 100%;
+    max-width: 20rem;
 
     & > form {
         display: flex;
         flex-direction: column;
         gap: 1rem;
     }
+}
+
+#message {
+    text-shadow: 0px 0px 5px var(--error);
 }
