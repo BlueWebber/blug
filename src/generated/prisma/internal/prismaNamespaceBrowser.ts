@@ -52,7 +52,6 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   Post: 'Post',
-  Media: 'Media',
   User: 'User',
   Comment: 'Comment',
   Notification: 'Notification',
@@ -82,23 +81,10 @@ export const PostScalarFieldEnum = {
   excerpt: 'excerpt',
   body: 'body',
   createdAt: 'createdAt',
-  thumbnailId: 'thumbnailId'
+  thumbnailUrl: 'thumbnailUrl'
 } as const
 
 export type PostScalarFieldEnum = (typeof PostScalarFieldEnum)[keyof typeof PostScalarFieldEnum]
-
-
-export const MediaScalarFieldEnum = {
-  id: 'id',
-  alt: 'alt',
-  fileDesc: 'fileDesc',
-  fileType: 'fileType',
-  mimeType: 'mimeType',
-  sizeBytes: 'sizeBytes',
-  createdAt: 'createdAt'
-} as const
-
-export type MediaScalarFieldEnum = (typeof MediaScalarFieldEnum)[keyof typeof MediaScalarFieldEnum]
 
 
 export const UserScalarFieldEnum = {
@@ -111,7 +97,7 @@ export const UserScalarFieldEnum = {
   state: 'state',
   createdAt: 'createdAt',
   sessionAfter: 'sessionAfter',
-  pfpId: 'pfpId'
+  pfpUrl: 'pfpUrl'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -136,7 +122,7 @@ export const NotificationScalarFieldEnum = {
   body: 'body',
   url: 'url',
   createdAt: 'createdAt',
-  thumbnailId: 'thumbnailId'
+  thumbnailUrl: 'thumbnailUrl'
 } as const
 
 export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]

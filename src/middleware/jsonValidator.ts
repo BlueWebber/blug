@@ -1,7 +1,7 @@
 import Joi from 'joi';
 import type {Request, Response, NextFunction} from "express";
 
-export const validateJson = (schema: Joi.ObjectSchema<any>) => (req: Request, res: Response, next: NextFunction) => {
+export const validateJson = (schema: Joi.ObjectSchema<any>, sendStatusOnError?: number) => (req: Request, res: Response, next: NextFunction) => {
   const {error, value} = schema.validate(req.body, {
     errors: {
         wrap: {
@@ -11,7 +11,10 @@ export const validateJson = (schema: Joi.ObjectSchema<any>) => (req: Request, re
     }
   );
   if (error) {
-    res.locals.error = error.message.charAt(0).toUpperCase() + error.message.slice(1)
+    res.locals.error = error.message.charAt(0).toUpperCase() + error.message.slice(1);
+    if (sendStatusOnError) {
+      return res.status(sendStatusOnError).json({message: res.locals.error});
+    }
   }
   res.locals.value = value;
   return next();

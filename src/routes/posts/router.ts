@@ -4,7 +4,7 @@ type reaction = {
   isOwn?: boolean;
 };
 
-type post = {
+type Post = {
   title: string;
   excerpt: string;
   body: string;
@@ -15,7 +15,7 @@ type post = {
   reactions?: reaction[];
 };
 
-const postExample: post = {
+const postExample: Post = {
     title: "lorem ipsum lorem ipsum lorem ipsum",
     excerpt: "lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum",
     body: "<h2>lorem ipsum</h2> <p>lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsumlorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum </p> <p>lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum</p>",
@@ -25,18 +25,17 @@ const postExample: post = {
     commentCount: 1,
     reactions: [
       {emoji: "💗", count: 1},
-      {emoji: "💗", count: 1},
-      {emoji: "💗", count: 1},
-      {emoji: "💗", count: 1},
-      {emoji: "💗", count: 1},
-      {emoji: "💗", count: 1},
-      {emoji: "💗", count: 1},
-      {emoji: "💗", count: 1},
-      {emoji: "😀", count: 3, isOwn: true}
+      {emoji: "😀", count: 1, isOwn: true}
     ]
   };
 
-const posts: post[] = Array(10).fill(postExample);
+let posts: Post[] = [];
+
+for (let i = 0; i <= 9; i++) {
+  const post = {...postExample};
+  post.id = i.toString();
+  posts.push(post);
+}
 
 import {renderFile} from 'pug';
 import {static as expressStatic, Router} from 'express';

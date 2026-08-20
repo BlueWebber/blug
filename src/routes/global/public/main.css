@@ -1,3 +1,26 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --nav: #252530;
+    --shaded: #00000070;
+    --nav-hover: #353545;
+    --text: #ffffff;
+    --background: #101010;
+    --url: #649eff;
+    --url-visited: #528AAE;
+    --logo: #4188ff;
+    --logo-shadow: #0000FF;
+    --nav-toggle: #4188ff30;
+    --nav-toggle-hover: #4188ff70;
+    --button-background: #5C5CFF;
+    --button-shadow: #ffffff80;
+    --error: #ff0000;
+    --error-background: #ff000090;
+    --entry-animation-time: 2s;
+}
+
 @keyframes shadow-in {
   from {
     box-shadow: 0px 0px 0px var(--logo-shadow);
@@ -23,30 +46,8 @@
   }
   to {
     backdrop-filter: blur(10px);
-    background-color: #00000070;
+    background-color: var(--shaded);
   }
-}
-
-* {
-    box-sizing: border-box;
-}
-
-:root {
-    --nav: #252530;
-    --nav-hover: #353545;
-    --text: #ffffff;
-    --background: #101010;
-    --url: #649eff;
-    --url-visited: #528AAE;
-    --logo: #4188ff;
-    --logo-shadow: #0000FF;
-    --nav-toggle: #4188ff30;
-    --nav-toggle-hover: #4188ff70;
-    --button-background: #5C5CFF;
-    --button-shadow: #ffffff80;
-    --error: #ff0000;
-    --error-background: #ff000090;
-    --entry-animation-time: 2s;
 }
 
 html, body {
@@ -60,6 +61,7 @@ html, body {
 }
 
 a {
+    outline: none;
     font-family: Inter;
     text-decoration: none;
     color: var(--url);
@@ -96,7 +98,7 @@ hr {
     margin: 1rem;
 }
 
-input {
+input, textarea, select {
     font-family: 'Inter';
     outline: none;
     border: 2px solid var(--logo-shadow);
@@ -110,6 +112,11 @@ input {
         border: 2px solid var(--logo);
         transform: scale(1.05);
     }
+}
+
+textarea {
+    height: auto;
+    resize: none;
 }
 
 button, input[type="submit"] {
@@ -339,4 +346,8 @@ footer {
         background-size: 100%;
         animation: loading-rotate 1s infinite linear;
     }
+}
+
+.shaded {
+    overflow: hidden;
 }

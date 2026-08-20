@@ -3,4 +3,5 @@ src/.env
 node_modules
 build
 secrets
+/uploads
 .env

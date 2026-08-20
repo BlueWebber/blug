@@ -13,7 +13,8 @@ type Config ={
     viewsEngine: string;
     authCookieName: string;
     authDuration: ms.StringValue;
-    jwtAlgorithm: Algorithm
+    jwtAlgorithm: Algorithm;
+    uploads: string;
 }
 
 const config: Config = {
@@ -26,7 +27,8 @@ const config: Config = {
     viewsEngine: "pug",
     authCookieName: 'auth',
     authDuration: '1d',
-    jwtAlgorithm: "HS256"
+    jwtAlgorithm: "HS256",
+    uploads: pathJoin(__dirname, '..', '..', 'uploads'),
 }
 
 export default config;

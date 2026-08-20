@@ -34,7 +34,7 @@ export type UserMinAggregateOutputType = {
   state: $Enums.UserState | null
   createdAt: Date | null
   sessionAfter: Date | null
-  pfpId: string | null
+  pfpUrl: string | null
 }
 
 export type UserMaxAggregateOutputType = {
@@ -47,7 +47,7 @@ export type UserMaxAggregateOutputType = {
   state: $Enums.UserState | null
   createdAt: Date | null
   sessionAfter: Date | null
-  pfpId: string | null
+  pfpUrl: string | null
 }
 
 export type UserCountAggregateOutputType = {
@@ -60,7 +60,7 @@ export type UserCountAggregateOutputType = {
   state: number
   createdAt: number
   sessionAfter: number
-  pfpId: number
+  pfpUrl: number
   _all: number
 }
 
@@ -75,7 +75,7 @@ export type UserMinAggregateInputType = {
   state?: true
   createdAt?: true
   sessionAfter?: true
-  pfpId?: true
+  pfpUrl?: true
 }
 
 export type UserMaxAggregateInputType = {
@@ -88,7 +88,7 @@ export type UserMaxAggregateInputType = {
   state?: true
   createdAt?: true
   sessionAfter?: true
-  pfpId?: true
+  pfpUrl?: true
 }
 
 export type UserCountAggregateInputType = {
@@ -101,7 +101,7 @@ export type UserCountAggregateInputType = {
   state?: true
   createdAt?: true
   sessionAfter?: true
-  pfpId?: true
+  pfpUrl?: true
   _all?: true
 }
 
@@ -187,7 +187,7 @@ export type UserGroupByOutputType = {
   state: $Enums.UserState
   createdAt: Date
   sessionAfter: Date
-  pfpId: string | null
+  pfpUrl: string | null
   _count: UserCountAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
@@ -221,12 +221,11 @@ export type UserWhereInput = {
   state?: Prisma.EnumUserStateFilter<"User"> | $Enums.UserState
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   sessionAfter?: Prisma.DateTimeFilter<"User"> | Date | string
-  pfpId?: Prisma.StringNullableFilter<"User"> | string | null
+  pfpUrl?: Prisma.StringNullableFilter<"User"> | string | null
   comments?: Prisma.CommentListRelationFilter
   reactions?: Prisma.ReactionListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
   userReactions?: Prisma.UserReactionsListRelationFilter
-  pfp?: Prisma.XOR<Prisma.MediaNullableScalarRelationFilter, Prisma.MediaWhereInput> | null
 }
 
 export type UserOrderByWithRelationInput = {
@@ -239,18 +238,16 @@ export type UserOrderByWithRelationInput = {
   state?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   sessionAfter?: Prisma.SortOrder
-  pfpId?: Prisma.SortOrderInput | Prisma.SortOrder
+  pfpUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   comments?: Prisma.CommentOrderByRelationAggregateInput
   reactions?: Prisma.ReactionOrderByRelationAggregateInput
   notifications?: Prisma.NotificationOrderByRelationAggregateInput
   userReactions?: Prisma.UserReactionsOrderByRelationAggregateInput
-  pfp?: Prisma.MediaOrderByWithRelationInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   username?: string
-  pfpId?: string
   AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
@@ -261,12 +258,12 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   state?: Prisma.EnumUserStateFilter<"User"> | $Enums.UserState
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   sessionAfter?: Prisma.DateTimeFilter<"User"> | Date | string
+  pfpUrl?: Prisma.StringNullableFilter<"User"> | string | null
   comments?: Prisma.CommentListRelationFilter
   reactions?: Prisma.ReactionListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
   userReactions?: Prisma.UserReactionsListRelationFilter
-  pfp?: Prisma.XOR<Prisma.MediaNullableScalarRelationFilter, Prisma.MediaWhereInput> | null
-}, "id" | "username" | "pfpId">
+}, "id" | "username">
 
 export type UserOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -278,7 +275,7 @@ export type UserOrderByWithAggregationInput = {
   state?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   sessionAfter?: Prisma.SortOrder
-  pfpId?: Prisma.SortOrderInput | Prisma.SortOrder
+  pfpUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
   _max?: Prisma.UserMaxOrderByAggregateInput
   _min?: Prisma.UserMinOrderByAggregateInput
@@ -297,7 +294,7 @@ export type UserScalarWhereWithAggregatesInput = {
   state?: Prisma.EnumUserStateWithAggregatesFilter<"User"> | $Enums.UserState
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   sessionAfter?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
-  pfpId?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  pfpUrl?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
 }
 
 export type UserCreateInput = {
@@ -310,11 +307,11 @@ export type UserCreateInput = {
   state?: $Enums.UserState
   createdAt?: Date | string
   sessionAfter?: Date | string
+  pfpUrl?: string | null
   comments?: Prisma.CommentCreateNestedManyWithoutUserInput
   reactions?: Prisma.ReactionCreateNestedManyWithoutUsersInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSendToInput
   userReactions?: Prisma.UserReactionsCreateNestedManyWithoutUserInput
-  pfp?: Prisma.MediaCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -327,7 +324,7 @@ export type UserUncheckedCreateInput = {
   state?: $Enums.UserState
   createdAt?: Date | string
   sessionAfter?: Date | string
-  pfpId?: string | null
+  pfpUrl?: string | null
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
   reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutUsersInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSendToInput
@@ -344,11 +341,11 @@ export type UserUpdateInput = {
   state?: Prisma.EnumUserStateFieldUpdateOperationsInput | $Enums.UserState
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessionAfter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pfpUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
   reactions?: Prisma.ReactionUpdateManyWithoutUsersNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSendToNestedInput
   userReactions?: Prisma.UserReactionsUpdateManyWithoutUserNestedInput
-  pfp?: Prisma.MediaUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -361,7 +358,7 @@ export type UserUncheckedUpdateInput = {
   state?: Prisma.EnumUserStateFieldUpdateOperationsInput | $Enums.UserState
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessionAfter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  pfpId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pfpUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
   reactions?: Prisma.ReactionUncheckedUpdateManyWithoutUsersNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSendToNestedInput
@@ -378,7 +375,7 @@ export type UserCreateManyInput = {
   state?: $Enums.UserState
   createdAt?: Date | string
   sessionAfter?: Date | string
-  pfpId?: string | null
+  pfpUrl?: string | null
 }
 
 export type UserUpdateManyMutationInput = {
@@ -391,6 +388,7 @@ export type UserUpdateManyMutationInput = {
   state?: Prisma.EnumUserStateFieldUpdateOperationsInput | $Enums.UserState
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessionAfter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pfpUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type UserUncheckedUpdateManyInput = {
@@ -403,12 +401,7 @@ export type UserUncheckedUpdateManyInput = {
   state?: Prisma.EnumUserStateFieldUpdateOperationsInput | $Enums.UserState
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessionAfter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  pfpId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-}
-
-export type UserNullableScalarRelationFilter = {
-  is?: Prisma.UserWhereInput | null
-  isNot?: Prisma.UserWhereInput | null
+  pfpUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type UserCountOrderByAggregateInput = {
@@ -421,7 +414,7 @@ export type UserCountOrderByAggregateInput = {
   state?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   sessionAfter?: Prisma.SortOrder
-  pfpId?: Prisma.SortOrder
+  pfpUrl?: Prisma.SortOrder
 }
 
 export type UserMaxOrderByAggregateInput = {
@@ -434,7 +427,7 @@ export type UserMaxOrderByAggregateInput = {
   state?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   sessionAfter?: Prisma.SortOrder
-  pfpId?: Prisma.SortOrder
+  pfpUrl?: Prisma.SortOrder
 }
 
 export type UserMinOrderByAggregateInput = {
@@ -447,7 +440,7 @@ export type UserMinOrderByAggregateInput = {
   state?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   sessionAfter?: Prisma.SortOrder
-  pfpId?: Prisma.SortOrder
+  pfpUrl?: Prisma.SortOrder
 }
 
 export type UserScalarRelationFilter = {
@@ -465,36 +458,8 @@ export type UserOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type UserCreateNestedOneWithoutPfpInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutPfpInput, Prisma.UserUncheckedCreateWithoutPfpInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPfpInput
-  connect?: Prisma.UserWhereUniqueInput
-}
-
-export type UserUncheckedCreateNestedOneWithoutPfpInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutPfpInput, Prisma.UserUncheckedCreateWithoutPfpInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPfpInput
-  connect?: Prisma.UserWhereUniqueInput
-}
-
-export type UserUpdateOneWithoutPfpNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutPfpInput, Prisma.UserUncheckedCreateWithoutPfpInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPfpInput
-  upsert?: Prisma.UserUpsertWithoutPfpInput
-  disconnect?: Prisma.UserWhereInput | boolean
-  delete?: Prisma.UserWhereInput | boolean
-  connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPfpInput, Prisma.UserUpdateWithoutPfpInput>, Prisma.UserUncheckedUpdateWithoutPfpInput>
-}
-
-export type UserUncheckedUpdateOneWithoutPfpNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutPfpInput, Prisma.UserUncheckedCreateWithoutPfpInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPfpInput
-  upsert?: Prisma.UserUpsertWithoutPfpInput
-  disconnect?: Prisma.UserWhereInput | boolean
-  delete?: Prisma.UserWhereInput | boolean
-  connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPfpInput, Prisma.UserUpdateWithoutPfpInput>, Prisma.UserUncheckedUpdateWithoutPfpInput>
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
 }
 
 export type EnumRoleFieldUpdateOperationsInput = {
@@ -609,86 +574,6 @@ export type UserUpdateOneRequiredWithoutUserReactionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutUserReactionsInput, Prisma.UserUpdateWithoutUserReactionsInput>, Prisma.UserUncheckedUpdateWithoutUserReactionsInput>
 }
 
-export type UserCreateWithoutPfpInput = {
-  id?: string
-  username: string
-  passwordhash: string
-  email: string
-  verificationCode?: string | null
-  role?: $Enums.Role
-  state?: $Enums.UserState
-  createdAt?: Date | string
-  sessionAfter?: Date | string
-  comments?: Prisma.CommentCreateNestedManyWithoutUserInput
-  reactions?: Prisma.ReactionCreateNestedManyWithoutUsersInput
-  notifications?: Prisma.NotificationCreateNestedManyWithoutSendToInput
-  userReactions?: Prisma.UserReactionsCreateNestedManyWithoutUserInput
-}
-
-export type UserUncheckedCreateWithoutPfpInput = {
-  id?: string
-  username: string
-  passwordhash: string
-  email: string
-  verificationCode?: string | null
-  role?: $Enums.Role
-  state?: $Enums.UserState
-  createdAt?: Date | string
-  sessionAfter?: Date | string
-  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
-  reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutUsersInput
-  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSendToInput
-  userReactions?: Prisma.UserReactionsUncheckedCreateNestedManyWithoutUserInput
-}
-
-export type UserCreateOrConnectWithoutPfpInput = {
-  where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutPfpInput, Prisma.UserUncheckedCreateWithoutPfpInput>
-}
-
-export type UserUpsertWithoutPfpInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutPfpInput, Prisma.UserUncheckedUpdateWithoutPfpInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutPfpInput, Prisma.UserUncheckedCreateWithoutPfpInput>
-  where?: Prisma.UserWhereInput
-}
-
-export type UserUpdateToOneWithWhereWithoutPfpInput = {
-  where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutPfpInput, Prisma.UserUncheckedUpdateWithoutPfpInput>
-}
-
-export type UserUpdateWithoutPfpInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  username?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordhash?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  state?: Prisma.EnumUserStateFieldUpdateOperationsInput | $Enums.UserState
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  sessionAfter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
-  reactions?: Prisma.ReactionUpdateManyWithoutUsersNestedInput
-  notifications?: Prisma.NotificationUpdateManyWithoutSendToNestedInput
-  userReactions?: Prisma.UserReactionsUpdateManyWithoutUserNestedInput
-}
-
-export type UserUncheckedUpdateWithoutPfpInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  username?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordhash?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  verificationCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  state?: Prisma.EnumUserStateFieldUpdateOperationsInput | $Enums.UserState
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  sessionAfter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
-  reactions?: Prisma.ReactionUncheckedUpdateManyWithoutUsersNestedInput
-  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSendToNestedInput
-  userReactions?: Prisma.UserReactionsUncheckedUpdateManyWithoutUserNestedInput
-}
-
 export type UserCreateWithoutCommentsInput = {
   id?: string
   username: string
@@ -699,10 +584,10 @@ export type UserCreateWithoutCommentsInput = {
   state?: $Enums.UserState
   createdAt?: Date | string
   sessionAfter?: Date | string
+  pfpUrl?: string | null
   reactions?: Prisma.ReactionCreateNestedManyWithoutUsersInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSendToInput
   userReactions?: Prisma.UserReactionsCreateNestedManyWithoutUserInput
-  pfp?: Prisma.MediaCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCommentsInput = {
@@ -715,7 +600,7 @@ export type UserUncheckedCreateWithoutCommentsInput = {
   state?: $Enums.UserState
   createdAt?: Date | string
   sessionAfter?: Date | string
-  pfpId?: string | null
+  pfpUrl?: string | null
   reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutUsersInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSendToInput
   userReactions?: Prisma.UserReactionsUncheckedCreateNestedManyWithoutUserInput
@@ -747,10 +632,10 @@ export type UserUpdateWithoutCommentsInput = {
   state?: Prisma.EnumUserStateFieldUpdateOperationsInput | $Enums.UserState
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessionAfter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pfpUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reactions?: Prisma.ReactionUpdateManyWithoutUsersNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSendToNestedInput
   userReactions?: Prisma.UserReactionsUpdateManyWithoutUserNestedInput
-  pfp?: Prisma.MediaUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCommentsInput = {
@@ -763,7 +648,7 @@ export type UserUncheckedUpdateWithoutCommentsInput = {
   state?: Prisma.EnumUserStateFieldUpdateOperationsInput | $Enums.UserState
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessionAfter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  pfpId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pfpUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reactions?: Prisma.ReactionUncheckedUpdateManyWithoutUsersNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSendToNestedInput
   userReactions?: Prisma.UserReactionsUncheckedUpdateManyWithoutUserNestedInput
@@ -779,10 +664,10 @@ export type UserCreateWithoutNotificationsInput = {
   state?: $Enums.UserState
   createdAt?: Date | string
   sessionAfter?: Date | string
+  pfpUrl?: string | null
   comments?: Prisma.CommentCreateNestedManyWithoutUserInput
   reactions?: Prisma.ReactionCreateNestedManyWithoutUsersInput
   userReactions?: Prisma.UserReactionsCreateNestedManyWithoutUserInput
-  pfp?: Prisma.MediaCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutNotificationsInput = {
@@ -795,7 +680,7 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   state?: $Enums.UserState
   createdAt?: Date | string
   sessionAfter?: Date | string
-  pfpId?: string | null
+  pfpUrl?: string | null
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
   reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutUsersInput
   userReactions?: Prisma.UserReactionsUncheckedCreateNestedManyWithoutUserInput
@@ -835,7 +720,7 @@ export type UserScalarWhereInput = {
   state?: Prisma.EnumUserStateFilter<"User"> | $Enums.UserState
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   sessionAfter?: Prisma.DateTimeFilter<"User"> | Date | string
-  pfpId?: Prisma.StringNullableFilter<"User"> | string | null
+  pfpUrl?: Prisma.StringNullableFilter<"User"> | string | null
 }
 
 export type UserCreateWithoutReactionsInput = {
@@ -848,10 +733,10 @@ export type UserCreateWithoutReactionsInput = {
   state?: $Enums.UserState
   createdAt?: Date | string
   sessionAfter?: Date | string
+  pfpUrl?: string | null
   comments?: Prisma.CommentCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSendToInput
   userReactions?: Prisma.UserReactionsCreateNestedManyWithoutUserInput
-  pfp?: Prisma.MediaCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutReactionsInput = {
@@ -864,7 +749,7 @@ export type UserUncheckedCreateWithoutReactionsInput = {
   state?: $Enums.UserState
   createdAt?: Date | string
   sessionAfter?: Date | string
-  pfpId?: string | null
+  pfpUrl?: string | null
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSendToInput
   userReactions?: Prisma.UserReactionsUncheckedCreateNestedManyWithoutUserInput
@@ -901,10 +786,10 @@ export type UserCreateWithoutUserReactionsInput = {
   state?: $Enums.UserState
   createdAt?: Date | string
   sessionAfter?: Date | string
+  pfpUrl?: string | null
   comments?: Prisma.CommentCreateNestedManyWithoutUserInput
   reactions?: Prisma.ReactionCreateNestedManyWithoutUsersInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutSendToInput
-  pfp?: Prisma.MediaCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutUserReactionsInput = {
@@ -917,7 +802,7 @@ export type UserUncheckedCreateWithoutUserReactionsInput = {
   state?: $Enums.UserState
   createdAt?: Date | string
   sessionAfter?: Date | string
-  pfpId?: string | null
+  pfpUrl?: string | null
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
   reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutUsersInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutSendToInput
@@ -949,10 +834,10 @@ export type UserUpdateWithoutUserReactionsInput = {
   state?: Prisma.EnumUserStateFieldUpdateOperationsInput | $Enums.UserState
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessionAfter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pfpUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
   reactions?: Prisma.ReactionUpdateManyWithoutUsersNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSendToNestedInput
-  pfp?: Prisma.MediaUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUserReactionsInput = {
@@ -965,7 +850,7 @@ export type UserUncheckedUpdateWithoutUserReactionsInput = {
   state?: Prisma.EnumUserStateFieldUpdateOperationsInput | $Enums.UserState
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessionAfter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  pfpId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pfpUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
   reactions?: Prisma.ReactionUncheckedUpdateManyWithoutUsersNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSendToNestedInput
@@ -981,10 +866,10 @@ export type UserUpdateWithoutNotificationsInput = {
   state?: Prisma.EnumUserStateFieldUpdateOperationsInput | $Enums.UserState
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessionAfter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pfpUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
   reactions?: Prisma.ReactionUpdateManyWithoutUsersNestedInput
   userReactions?: Prisma.UserReactionsUpdateManyWithoutUserNestedInput
-  pfp?: Prisma.MediaUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationsInput = {
@@ -997,7 +882,7 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   state?: Prisma.EnumUserStateFieldUpdateOperationsInput | $Enums.UserState
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessionAfter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  pfpId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pfpUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
   reactions?: Prisma.ReactionUncheckedUpdateManyWithoutUsersNestedInput
   userReactions?: Prisma.UserReactionsUncheckedUpdateManyWithoutUserNestedInput
@@ -1013,7 +898,7 @@ export type UserUncheckedUpdateManyWithoutNotificationsInput = {
   state?: Prisma.EnumUserStateFieldUpdateOperationsInput | $Enums.UserState
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessionAfter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  pfpId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pfpUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type UserUpdateWithoutReactionsInput = {
@@ -1026,10 +911,10 @@ export type UserUpdateWithoutReactionsInput = {
   state?: Prisma.EnumUserStateFieldUpdateOperationsInput | $Enums.UserState
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessionAfter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pfpUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutSendToNestedInput
   userReactions?: Prisma.UserReactionsUpdateManyWithoutUserNestedInput
-  pfp?: Prisma.MediaUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReactionsInput = {
@@ -1042,7 +927,7 @@ export type UserUncheckedUpdateWithoutReactionsInput = {
   state?: Prisma.EnumUserStateFieldUpdateOperationsInput | $Enums.UserState
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessionAfter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  pfpId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pfpUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutSendToNestedInput
   userReactions?: Prisma.UserReactionsUncheckedUpdateManyWithoutUserNestedInput
@@ -1058,7 +943,7 @@ export type UserUncheckedUpdateManyWithoutReactionsInput = {
   state?: Prisma.EnumUserStateFieldUpdateOperationsInput | $Enums.UserState
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessionAfter?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  pfpId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pfpUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -1129,12 +1014,11 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   state?: boolean
   createdAt?: boolean
   sessionAfter?: boolean
-  pfpId?: boolean
+  pfpUrl?: boolean
   comments?: boolean | Prisma.User$commentsArgs<ExtArgs>
   reactions?: boolean | Prisma.User$reactionsArgs<ExtArgs>
   notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
   userReactions?: boolean | Prisma.User$userReactionsArgs<ExtArgs>
-  pfp?: boolean | Prisma.User$pfpArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1148,8 +1032,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   state?: boolean
   createdAt?: boolean
   sessionAfter?: boolean
-  pfpId?: boolean
-  pfp?: boolean | Prisma.User$pfpArgs<ExtArgs>
+  pfpUrl?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1162,8 +1045,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   state?: boolean
   createdAt?: boolean
   sessionAfter?: boolean
-  pfpId?: boolean
-  pfp?: boolean | Prisma.User$pfpArgs<ExtArgs>
+  pfpUrl?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectScalar = {
@@ -1176,24 +1058,19 @@ export type UserSelectScalar = {
   state?: boolean
   createdAt?: boolean
   sessionAfter?: boolean
-  pfpId?: boolean
+  pfpUrl?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "username" | "passwordhash" | "email" | "verificationCode" | "role" | "state" | "createdAt" | "sessionAfter" | "pfpId", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "username" | "passwordhash" | "email" | "verificationCode" | "role" | "state" | "createdAt" | "sessionAfter" | "pfpUrl", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   comments?: boolean | Prisma.User$commentsArgs<ExtArgs>
   reactions?: boolean | Prisma.User$reactionsArgs<ExtArgs>
   notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
   userReactions?: boolean | Prisma.User$userReactionsArgs<ExtArgs>
-  pfp?: boolean | Prisma.User$pfpArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  pfp?: boolean | Prisma.User$pfpArgs<ExtArgs>
-}
-export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  pfp?: boolean | Prisma.User$pfpArgs<ExtArgs>
-}
+export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "User"
@@ -1202,7 +1079,6 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     reactions: Prisma.$ReactionPayload<ExtArgs>[]
     notifications: Prisma.$NotificationPayload<ExtArgs>[]
     userReactions: Prisma.$UserReactionsPayload<ExtArgs>[]
-    pfp: Prisma.$MediaPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1214,7 +1090,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     state: $Enums.UserState
     createdAt: Date
     sessionAfter: Date
-    pfpId: string | null
+    pfpUrl: string | null
   }, ExtArgs["result"]["user"]>
   composites: {}
 }
@@ -1613,7 +1489,6 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   reactions<T extends Prisma.User$reactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notifications<T extends Prisma.User$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   userReactions<T extends Prisma.User$userReactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$userReactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserReactionsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  pfp<T extends Prisma.User$pfpArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$pfpArgs<ExtArgs>>): Prisma.Prisma__MediaClient<runtime.Types.Result.GetResult<Prisma.$MediaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1652,7 +1527,7 @@ export interface UserFieldRefs {
   readonly state: Prisma.FieldRef<"User", 'UserState'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly sessionAfter: Prisma.FieldRef<"User", 'DateTime'>
-  readonly pfpId: Prisma.FieldRef<"User", 'String'>
+  readonly pfpUrl: Prisma.FieldRef<"User", 'String'>
 }
     
 
@@ -1907,10 +1782,6 @@ export type UserCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions
    */
   data: Prisma.UserCreateManyInput | Prisma.UserCreateManyInput[]
   skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.UserIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1981,10 +1852,6 @@ export type UserUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions
    * Limit how many Users to update.
    */
   limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.UserIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -2147,25 +2014,6 @@ export type User$userReactionsArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.UserReactionsScalarFieldEnum | Prisma.UserReactionsScalarFieldEnum[]
-}
-
-/**
- * User.pfp
- */
-export type User$pfpArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Media
-   */
-  select?: Prisma.MediaSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Media
-   */
-  omit?: Prisma.MediaOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.MediaInclude<ExtArgs> | null
-  where?: Prisma.MediaWhereInput
 }
 
 /**

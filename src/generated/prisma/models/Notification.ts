@@ -30,7 +30,7 @@ export type NotificationMinAggregateOutputType = {
   body: string | null
   url: string | null
   createdAt: Date | null
-  thumbnailId: string | null
+  thumbnailUrl: string | null
 }
 
 export type NotificationMaxAggregateOutputType = {
@@ -39,7 +39,7 @@ export type NotificationMaxAggregateOutputType = {
   body: string | null
   url: string | null
   createdAt: Date | null
-  thumbnailId: string | null
+  thumbnailUrl: string | null
 }
 
 export type NotificationCountAggregateOutputType = {
@@ -48,7 +48,7 @@ export type NotificationCountAggregateOutputType = {
   body: number
   url: number
   createdAt: number
-  thumbnailId: number
+  thumbnailUrl: number
   _all: number
 }
 
@@ -59,7 +59,7 @@ export type NotificationMinAggregateInputType = {
   body?: true
   url?: true
   createdAt?: true
-  thumbnailId?: true
+  thumbnailUrl?: true
 }
 
 export type NotificationMaxAggregateInputType = {
@@ -68,7 +68,7 @@ export type NotificationMaxAggregateInputType = {
   body?: true
   url?: true
   createdAt?: true
-  thumbnailId?: true
+  thumbnailUrl?: true
 }
 
 export type NotificationCountAggregateInputType = {
@@ -77,7 +77,7 @@ export type NotificationCountAggregateInputType = {
   body?: true
   url?: true
   createdAt?: true
-  thumbnailId?: true
+  thumbnailUrl?: true
   _all?: true
 }
 
@@ -159,7 +159,7 @@ export type NotificationGroupByOutputType = {
   body: string
   url: string
   createdAt: Date
-  thumbnailId: string
+  thumbnailUrl: string
   _count: NotificationCountAggregateOutputType | null
   _min: NotificationMinAggregateOutputType | null
   _max: NotificationMaxAggregateOutputType | null
@@ -189,8 +189,7 @@ export type NotificationWhereInput = {
   body?: Prisma.StringFilter<"Notification"> | string
   url?: Prisma.StringFilter<"Notification"> | string
   createdAt?: Prisma.DateTimeFilter<"Notification"> | Date | string
-  thumbnailId?: Prisma.StringFilter<"Notification"> | string
-  thumbnail?: Prisma.XOR<Prisma.MediaScalarRelationFilter, Prisma.MediaWhereInput>
+  thumbnailUrl?: Prisma.StringFilter<"Notification"> | string
   sendTo?: Prisma.UserListRelationFilter
 }
 
@@ -200,8 +199,7 @@ export type NotificationOrderByWithRelationInput = {
   body?: Prisma.SortOrder
   url?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  thumbnailId?: Prisma.SortOrder
-  thumbnail?: Prisma.MediaOrderByWithRelationInput
+  thumbnailUrl?: Prisma.SortOrder
   sendTo?: Prisma.UserOrderByRelationAggregateInput
 }
 
@@ -214,8 +212,7 @@ export type NotificationWhereUniqueInput = Prisma.AtLeast<{
   body?: Prisma.StringFilter<"Notification"> | string
   url?: Prisma.StringFilter<"Notification"> | string
   createdAt?: Prisma.DateTimeFilter<"Notification"> | Date | string
-  thumbnailId?: Prisma.StringFilter<"Notification"> | string
-  thumbnail?: Prisma.XOR<Prisma.MediaScalarRelationFilter, Prisma.MediaWhereInput>
+  thumbnailUrl?: Prisma.StringFilter<"Notification"> | string
   sendTo?: Prisma.UserListRelationFilter
 }, "id">
 
@@ -225,7 +222,7 @@ export type NotificationOrderByWithAggregationInput = {
   body?: Prisma.SortOrder
   url?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  thumbnailId?: Prisma.SortOrder
+  thumbnailUrl?: Prisma.SortOrder
   _count?: Prisma.NotificationCountOrderByAggregateInput
   _max?: Prisma.NotificationMaxOrderByAggregateInput
   _min?: Prisma.NotificationMinOrderByAggregateInput
@@ -240,7 +237,7 @@ export type NotificationScalarWhereWithAggregatesInput = {
   body?: Prisma.StringWithAggregatesFilter<"Notification"> | string
   url?: Prisma.StringWithAggregatesFilter<"Notification"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Notification"> | Date | string
-  thumbnailId?: Prisma.StringWithAggregatesFilter<"Notification"> | string
+  thumbnailUrl?: Prisma.StringWithAggregatesFilter<"Notification"> | string
 }
 
 export type NotificationCreateInput = {
@@ -249,7 +246,7 @@ export type NotificationCreateInput = {
   body: string
   url: string
   createdAt?: Date | string
-  thumbnail: Prisma.MediaCreateNestedOneWithoutNotificationsInput
+  thumbnailUrl: string
   sendTo?: Prisma.UserCreateNestedManyWithoutNotificationsInput
 }
 
@@ -259,7 +256,7 @@ export type NotificationUncheckedCreateInput = {
   body: string
   url: string
   createdAt?: Date | string
-  thumbnailId: string
+  thumbnailUrl: string
   sendTo?: Prisma.UserUncheckedCreateNestedManyWithoutNotificationsInput
 }
 
@@ -269,7 +266,7 @@ export type NotificationUpdateInput = {
   body?: Prisma.StringFieldUpdateOperationsInput | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  thumbnail?: Prisma.MediaUpdateOneRequiredWithoutNotificationsNestedInput
+  thumbnailUrl?: Prisma.StringFieldUpdateOperationsInput | string
   sendTo?: Prisma.UserUpdateManyWithoutNotificationsNestedInput
 }
 
@@ -279,7 +276,7 @@ export type NotificationUncheckedUpdateInput = {
   body?: Prisma.StringFieldUpdateOperationsInput | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  thumbnailId?: Prisma.StringFieldUpdateOperationsInput | string
+  thumbnailUrl?: Prisma.StringFieldUpdateOperationsInput | string
   sendTo?: Prisma.UserUncheckedUpdateManyWithoutNotificationsNestedInput
 }
 
@@ -289,7 +286,7 @@ export type NotificationCreateManyInput = {
   body: string
   url: string
   createdAt?: Date | string
-  thumbnailId: string
+  thumbnailUrl: string
 }
 
 export type NotificationUpdateManyMutationInput = {
@@ -298,6 +295,7 @@ export type NotificationUpdateManyMutationInput = {
   body?: Prisma.StringFieldUpdateOperationsInput | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  thumbnailUrl?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type NotificationUncheckedUpdateManyInput = {
@@ -306,7 +304,7 @@ export type NotificationUncheckedUpdateManyInput = {
   body?: Prisma.StringFieldUpdateOperationsInput | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  thumbnailId?: Prisma.StringFieldUpdateOperationsInput | string
+  thumbnailUrl?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type NotificationListRelationFilter = {
@@ -325,7 +323,7 @@ export type NotificationCountOrderByAggregateInput = {
   body?: Prisma.SortOrder
   url?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  thumbnailId?: Prisma.SortOrder
+  thumbnailUrl?: Prisma.SortOrder
 }
 
 export type NotificationMaxOrderByAggregateInput = {
@@ -334,7 +332,7 @@ export type NotificationMaxOrderByAggregateInput = {
   body?: Prisma.SortOrder
   url?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  thumbnailId?: Prisma.SortOrder
+  thumbnailUrl?: Prisma.SortOrder
 }
 
 export type NotificationMinOrderByAggregateInput = {
@@ -343,49 +341,7 @@ export type NotificationMinOrderByAggregateInput = {
   body?: Prisma.SortOrder
   url?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  thumbnailId?: Prisma.SortOrder
-}
-
-export type NotificationCreateNestedManyWithoutThumbnailInput = {
-  create?: Prisma.XOR<Prisma.NotificationCreateWithoutThumbnailInput, Prisma.NotificationUncheckedCreateWithoutThumbnailInput> | Prisma.NotificationCreateWithoutThumbnailInput[] | Prisma.NotificationUncheckedCreateWithoutThumbnailInput[]
-  connectOrCreate?: Prisma.NotificationCreateOrConnectWithoutThumbnailInput | Prisma.NotificationCreateOrConnectWithoutThumbnailInput[]
-  createMany?: Prisma.NotificationCreateManyThumbnailInputEnvelope
-  connect?: Prisma.NotificationWhereUniqueInput | Prisma.NotificationWhereUniqueInput[]
-}
-
-export type NotificationUncheckedCreateNestedManyWithoutThumbnailInput = {
-  create?: Prisma.XOR<Prisma.NotificationCreateWithoutThumbnailInput, Prisma.NotificationUncheckedCreateWithoutThumbnailInput> | Prisma.NotificationCreateWithoutThumbnailInput[] | Prisma.NotificationUncheckedCreateWithoutThumbnailInput[]
-  connectOrCreate?: Prisma.NotificationCreateOrConnectWithoutThumbnailInput | Prisma.NotificationCreateOrConnectWithoutThumbnailInput[]
-  createMany?: Prisma.NotificationCreateManyThumbnailInputEnvelope
-  connect?: Prisma.NotificationWhereUniqueInput | Prisma.NotificationWhereUniqueInput[]
-}
-
-export type NotificationUpdateManyWithoutThumbnailNestedInput = {
-  create?: Prisma.XOR<Prisma.NotificationCreateWithoutThumbnailInput, Prisma.NotificationUncheckedCreateWithoutThumbnailInput> | Prisma.NotificationCreateWithoutThumbnailInput[] | Prisma.NotificationUncheckedCreateWithoutThumbnailInput[]
-  connectOrCreate?: Prisma.NotificationCreateOrConnectWithoutThumbnailInput | Prisma.NotificationCreateOrConnectWithoutThumbnailInput[]
-  upsert?: Prisma.NotificationUpsertWithWhereUniqueWithoutThumbnailInput | Prisma.NotificationUpsertWithWhereUniqueWithoutThumbnailInput[]
-  createMany?: Prisma.NotificationCreateManyThumbnailInputEnvelope
-  set?: Prisma.NotificationWhereUniqueInput | Prisma.NotificationWhereUniqueInput[]
-  disconnect?: Prisma.NotificationWhereUniqueInput | Prisma.NotificationWhereUniqueInput[]
-  delete?: Prisma.NotificationWhereUniqueInput | Prisma.NotificationWhereUniqueInput[]
-  connect?: Prisma.NotificationWhereUniqueInput | Prisma.NotificationWhereUniqueInput[]
-  update?: Prisma.NotificationUpdateWithWhereUniqueWithoutThumbnailInput | Prisma.NotificationUpdateWithWhereUniqueWithoutThumbnailInput[]
-  updateMany?: Prisma.NotificationUpdateManyWithWhereWithoutThumbnailInput | Prisma.NotificationUpdateManyWithWhereWithoutThumbnailInput[]
-  deleteMany?: Prisma.NotificationScalarWhereInput | Prisma.NotificationScalarWhereInput[]
-}
-
-export type NotificationUncheckedUpdateManyWithoutThumbnailNestedInput = {
-  create?: Prisma.XOR<Prisma.NotificationCreateWithoutThumbnailInput, Prisma.NotificationUncheckedCreateWithoutThumbnailInput> | Prisma.NotificationCreateWithoutThumbnailInput[] | Prisma.NotificationUncheckedCreateWithoutThumbnailInput[]
-  connectOrCreate?: Prisma.NotificationCreateOrConnectWithoutThumbnailInput | Prisma.NotificationCreateOrConnectWithoutThumbnailInput[]
-  upsert?: Prisma.NotificationUpsertWithWhereUniqueWithoutThumbnailInput | Prisma.NotificationUpsertWithWhereUniqueWithoutThumbnailInput[]
-  createMany?: Prisma.NotificationCreateManyThumbnailInputEnvelope
-  set?: Prisma.NotificationWhereUniqueInput | Prisma.NotificationWhereUniqueInput[]
-  disconnect?: Prisma.NotificationWhereUniqueInput | Prisma.NotificationWhereUniqueInput[]
-  delete?: Prisma.NotificationWhereUniqueInput | Prisma.NotificationWhereUniqueInput[]
-  connect?: Prisma.NotificationWhereUniqueInput | Prisma.NotificationWhereUniqueInput[]
-  update?: Prisma.NotificationUpdateWithWhereUniqueWithoutThumbnailInput | Prisma.NotificationUpdateWithWhereUniqueWithoutThumbnailInput[]
-  updateMany?: Prisma.NotificationUpdateManyWithWhereWithoutThumbnailInput | Prisma.NotificationUpdateManyWithWhereWithoutThumbnailInput[]
-  deleteMany?: Prisma.NotificationScalarWhereInput | Prisma.NotificationScalarWhereInput[]
+  thumbnailUrl?: Prisma.SortOrder
 }
 
 export type NotificationCreateNestedManyWithoutSendToInput = {
@@ -430,69 +386,13 @@ export type EnumNotifFieldUpdateOperationsInput = {
   set?: $Enums.Notif
 }
 
-export type NotificationCreateWithoutThumbnailInput = {
-  id?: string
-  type: $Enums.Notif
-  body: string
-  url: string
-  createdAt?: Date | string
-  sendTo?: Prisma.UserCreateNestedManyWithoutNotificationsInput
-}
-
-export type NotificationUncheckedCreateWithoutThumbnailInput = {
-  id?: string
-  type: $Enums.Notif
-  body: string
-  url: string
-  createdAt?: Date | string
-  sendTo?: Prisma.UserUncheckedCreateNestedManyWithoutNotificationsInput
-}
-
-export type NotificationCreateOrConnectWithoutThumbnailInput = {
-  where: Prisma.NotificationWhereUniqueInput
-  create: Prisma.XOR<Prisma.NotificationCreateWithoutThumbnailInput, Prisma.NotificationUncheckedCreateWithoutThumbnailInput>
-}
-
-export type NotificationCreateManyThumbnailInputEnvelope = {
-  data: Prisma.NotificationCreateManyThumbnailInput | Prisma.NotificationCreateManyThumbnailInput[]
-  skipDuplicates?: boolean
-}
-
-export type NotificationUpsertWithWhereUniqueWithoutThumbnailInput = {
-  where: Prisma.NotificationWhereUniqueInput
-  update: Prisma.XOR<Prisma.NotificationUpdateWithoutThumbnailInput, Prisma.NotificationUncheckedUpdateWithoutThumbnailInput>
-  create: Prisma.XOR<Prisma.NotificationCreateWithoutThumbnailInput, Prisma.NotificationUncheckedCreateWithoutThumbnailInput>
-}
-
-export type NotificationUpdateWithWhereUniqueWithoutThumbnailInput = {
-  where: Prisma.NotificationWhereUniqueInput
-  data: Prisma.XOR<Prisma.NotificationUpdateWithoutThumbnailInput, Prisma.NotificationUncheckedUpdateWithoutThumbnailInput>
-}
-
-export type NotificationUpdateManyWithWhereWithoutThumbnailInput = {
-  where: Prisma.NotificationScalarWhereInput
-  data: Prisma.XOR<Prisma.NotificationUpdateManyMutationInput, Prisma.NotificationUncheckedUpdateManyWithoutThumbnailInput>
-}
-
-export type NotificationScalarWhereInput = {
-  AND?: Prisma.NotificationScalarWhereInput | Prisma.NotificationScalarWhereInput[]
-  OR?: Prisma.NotificationScalarWhereInput[]
-  NOT?: Prisma.NotificationScalarWhereInput | Prisma.NotificationScalarWhereInput[]
-  id?: Prisma.StringFilter<"Notification"> | string
-  type?: Prisma.EnumNotifFilter<"Notification"> | $Enums.Notif
-  body?: Prisma.StringFilter<"Notification"> | string
-  url?: Prisma.StringFilter<"Notification"> | string
-  createdAt?: Prisma.DateTimeFilter<"Notification"> | Date | string
-  thumbnailId?: Prisma.StringFilter<"Notification"> | string
-}
-
 export type NotificationCreateWithoutSendToInput = {
   id?: string
   type: $Enums.Notif
   body: string
   url: string
   createdAt?: Date | string
-  thumbnail: Prisma.MediaCreateNestedOneWithoutNotificationsInput
+  thumbnailUrl: string
 }
 
 export type NotificationUncheckedCreateWithoutSendToInput = {
@@ -501,7 +401,7 @@ export type NotificationUncheckedCreateWithoutSendToInput = {
   body: string
   url: string
   createdAt?: Date | string
-  thumbnailId: string
+  thumbnailUrl: string
 }
 
 export type NotificationCreateOrConnectWithoutSendToInput = {
@@ -525,38 +425,16 @@ export type NotificationUpdateManyWithWhereWithoutSendToInput = {
   data: Prisma.XOR<Prisma.NotificationUpdateManyMutationInput, Prisma.NotificationUncheckedUpdateManyWithoutSendToInput>
 }
 
-export type NotificationCreateManyThumbnailInput = {
-  id?: string
-  type: $Enums.Notif
-  body: string
-  url: string
-  createdAt?: Date | string
-}
-
-export type NotificationUpdateWithoutThumbnailInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumNotifFieldUpdateOperationsInput | $Enums.Notif
-  body?: Prisma.StringFieldUpdateOperationsInput | string
-  url?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  sendTo?: Prisma.UserUpdateManyWithoutNotificationsNestedInput
-}
-
-export type NotificationUncheckedUpdateWithoutThumbnailInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumNotifFieldUpdateOperationsInput | $Enums.Notif
-  body?: Prisma.StringFieldUpdateOperationsInput | string
-  url?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  sendTo?: Prisma.UserUncheckedUpdateManyWithoutNotificationsNestedInput
-}
-
-export type NotificationUncheckedUpdateManyWithoutThumbnailInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumNotifFieldUpdateOperationsInput | $Enums.Notif
-  body?: Prisma.StringFieldUpdateOperationsInput | string
-  url?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+export type NotificationScalarWhereInput = {
+  AND?: Prisma.NotificationScalarWhereInput | Prisma.NotificationScalarWhereInput[]
+  OR?: Prisma.NotificationScalarWhereInput[]
+  NOT?: Prisma.NotificationScalarWhereInput | Prisma.NotificationScalarWhereInput[]
+  id?: Prisma.StringFilter<"Notification"> | string
+  type?: Prisma.EnumNotifFilter<"Notification"> | $Enums.Notif
+  body?: Prisma.StringFilter<"Notification"> | string
+  url?: Prisma.StringFilter<"Notification"> | string
+  createdAt?: Prisma.DateTimeFilter<"Notification"> | Date | string
+  thumbnailUrl?: Prisma.StringFilter<"Notification"> | string
 }
 
 export type NotificationUpdateWithoutSendToInput = {
@@ -565,7 +443,7 @@ export type NotificationUpdateWithoutSendToInput = {
   body?: Prisma.StringFieldUpdateOperationsInput | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  thumbnail?: Prisma.MediaUpdateOneRequiredWithoutNotificationsNestedInput
+  thumbnailUrl?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type NotificationUncheckedUpdateWithoutSendToInput = {
@@ -574,7 +452,7 @@ export type NotificationUncheckedUpdateWithoutSendToInput = {
   body?: Prisma.StringFieldUpdateOperationsInput | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  thumbnailId?: Prisma.StringFieldUpdateOperationsInput | string
+  thumbnailUrl?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type NotificationUncheckedUpdateManyWithoutSendToInput = {
@@ -583,7 +461,7 @@ export type NotificationUncheckedUpdateManyWithoutSendToInput = {
   body?: Prisma.StringFieldUpdateOperationsInput | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  thumbnailId?: Prisma.StringFieldUpdateOperationsInput | string
+  thumbnailUrl?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 
@@ -623,8 +501,7 @@ export type NotificationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   body?: boolean
   url?: boolean
   createdAt?: boolean
-  thumbnailId?: boolean
-  thumbnail?: boolean | Prisma.MediaDefaultArgs<ExtArgs>
+  thumbnailUrl?: boolean
   sendTo?: boolean | Prisma.Notification$sendToArgs<ExtArgs>
   _count?: boolean | Prisma.NotificationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["notification"]>
@@ -635,8 +512,7 @@ export type NotificationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   body?: boolean
   url?: boolean
   createdAt?: boolean
-  thumbnailId?: boolean
-  thumbnail?: boolean | Prisma.MediaDefaultArgs<ExtArgs>
+  thumbnailUrl?: boolean
 }, ExtArgs["result"]["notification"]>
 
 export type NotificationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -645,8 +521,7 @@ export type NotificationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   body?: boolean
   url?: boolean
   createdAt?: boolean
-  thumbnailId?: boolean
-  thumbnail?: boolean | Prisma.MediaDefaultArgs<ExtArgs>
+  thumbnailUrl?: boolean
 }, ExtArgs["result"]["notification"]>
 
 export type NotificationSelectScalar = {
@@ -655,26 +530,20 @@ export type NotificationSelectScalar = {
   body?: boolean
   url?: boolean
   createdAt?: boolean
-  thumbnailId?: boolean
+  thumbnailUrl?: boolean
 }
 
-export type NotificationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "type" | "body" | "url" | "createdAt" | "thumbnailId", ExtArgs["result"]["notification"]>
+export type NotificationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "type" | "body" | "url" | "createdAt" | "thumbnailUrl", ExtArgs["result"]["notification"]>
 export type NotificationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  thumbnail?: boolean | Prisma.MediaDefaultArgs<ExtArgs>
   sendTo?: boolean | Prisma.Notification$sendToArgs<ExtArgs>
   _count?: boolean | Prisma.NotificationCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type NotificationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  thumbnail?: boolean | Prisma.MediaDefaultArgs<ExtArgs>
-}
-export type NotificationIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  thumbnail?: boolean | Prisma.MediaDefaultArgs<ExtArgs>
-}
+export type NotificationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type NotificationIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $NotificationPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Notification"
   objects: {
-    thumbnail: Prisma.$MediaPayload<ExtArgs>
     sendTo: Prisma.$UserPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -683,7 +552,7 @@ export type $NotificationPayload<ExtArgs extends runtime.Types.Extensions.Intern
     body: string
     url: string
     createdAt: Date
-    thumbnailId: string
+    thumbnailUrl: string
   }, ExtArgs["result"]["notification"]>
   composites: {}
 }
@@ -1078,7 +947,6 @@ readonly fields: NotificationFieldRefs;
  */
 export interface Prisma__NotificationClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  thumbnail<T extends Prisma.MediaDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MediaDefaultArgs<ExtArgs>>): Prisma.Prisma__MediaClient<runtime.Types.Result.GetResult<Prisma.$MediaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   sendTo<T extends Prisma.Notification$sendToArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Notification$sendToArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1114,7 +982,7 @@ export interface NotificationFieldRefs {
   readonly body: Prisma.FieldRef<"Notification", 'String'>
   readonly url: Prisma.FieldRef<"Notification", 'String'>
   readonly createdAt: Prisma.FieldRef<"Notification", 'DateTime'>
-  readonly thumbnailId: Prisma.FieldRef<"Notification", 'String'>
+  readonly thumbnailUrl: Prisma.FieldRef<"Notification", 'String'>
 }
     
 
@@ -1369,10 +1237,6 @@ export type NotificationCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Ex
    */
   data: Prisma.NotificationCreateManyInput | Prisma.NotificationCreateManyInput[]
   skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.NotificationIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1443,10 +1307,6 @@ export type NotificationUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Ex
    * Limit how many Notifications to update.
    */
   limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.NotificationIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

@@ -1,9 +1,41 @@
 extends ../../global/index.pug
 
 block append head
-  link(rel="stylesheet", href="/admin/index.css")
+  link(rel="stylesheet", href="/admin/css/index.css")
+  script(src="/admin/js/index.js", type="module", defer=true)
 
 block append content
-  h1 Admin
   div(id="forms")
-  canvas(id="gutter")
+    form(id="post")
+      label(class="header")
+        | Post Create/Edit/Delete
+      select(name="action")
+        option(value="create")
+          | Create
+        option(value="edit")
+          | Edit 
+        option(value="delete")
+          | Delete
+      div(id="post-select")
+      div(class="input-fields")
+        input(name="title", placeholder="Title...")
+        textarea(name="body", placeholder="Body..." rows="8")
+      button(type="submit")
+        | Submit
+      label(class="status" id="post-status")
+
+    form(id="media")
+      label(class="header")
+        | Media Upload
+      input(type="file" class="file-upload" name="media")
+      button(type="submit" id="upload-button")
+        | Submit
+      label(class="status" id="media-status")
+    
+    form
+      div(id="media-list")
+      button(id="media-reload" type="button")
+        | Reload Media
+    
+
+    canvas(id="gutter")

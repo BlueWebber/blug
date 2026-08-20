@@ -8,28 +8,14 @@ generator client {
 }
 
 model Post {
-  id          String     @id @default(uuid())
-  title       String     @db.VarChar(255)
-  excerpt     String     @db.VarChar(255)
-  body        String
-  createdAt   DateTime   @default(now())
-  thumbnailId String
-  thumbnail   Media      @relation(fields: [thumbnailId], references: [id])
-  comments    Comment[]
-  reactions   Reaction[]
-}
-
-model Media {
-  id            String         @id @default(uuid())
-  alt           String         @db.VarChar(255)
-  fileDesc      String?        @db.VarChar(255)
-  fileType      String         @db.VarChar(255)
-  mimeType      String         @db.VarChar(255)
-  sizeBytes     Decimal        @db.Decimal(10, 0)
-  createdAt     DateTime       @default(now())
-  posts         Post[]
-  user          User?
-  notifications Notification[]
+  id           String     @id @default(uuid())
+  title        String     @db.VarChar(255)
+  excerpt      String     @db.VarChar(255)
+  body         String
+  createdAt    DateTime   @default(now())
+  thumbnailUrl String     @db.VarChar(2048)
+  comments     Comment[]
+  reactions    Reaction[]
 }
 
 enum Role {
@@ -58,8 +44,7 @@ model User {
   reactions        Reaction[]
   notifications    Notification[]
   userReactions    UserReactions[]
-  pfp              Media?         @relation(fields: [pfpId], references: [id])
-  pfpId            String?        @unique
+  pfpUrl           String?        @db.VarChar(2048)
 }
 
 model Comment {
@@ -83,14 +68,13 @@ enum Notif {
 }
 
 model Notification {
-  id          String   @id @default(uuid())
-  type        Notif
-  body        String
-  url         String
-  createdAt   DateTime @default(now())
-  thumbnail   Media    @relation(fields: [thumbnailId], references: [id])
-  thumbnailId String
-  sendTo      User[]
+  id           String   @id @default(uuid())
+  type         Notif
+  body         String
+  url          String   @db.VarChar(2048)
+  createdAt    DateTime @default(now())
+  thumbnailUrl String   @db.VarChar(2048)
+  sendTo       User[]
 }
 
 model Reaction {

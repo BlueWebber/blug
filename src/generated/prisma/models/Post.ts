@@ -30,7 +30,7 @@ export type PostMinAggregateOutputType = {
   excerpt: string | null
   body: string | null
   createdAt: Date | null
-  thumbnailId: string | null
+  thumbnailUrl: string | null
 }
 
 export type PostMaxAggregateOutputType = {
@@ -39,7 +39,7 @@ export type PostMaxAggregateOutputType = {
   excerpt: string | null
   body: string | null
   createdAt: Date | null
-  thumbnailId: string | null
+  thumbnailUrl: string | null
 }
 
 export type PostCountAggregateOutputType = {
@@ -48,7 +48,7 @@ export type PostCountAggregateOutputType = {
   excerpt: number
   body: number
   createdAt: number
-  thumbnailId: number
+  thumbnailUrl: number
   _all: number
 }
 
@@ -59,7 +59,7 @@ export type PostMinAggregateInputType = {
   excerpt?: true
   body?: true
   createdAt?: true
-  thumbnailId?: true
+  thumbnailUrl?: true
 }
 
 export type PostMaxAggregateInputType = {
@@ -68,7 +68,7 @@ export type PostMaxAggregateInputType = {
   excerpt?: true
   body?: true
   createdAt?: true
-  thumbnailId?: true
+  thumbnailUrl?: true
 }
 
 export type PostCountAggregateInputType = {
@@ -77,7 +77,7 @@ export type PostCountAggregateInputType = {
   excerpt?: true
   body?: true
   createdAt?: true
-  thumbnailId?: true
+  thumbnailUrl?: true
   _all?: true
 }
 
@@ -159,7 +159,7 @@ export type PostGroupByOutputType = {
   excerpt: string
   body: string
   createdAt: Date
-  thumbnailId: string
+  thumbnailUrl: string
   _count: PostCountAggregateOutputType | null
   _min: PostMinAggregateOutputType | null
   _max: PostMaxAggregateOutputType | null
@@ -189,8 +189,7 @@ export type PostWhereInput = {
   excerpt?: Prisma.StringFilter<"Post"> | string
   body?: Prisma.StringFilter<"Post"> | string
   createdAt?: Prisma.DateTimeFilter<"Post"> | Date | string
-  thumbnailId?: Prisma.StringFilter<"Post"> | string
-  thumbnail?: Prisma.XOR<Prisma.MediaScalarRelationFilter, Prisma.MediaWhereInput>
+  thumbnailUrl?: Prisma.StringFilter<"Post"> | string
   comments?: Prisma.CommentListRelationFilter
   reactions?: Prisma.ReactionListRelationFilter
 }
@@ -201,8 +200,7 @@ export type PostOrderByWithRelationInput = {
   excerpt?: Prisma.SortOrder
   body?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  thumbnailId?: Prisma.SortOrder
-  thumbnail?: Prisma.MediaOrderByWithRelationInput
+  thumbnailUrl?: Prisma.SortOrder
   comments?: Prisma.CommentOrderByRelationAggregateInput
   reactions?: Prisma.ReactionOrderByRelationAggregateInput
 }
@@ -216,8 +214,7 @@ export type PostWhereUniqueInput = Prisma.AtLeast<{
   excerpt?: Prisma.StringFilter<"Post"> | string
   body?: Prisma.StringFilter<"Post"> | string
   createdAt?: Prisma.DateTimeFilter<"Post"> | Date | string
-  thumbnailId?: Prisma.StringFilter<"Post"> | string
-  thumbnail?: Prisma.XOR<Prisma.MediaScalarRelationFilter, Prisma.MediaWhereInput>
+  thumbnailUrl?: Prisma.StringFilter<"Post"> | string
   comments?: Prisma.CommentListRelationFilter
   reactions?: Prisma.ReactionListRelationFilter
 }, "id">
@@ -228,7 +225,7 @@ export type PostOrderByWithAggregationInput = {
   excerpt?: Prisma.SortOrder
   body?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  thumbnailId?: Prisma.SortOrder
+  thumbnailUrl?: Prisma.SortOrder
   _count?: Prisma.PostCountOrderByAggregateInput
   _max?: Prisma.PostMaxOrderByAggregateInput
   _min?: Prisma.PostMinOrderByAggregateInput
@@ -243,7 +240,7 @@ export type PostScalarWhereWithAggregatesInput = {
   excerpt?: Prisma.StringWithAggregatesFilter<"Post"> | string
   body?: Prisma.StringWithAggregatesFilter<"Post"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Post"> | Date | string
-  thumbnailId?: Prisma.StringWithAggregatesFilter<"Post"> | string
+  thumbnailUrl?: Prisma.StringWithAggregatesFilter<"Post"> | string
 }
 
 export type PostCreateInput = {
@@ -252,7 +249,7 @@ export type PostCreateInput = {
   excerpt: string
   body: string
   createdAt?: Date | string
-  thumbnail: Prisma.MediaCreateNestedOneWithoutPostsInput
+  thumbnailUrl: string
   comments?: Prisma.CommentCreateNestedManyWithoutParentPostInput
   reactions?: Prisma.ReactionCreateNestedManyWithoutPostInput
 }
@@ -263,7 +260,7 @@ export type PostUncheckedCreateInput = {
   excerpt: string
   body: string
   createdAt?: Date | string
-  thumbnailId: string
+  thumbnailUrl: string
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutParentPostInput
   reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutPostInput
 }
@@ -274,7 +271,7 @@ export type PostUpdateInput = {
   excerpt?: Prisma.StringFieldUpdateOperationsInput | string
   body?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  thumbnail?: Prisma.MediaUpdateOneRequiredWithoutPostsNestedInput
+  thumbnailUrl?: Prisma.StringFieldUpdateOperationsInput | string
   comments?: Prisma.CommentUpdateManyWithoutParentPostNestedInput
   reactions?: Prisma.ReactionUpdateManyWithoutPostNestedInput
 }
@@ -285,7 +282,7 @@ export type PostUncheckedUpdateInput = {
   excerpt?: Prisma.StringFieldUpdateOperationsInput | string
   body?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  thumbnailId?: Prisma.StringFieldUpdateOperationsInput | string
+  thumbnailUrl?: Prisma.StringFieldUpdateOperationsInput | string
   comments?: Prisma.CommentUncheckedUpdateManyWithoutParentPostNestedInput
   reactions?: Prisma.ReactionUncheckedUpdateManyWithoutPostNestedInput
 }
@@ -296,7 +293,7 @@ export type PostCreateManyInput = {
   excerpt: string
   body: string
   createdAt?: Date | string
-  thumbnailId: string
+  thumbnailUrl: string
 }
 
 export type PostUpdateManyMutationInput = {
@@ -305,6 +302,7 @@ export type PostUpdateManyMutationInput = {
   excerpt?: Prisma.StringFieldUpdateOperationsInput | string
   body?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  thumbnailUrl?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type PostUncheckedUpdateManyInput = {
@@ -313,7 +311,7 @@ export type PostUncheckedUpdateManyInput = {
   excerpt?: Prisma.StringFieldUpdateOperationsInput | string
   body?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  thumbnailId?: Prisma.StringFieldUpdateOperationsInput | string
+  thumbnailUrl?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type PostCountOrderByAggregateInput = {
@@ -322,7 +320,7 @@ export type PostCountOrderByAggregateInput = {
   excerpt?: Prisma.SortOrder
   body?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  thumbnailId?: Prisma.SortOrder
+  thumbnailUrl?: Prisma.SortOrder
 }
 
 export type PostMaxOrderByAggregateInput = {
@@ -331,7 +329,7 @@ export type PostMaxOrderByAggregateInput = {
   excerpt?: Prisma.SortOrder
   body?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  thumbnailId?: Prisma.SortOrder
+  thumbnailUrl?: Prisma.SortOrder
 }
 
 export type PostMinOrderByAggregateInput = {
@@ -340,17 +338,7 @@ export type PostMinOrderByAggregateInput = {
   excerpt?: Prisma.SortOrder
   body?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  thumbnailId?: Prisma.SortOrder
-}
-
-export type PostListRelationFilter = {
-  every?: Prisma.PostWhereInput
-  some?: Prisma.PostWhereInput
-  none?: Prisma.PostWhereInput
-}
-
-export type PostOrderByRelationAggregateInput = {
-  _count?: Prisma.SortOrder
+  thumbnailUrl?: Prisma.SortOrder
 }
 
 export type PostScalarRelationFilter = {
@@ -364,48 +352,6 @@ export type StringFieldUpdateOperationsInput = {
 
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
-}
-
-export type PostCreateNestedManyWithoutThumbnailInput = {
-  create?: Prisma.XOR<Prisma.PostCreateWithoutThumbnailInput, Prisma.PostUncheckedCreateWithoutThumbnailInput> | Prisma.PostCreateWithoutThumbnailInput[] | Prisma.PostUncheckedCreateWithoutThumbnailInput[]
-  connectOrCreate?: Prisma.PostCreateOrConnectWithoutThumbnailInput | Prisma.PostCreateOrConnectWithoutThumbnailInput[]
-  createMany?: Prisma.PostCreateManyThumbnailInputEnvelope
-  connect?: Prisma.PostWhereUniqueInput | Prisma.PostWhereUniqueInput[]
-}
-
-export type PostUncheckedCreateNestedManyWithoutThumbnailInput = {
-  create?: Prisma.XOR<Prisma.PostCreateWithoutThumbnailInput, Prisma.PostUncheckedCreateWithoutThumbnailInput> | Prisma.PostCreateWithoutThumbnailInput[] | Prisma.PostUncheckedCreateWithoutThumbnailInput[]
-  connectOrCreate?: Prisma.PostCreateOrConnectWithoutThumbnailInput | Prisma.PostCreateOrConnectWithoutThumbnailInput[]
-  createMany?: Prisma.PostCreateManyThumbnailInputEnvelope
-  connect?: Prisma.PostWhereUniqueInput | Prisma.PostWhereUniqueInput[]
-}
-
-export type PostUpdateManyWithoutThumbnailNestedInput = {
-  create?: Prisma.XOR<Prisma.PostCreateWithoutThumbnailInput, Prisma.PostUncheckedCreateWithoutThumbnailInput> | Prisma.PostCreateWithoutThumbnailInput[] | Prisma.PostUncheckedCreateWithoutThumbnailInput[]
-  connectOrCreate?: Prisma.PostCreateOrConnectWithoutThumbnailInput | Prisma.PostCreateOrConnectWithoutThumbnailInput[]
-  upsert?: Prisma.PostUpsertWithWhereUniqueWithoutThumbnailInput | Prisma.PostUpsertWithWhereUniqueWithoutThumbnailInput[]
-  createMany?: Prisma.PostCreateManyThumbnailInputEnvelope
-  set?: Prisma.PostWhereUniqueInput | Prisma.PostWhereUniqueInput[]
-  disconnect?: Prisma.PostWhereUniqueInput | Prisma.PostWhereUniqueInput[]
-  delete?: Prisma.PostWhereUniqueInput | Prisma.PostWhereUniqueInput[]
-  connect?: Prisma.PostWhereUniqueInput | Prisma.PostWhereUniqueInput[]
-  update?: Prisma.PostUpdateWithWhereUniqueWithoutThumbnailInput | Prisma.PostUpdateWithWhereUniqueWithoutThumbnailInput[]
-  updateMany?: Prisma.PostUpdateManyWithWhereWithoutThumbnailInput | Prisma.PostUpdateManyWithWhereWithoutThumbnailInput[]
-  deleteMany?: Prisma.PostScalarWhereInput | Prisma.PostScalarWhereInput[]
-}
-
-export type PostUncheckedUpdateManyWithoutThumbnailNestedInput = {
-  create?: Prisma.XOR<Prisma.PostCreateWithoutThumbnailInput, Prisma.PostUncheckedCreateWithoutThumbnailInput> | Prisma.PostCreateWithoutThumbnailInput[] | Prisma.PostUncheckedCreateWithoutThumbnailInput[]
-  connectOrCreate?: Prisma.PostCreateOrConnectWithoutThumbnailInput | Prisma.PostCreateOrConnectWithoutThumbnailInput[]
-  upsert?: Prisma.PostUpsertWithWhereUniqueWithoutThumbnailInput | Prisma.PostUpsertWithWhereUniqueWithoutThumbnailInput[]
-  createMany?: Prisma.PostCreateManyThumbnailInputEnvelope
-  set?: Prisma.PostWhereUniqueInput | Prisma.PostWhereUniqueInput[]
-  disconnect?: Prisma.PostWhereUniqueInput | Prisma.PostWhereUniqueInput[]
-  delete?: Prisma.PostWhereUniqueInput | Prisma.PostWhereUniqueInput[]
-  connect?: Prisma.PostWhereUniqueInput | Prisma.PostWhereUniqueInput[]
-  update?: Prisma.PostUpdateWithWhereUniqueWithoutThumbnailInput | Prisma.PostUpdateWithWhereUniqueWithoutThumbnailInput[]
-  updateMany?: Prisma.PostUpdateManyWithWhereWithoutThumbnailInput | Prisma.PostUpdateManyWithWhereWithoutThumbnailInput[]
-  deleteMany?: Prisma.PostScalarWhereInput | Prisma.PostScalarWhereInput[]
 }
 
 export type PostCreateNestedOneWithoutCommentsInput = {
@@ -436,71 +382,13 @@ export type PostUpdateOneRequiredWithoutReactionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PostUpdateToOneWithWhereWithoutReactionsInput, Prisma.PostUpdateWithoutReactionsInput>, Prisma.PostUncheckedUpdateWithoutReactionsInput>
 }
 
-export type PostCreateWithoutThumbnailInput = {
-  id?: string
-  title: string
-  excerpt: string
-  body: string
-  createdAt?: Date | string
-  comments?: Prisma.CommentCreateNestedManyWithoutParentPostInput
-  reactions?: Prisma.ReactionCreateNestedManyWithoutPostInput
-}
-
-export type PostUncheckedCreateWithoutThumbnailInput = {
-  id?: string
-  title: string
-  excerpt: string
-  body: string
-  createdAt?: Date | string
-  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutParentPostInput
-  reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutPostInput
-}
-
-export type PostCreateOrConnectWithoutThumbnailInput = {
-  where: Prisma.PostWhereUniqueInput
-  create: Prisma.XOR<Prisma.PostCreateWithoutThumbnailInput, Prisma.PostUncheckedCreateWithoutThumbnailInput>
-}
-
-export type PostCreateManyThumbnailInputEnvelope = {
-  data: Prisma.PostCreateManyThumbnailInput | Prisma.PostCreateManyThumbnailInput[]
-  skipDuplicates?: boolean
-}
-
-export type PostUpsertWithWhereUniqueWithoutThumbnailInput = {
-  where: Prisma.PostWhereUniqueInput
-  update: Prisma.XOR<Prisma.PostUpdateWithoutThumbnailInput, Prisma.PostUncheckedUpdateWithoutThumbnailInput>
-  create: Prisma.XOR<Prisma.PostCreateWithoutThumbnailInput, Prisma.PostUncheckedCreateWithoutThumbnailInput>
-}
-
-export type PostUpdateWithWhereUniqueWithoutThumbnailInput = {
-  where: Prisma.PostWhereUniqueInput
-  data: Prisma.XOR<Prisma.PostUpdateWithoutThumbnailInput, Prisma.PostUncheckedUpdateWithoutThumbnailInput>
-}
-
-export type PostUpdateManyWithWhereWithoutThumbnailInput = {
-  where: Prisma.PostScalarWhereInput
-  data: Prisma.XOR<Prisma.PostUpdateManyMutationInput, Prisma.PostUncheckedUpdateManyWithoutThumbnailInput>
-}
-
-export type PostScalarWhereInput = {
-  AND?: Prisma.PostScalarWhereInput | Prisma.PostScalarWhereInput[]
-  OR?: Prisma.PostScalarWhereInput[]
-  NOT?: Prisma.PostScalarWhereInput | Prisma.PostScalarWhereInput[]
-  id?: Prisma.StringFilter<"Post"> | string
-  title?: Prisma.StringFilter<"Post"> | string
-  excerpt?: Prisma.StringFilter<"Post"> | string
-  body?: Prisma.StringFilter<"Post"> | string
-  createdAt?: Prisma.DateTimeFilter<"Post"> | Date | string
-  thumbnailId?: Prisma.StringFilter<"Post"> | string
-}
-
 export type PostCreateWithoutCommentsInput = {
   id?: string
   title: string
   excerpt: string
   body: string
   createdAt?: Date | string
-  thumbnail: Prisma.MediaCreateNestedOneWithoutPostsInput
+  thumbnailUrl: string
   reactions?: Prisma.ReactionCreateNestedManyWithoutPostInput
 }
 
@@ -510,7 +398,7 @@ export type PostUncheckedCreateWithoutCommentsInput = {
   excerpt: string
   body: string
   createdAt?: Date | string
-  thumbnailId: string
+  thumbnailUrl: string
   reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutPostInput
 }
 
@@ -536,7 +424,7 @@ export type PostUpdateWithoutCommentsInput = {
   excerpt?: Prisma.StringFieldUpdateOperationsInput | string
   body?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  thumbnail?: Prisma.MediaUpdateOneRequiredWithoutPostsNestedInput
+  thumbnailUrl?: Prisma.StringFieldUpdateOperationsInput | string
   reactions?: Prisma.ReactionUpdateManyWithoutPostNestedInput
 }
 
@@ -546,7 +434,7 @@ export type PostUncheckedUpdateWithoutCommentsInput = {
   excerpt?: Prisma.StringFieldUpdateOperationsInput | string
   body?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  thumbnailId?: Prisma.StringFieldUpdateOperationsInput | string
+  thumbnailUrl?: Prisma.StringFieldUpdateOperationsInput | string
   reactions?: Prisma.ReactionUncheckedUpdateManyWithoutPostNestedInput
 }
 
@@ -556,7 +444,7 @@ export type PostCreateWithoutReactionsInput = {
   excerpt: string
   body: string
   createdAt?: Date | string
-  thumbnail: Prisma.MediaCreateNestedOneWithoutPostsInput
+  thumbnailUrl: string
   comments?: Prisma.CommentCreateNestedManyWithoutParentPostInput
 }
 
@@ -566,7 +454,7 @@ export type PostUncheckedCreateWithoutReactionsInput = {
   excerpt: string
   body: string
   createdAt?: Date | string
-  thumbnailId: string
+  thumbnailUrl: string
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutParentPostInput
 }
 
@@ -592,7 +480,7 @@ export type PostUpdateWithoutReactionsInput = {
   excerpt?: Prisma.StringFieldUpdateOperationsInput | string
   body?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  thumbnail?: Prisma.MediaUpdateOneRequiredWithoutPostsNestedInput
+  thumbnailUrl?: Prisma.StringFieldUpdateOperationsInput | string
   comments?: Prisma.CommentUpdateManyWithoutParentPostNestedInput
 }
 
@@ -602,44 +490,8 @@ export type PostUncheckedUpdateWithoutReactionsInput = {
   excerpt?: Prisma.StringFieldUpdateOperationsInput | string
   body?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  thumbnailId?: Prisma.StringFieldUpdateOperationsInput | string
+  thumbnailUrl?: Prisma.StringFieldUpdateOperationsInput | string
   comments?: Prisma.CommentUncheckedUpdateManyWithoutParentPostNestedInput
-}
-
-export type PostCreateManyThumbnailInput = {
-  id?: string
-  title: string
-  excerpt: string
-  body: string
-  createdAt?: Date | string
-}
-
-export type PostUpdateWithoutThumbnailInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  excerpt?: Prisma.StringFieldUpdateOperationsInput | string
-  body?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  comments?: Prisma.CommentUpdateManyWithoutParentPostNestedInput
-  reactions?: Prisma.ReactionUpdateManyWithoutPostNestedInput
-}
-
-export type PostUncheckedUpdateWithoutThumbnailInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  excerpt?: Prisma.StringFieldUpdateOperationsInput | string
-  body?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  comments?: Prisma.CommentUncheckedUpdateManyWithoutParentPostNestedInput
-  reactions?: Prisma.ReactionUncheckedUpdateManyWithoutPostNestedInput
-}
-
-export type PostUncheckedUpdateManyWithoutThumbnailInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  excerpt?: Prisma.StringFieldUpdateOperationsInput | string
-  body?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -688,8 +540,7 @@ export type PostSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   excerpt?: boolean
   body?: boolean
   createdAt?: boolean
-  thumbnailId?: boolean
-  thumbnail?: boolean | Prisma.MediaDefaultArgs<ExtArgs>
+  thumbnailUrl?: boolean
   comments?: boolean | Prisma.Post$commentsArgs<ExtArgs>
   reactions?: boolean | Prisma.Post$reactionsArgs<ExtArgs>
   _count?: boolean | Prisma.PostCountOutputTypeDefaultArgs<ExtArgs>
@@ -701,8 +552,7 @@ export type PostSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   excerpt?: boolean
   body?: boolean
   createdAt?: boolean
-  thumbnailId?: boolean
-  thumbnail?: boolean | Prisma.MediaDefaultArgs<ExtArgs>
+  thumbnailUrl?: boolean
 }, ExtArgs["result"]["post"]>
 
 export type PostSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -711,8 +561,7 @@ export type PostSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   excerpt?: boolean
   body?: boolean
   createdAt?: boolean
-  thumbnailId?: boolean
-  thumbnail?: boolean | Prisma.MediaDefaultArgs<ExtArgs>
+  thumbnailUrl?: boolean
 }, ExtArgs["result"]["post"]>
 
 export type PostSelectScalar = {
@@ -721,27 +570,21 @@ export type PostSelectScalar = {
   excerpt?: boolean
   body?: boolean
   createdAt?: boolean
-  thumbnailId?: boolean
+  thumbnailUrl?: boolean
 }
 
-export type PostOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "excerpt" | "body" | "createdAt" | "thumbnailId", ExtArgs["result"]["post"]>
+export type PostOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "excerpt" | "body" | "createdAt" | "thumbnailUrl", ExtArgs["result"]["post"]>
 export type PostInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  thumbnail?: boolean | Prisma.MediaDefaultArgs<ExtArgs>
   comments?: boolean | Prisma.Post$commentsArgs<ExtArgs>
   reactions?: boolean | Prisma.Post$reactionsArgs<ExtArgs>
   _count?: boolean | Prisma.PostCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type PostIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  thumbnail?: boolean | Prisma.MediaDefaultArgs<ExtArgs>
-}
-export type PostIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  thumbnail?: boolean | Prisma.MediaDefaultArgs<ExtArgs>
-}
+export type PostIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type PostIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $PostPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Post"
   objects: {
-    thumbnail: Prisma.$MediaPayload<ExtArgs>
     comments: Prisma.$CommentPayload<ExtArgs>[]
     reactions: Prisma.$ReactionPayload<ExtArgs>[]
   }
@@ -751,7 +594,7 @@ export type $PostPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     excerpt: string
     body: string
     createdAt: Date
-    thumbnailId: string
+    thumbnailUrl: string
   }, ExtArgs["result"]["post"]>
   composites: {}
 }
@@ -1146,7 +989,6 @@ readonly fields: PostFieldRefs;
  */
 export interface Prisma__PostClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  thumbnail<T extends Prisma.MediaDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MediaDefaultArgs<ExtArgs>>): Prisma.Prisma__MediaClient<runtime.Types.Result.GetResult<Prisma.$MediaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   comments<T extends Prisma.Post$commentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Post$commentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reactions<T extends Prisma.Post$reactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Post$reactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1183,7 +1025,7 @@ export interface PostFieldRefs {
   readonly excerpt: Prisma.FieldRef<"Post", 'String'>
   readonly body: Prisma.FieldRef<"Post", 'String'>
   readonly createdAt: Prisma.FieldRef<"Post", 'DateTime'>
-  readonly thumbnailId: Prisma.FieldRef<"Post", 'String'>
+  readonly thumbnailUrl: Prisma.FieldRef<"Post", 'String'>
 }
     
 
@@ -1438,10 +1280,6 @@ export type PostCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions
    */
   data: Prisma.PostCreateManyInput | Prisma.PostCreateManyInput[]
   skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PostIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1512,10 +1350,6 @@ export type PostUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions
    * Limit how many Posts to update.
    */
   limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PostIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

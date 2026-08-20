@@ -2,16 +2,16 @@ import {renderFile} from 'pug';
 import {static as expressStatic, Router} from 'express';
 import { join as pathJoin } from 'path';
 import Joi from "joi";
+import argon2 from "argon2";
 import { prisma, enums } from "../../db.ts";
+import { mdToHtml, mdToPlaintext } from '../../utils/markdown.ts';
+import  { createToken } from "../../utils/jwt.ts";
 import { validateJson } from '../../middleware/jsonValidator.ts';
 import { authJwt, OnDenied } from '../../middleware/auth.ts';
-import argon2 from "argon2";
-import  { createToken } from "../../utils/jwt.ts";
 import config from "../../express.config.ts";
 
 const __dirname = import.meta.dirname;
 const html = pathJoin(__dirname, 'html');
-const staticFiles = pathJoin(__dirname, 'static');
 const js = pathJoin(__dirname, 'js');
 const css = pathJoin(__dirname, 'css');
 
@@ -24,19 +24,20 @@ adminRouter.get('/', (req, res) => {
   return res.send(renderFile(pathJoin(html, 'login.pug'), {title: "Admin Login"}));
 });
 
-const userSchema = Joi.object({
+type UserType = {
+  username: string;
+  password: string;
+}
+
+const userSchema = Joi.object<UserType>({
   username: Joi.string().max(30).required(),
   password: Joi.string().max(100).required(),
 });
 
-adminRouter.post('/login', validateJson(userSchema), async (req, res) => {
-  if (res.locals.error) {
-    return res.status(401).json({message: res.locals.error});
-  }
-
+adminRouter.post('/login', validateJson(userSchema, 401), async (req, res) => {
   const errMessage = "Incorrect Username or Password";
 
-  const {username, password}: {username: string, password: string} = res.locals.value;
+  const {username, password}: UserType = res.locals.value;
   const user = await prisma.user.findUnique({ where: {username: username}});
 
   if (user && await argon2.verify(user.passwordhash, password)) {
@@ -52,5 +53,42 @@ adminRouter.post('/login', validateJson(userSchema), async (req, res) => {
 adminRouter.get('/panel', authJwt(OnDenied.Redirect, {audience: enums.Role.ADMIN}, "/admin"), (req, res) => {
   return res.send(renderFile(pathJoin(html, 'index.pug'), {title: "Admin Panel"}));
 });
+
+type PostType = {
+  title: string;
+  body: string;
+  thumbnailUrl: string;
+}
+
+const postSchema = Joi.object<PostType>({
+  title: Joi.string().max(255).required(),
+  body: Joi.string().max(255).required(),
+  thumbnailUrl: Joi.string().max(255).required()
+})
+
+
+adminRouter.post('/create-post', 
+  authJwt(OnDenied.Redirect, {audience: enums.Role.ADMIN}, "/admin"), 
+  validateJson(postSchema, 400), 
+  async (req, res) => {
+    const { title, body, thumbnailUrl }: PostType = res.locals.value;
+    const htmlBody = mdToHtml(body);
+    const plainBody = mdToPlaintext(body);
+    const excerpt = plainBody.slice(0, 255);
+
+    const post = await prisma.post.create({
+      data: {
+        title,
+        body: htmlBody,
+        excerpt,
+        thumbnailUrl
+      }
+    });
+
+    return res.status(200).json({
+      post
+    });
+  }
+)
 
 export { adminRouter as default };

@@ -46,3 +46,20 @@
 p {
     text-align: left;
 }
+
+#emoji-picker-div {
+    position: absolute;
+    top: 0;
+    left: 0;
+    min-width: 100vw;
+    min-height: 100vh;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--shaded);
+}
+
+.visible {
+    display: flex !important;
+    z-index: 3;
+}
