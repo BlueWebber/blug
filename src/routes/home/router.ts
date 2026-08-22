@@ -1,4 +1,3 @@
-import {renderFile} from 'pug';
 import {static as expressStatic, Router} from 'express';
 import { join as pathJoin } from 'path';
 const __dirname = import.meta.dirname;
@@ -10,7 +9,7 @@ const homeRouter = Router();
 homeRouter.use('/css', expressStatic(css));
 
 homeRouter.get('/', (req, res) => {
-  return res.send(renderFile(pathJoin(html, 'index.pug'), {title: "Home"}));
+  return res.render(pathJoin(html, 'index.pug'), {title: "Home"});
 });
 
 export { homeRouter as default };

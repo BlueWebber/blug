@@ -35,8 +35,12 @@ html(lang="en")
                 a(href="/") Home
                 a(href="/posts") Posts
                 a(href="/about-blug") About
-                a(href="/register") Register
-                a(href="/login") Login
+                if (jwtPayload) 
+                    a(href="/profiles/me") Me
+                    a(href="/logout") Logout
+                else 
+                    a(href="/register") Register
+                    a(href="/login") Login
                 a(href="/contact") Contact
         img(id="background-image" src="/public/sapphire.png")
         main

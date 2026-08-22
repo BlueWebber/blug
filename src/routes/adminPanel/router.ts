@@ -1,4 +1,3 @@
-import {renderFile} from 'pug';
 import {static as expressStatic, Router} from 'express';
 import { join as pathJoin } from 'path';
 import Joi from "joi";
@@ -21,7 +20,7 @@ adminRouter.use('/js', expressStatic(js));
 adminRouter.use('/css', expressStatic(css));
 
 adminRouter.get('/', (req, res) => {
-  return res.send(renderFile(pathJoin(html, 'login.pug'), {title: "Admin Login"}));
+  return res.render(pathJoin(html, 'login.pug'), {title: "Admin Login"});
 });
 
 type UserType = {
@@ -51,7 +50,7 @@ adminRouter.post('/login', validateJson(userSchema, 401), async (req, res) => {
 });
 
 adminRouter.get('/panel', authJwt(OnDenied.Redirect, {audience: enums.Role.ADMIN}, "/admin"), (req, res) => {
-  return res.send(renderFile(pathJoin(html, 'index.pug'), {title: "Admin Panel"}));
+  return res.render(pathJoin(html, 'index.pug'), {title: "Admin Panel"});
 });
 
 type PostType = {

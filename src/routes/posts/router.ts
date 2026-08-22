@@ -1,4 +1,3 @@
-import {renderFile} from 'pug';
 import {static as expressStatic, Router} from 'express';
 import Joi from 'joi';
 import { join as pathJoin } from 'path';
@@ -18,7 +17,7 @@ const postsRouter = Router();
 postsRouter.use('/js', expressStatic(js));
 postsRouter.use('/css', expressStatic(css));
 
-postsRouter.get('/', getJwt, async (req, res) => {
+postsRouter.get('/', async (req, res) => {
   const posts = await prisma.post.findMany({include: {reactions: true}});
 
   if (res.locals.jwtPayload) {
@@ -41,7 +40,7 @@ postsRouter.get('/', getJwt, async (req, res) => {
     }
   }
 
-  return res.send(renderFile(pathJoin(html, 'index.pug'), {title: "Posts", posts, loggedOut: !Boolean(res.locals.jwtPayload)}));
+  return res.render(pathJoin(html, 'index.pug'), {title: "Posts", posts, loggedOut: !Boolean(res.locals.jwtPayload)});
 });
 
 postsRouter.get("/all", 
@@ -53,7 +52,7 @@ postsRouter.get("/all",
   }
 )
 
-postsRouter.get('/:postId', getJwt, async (req, res) => {
+postsRouter.get('/:postId', async (req, res) => {
   const postId = req.params['postId'] as string;
   const postInDb = await prisma.post.findUnique({where: {id: postId}, include: {reactions: true}});
   if (!postInDb) {
@@ -78,7 +77,7 @@ postsRouter.get('/:postId', getJwt, async (req, res) => {
       }
     }
   }
-    return res.send(renderFile(pathJoin(html, 'post.pug'), {title: postInDb.title, post: postInDb}));
+    return res.render(pathJoin(html, 'post.pug'), {title: postInDb.title, post: postInDb});
   }
 })
 

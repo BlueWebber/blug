@@ -14,7 +14,7 @@ registerRouter.use('/js', expressStatic(js));
 registerRouter.use('/css', expressStatic(css));
 
 registerRouter.get('/', (req, res) => {
-  return res.send(renderFile(pathJoin(html, 'index.pug'), {title: "Register"}));
+  return res.render(pathJoin(html, 'index.pug'), {title: "Register"});
 });
 
 export { registerRouter as default };
