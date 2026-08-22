@@ -17,6 +17,22 @@ block append content
         | Submit
       label(class="status" id="post-status")
 
+    form(id="edit-post")
+      label(class="header")
+        | Edit Post
+      button(id="reload-posts")
+        | Reload Posts
+      select(id="post-selector")
+      div(class="input-fields")
+        input(name="title", placeholder="Title...")
+        input(name="thumbnailUrl" placeholder="Thumbnail URL...")
+        textarea(name="body", placeholder="Body..." rows="8")
+      button(type="submit" id="edit-post-button")
+        | Submit
+      button(id="post-delete-button")
+        | Delete
+      label(class="status" id="edit-post-status")
+
     form(id="media")
       label(class="header")
         | Media Upload

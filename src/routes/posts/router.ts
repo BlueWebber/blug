@@ -1,50 +1,11 @@
-/*
-type reaction = {
-  emoji: string;
-  count: number;
-  isOwn?: boolean;
-};
-
-type Post = {
-  title: string;
-  excerpt: string;
-  body: string;
-  imgUrl: string;
-  imgAlt: string;
-  commentCount: number;
-  id: string;
-  reactions?: reaction[];
-};
-
-const postExample: Post = {
-    title: "lorem ipsum lorem ipsum lorem ipsum",
-    excerpt: "lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum",
-    body: "<h2>lorem ipsum</h2> <p>lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsumlorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum </p> <p>lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum</p>",
-    imgUrl: "/public/sapphire.png",
-    imgAlt: "hello hello",
-    id: "123",
-    commentCount: 1,
-    reactions: [
-      {emoji: "💗", count: 1},
-      {emoji: "😀", count: 1, isOwn: true}
-    ]
-  };
-
-let posts: Post[] = [];
-
-for (let i = 0; i <= 9; i++) {
-  const post = {...postExample};
-  post.id = i.toString();
-  posts.push(post);
-}
-*/
 import {renderFile} from 'pug';
 import {static as expressStatic, Router} from 'express';
 import Joi from 'joi';
 import { join as pathJoin } from 'path';
-import { prisma } from '../../db.ts';
+import { prisma, enums } from '../../db.ts';
 import { authJwt, OnDenied, getJwt } from '../../middleware/auth.ts';
 import { validateJson } from '../../middleware/jsonValidator.ts';
+import { htmlToMd } from '../../utils/markdown.ts';
 import type { JwtPayload } from 'jsonwebtoken';
 
 const __dirname = import.meta.dirname;
@@ -82,6 +43,15 @@ postsRouter.get('/', getJwt, async (req, res) => {
 
   return res.send(renderFile(pathJoin(html, 'index.pug'), {title: "Posts", posts, loggedOut: !Boolean(res.locals.jwtPayload)}));
 });
+
+postsRouter.get("/all", 
+  authJwt(OnDenied.Json, {audience: enums.Role.ADMIN}, "/admin"), 
+  async (req, res) => {
+    const posts = await prisma.post.findMany();
+    posts.forEach(post => post.body = htmlToMd(post.body))
+    return res.status(200).json({ posts });
+  }
+)
 
 postsRouter.get('/:postId', getJwt, async (req, res) => {
   const postId = req.params['postId'] as string;

@@ -50,15 +50,15 @@ model User {
 
 model Comment {
   id              String     @id @default(uuid())
-  user            User       @relation(fields: [userId], references: [id])
+  user            User       @relation(fields: [userId], references: [id], onDelete: Cascade)
   userId          String
   body            String     @db.VarChar(5000)
   createdAt       DateTime   @default(now())
   editedAt        DateTime?  @default(now())
   comments        Comment[]  @relation("comments")
-  parentPost      Post       @relation(fields: [parentPostId], references: [id])
+  parentPost      Post       @relation(fields: [parentPostId], references: [id], onDelete: Cascade)
   parentPostId    String
-  parentComment   Comment?   @relation("comments", fields: [parentCommentId], references: [id])
+  parentComment   Comment?   @relation("comments", fields: [parentCommentId], references: [id], onDelete: Cascade)
   parentCommentId String?
 }
 
@@ -81,7 +81,7 @@ model Reaction {
   id            String          @id @default(uuid())
   emoji         String          @db.VarChar(1)
   count         Int             @default(1)
-  post          Post            @relation(fields: [postId], references: [id])
+  post          Post            @relation(fields: [postId], references: [id], onDelete: Cascade)
   postId        String
   users         User[]
   userReactions UserReactions[]

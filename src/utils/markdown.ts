@@ -1,9 +1,16 @@
 import showdown from 'showdown';
+import TurndownService from 'turndown';
+
 const markdownConverter = new showdown.Converter();
+const turndownService = new TurndownService();
 
 export const mdToHtml = (markdown: string) => {
-    return markdownConverter.makeHtml(markdown)
+  return markdownConverter.makeHtml(markdown)
 };
+
+export const htmlToMd = (html: string) => {
+  return turndownService.turndown(html);
+}
 
 export const mdToPlaintext = (markdown: string) => {
   if (!markdown) return '';

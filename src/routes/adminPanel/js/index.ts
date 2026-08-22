@@ -33,6 +33,106 @@ postForm.onsubmit = async (event) => {
 }
 
 
+type Post = {
+  id: string;
+  thumbnailUrl: string;
+  title: string;
+  body: string;
+}
+
+const editPostForm = document.getElementById("edit-post") as HTMLFormElement;
+const postSelector = document.getElementById("post-selector") as HTMLSelectElement;
+const editPostStatus = document.getElementById("edit-post-status") as HTMLLabelElement
+const editPostButton = document.getElementById('edit-post-button') as HTMLButtonElement;
+const reloadPosts = document.getElementById('reload-posts') as HTMLButtonElement;
+const postDeleteButton = document.getElementById('post-delete-button') as HTMLButtonElement;
+let posts: Post[] = [];
+
+const selectPost = (currentPost: Post) => {
+  postSelector.value = currentPost.id;
+  (editPostForm.querySelector('input[name="title"]') as HTMLInputElement).value = currentPost.title;
+  (editPostForm.querySelector('input[name="thumbnailUrl"]') as HTMLInputElement).value = currentPost.thumbnailUrl;
+  (editPostForm.querySelector('textarea[name="body"]') as HTMLInputElement).value = currentPost.body;
+}
+
+const loadPosts = async () => {
+  reloadPosts.classList.toggle('loading');
+  const postsRequest = await fetch("/posts/all");
+  posts = (await postsRequest.json())["posts"];
+  postSelector.replaceChildren();
+
+  posts.forEach((post) => {
+    const postSelect = document.createElement("option");
+    postSelect.value = post.id;
+    postSelect.innerHTML = post.title;
+    postSelector.appendChild(postSelect);
+  });
+
+  if (posts.length) {
+     editPostForm.classList.remove("inactive");
+     selectPost(posts[0]!);
+  } else {
+    editPostForm.classList.add("inactive");
+  }
+
+  reloadPosts.classList.toggle('loading');
+}
+
+reloadPosts.onclick = (e) => {
+  e.preventDefault();
+  loadPosts();
+}
+
+postDeleteButton.onclick = async (e) => {
+  e.preventDefault();
+  postDeleteButton.classList.toggle('loading');
+  await fetch(`/admin/post/${postSelector.value}`, {
+    method: "DELETE"
+  });
+  postDeleteButton.classList.toggle('loading');
+  editPostStatus.innerHTML = "Post Deleted Successfully"
+}
+
+
+
+await loadPosts();
+
+postSelector.addEventListener('change', () => {
+    const selectedValue = postSelector.value;
+    const currentPost = posts.find(p => p.id === selectedValue)!;
+    selectPost(currentPost);
+});
+
+editPostForm.onsubmit = async (event) => {
+  event.preventDefault();
+  editPostButton.classList.toggle('loading');
+  const formData = getFormData<string>(editPostForm);
+  const selectedPost = postSelector.value;
+
+  try {
+    const response = await fetch(`/admin/post/${selectedPost}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(formData)
+    });
+
+    if (!response.ok) {
+      const json = await response.json();
+      editPostStatus.innerHTML = json.message;
+    } else {
+      editPostStatus.innerHTML = "Edited Post Successfully";
+    }
+    
+  } catch (error) {
+    editPostStatus.innerHTML = "Internal Error";
+    console.log(error);
+  }
+  editPostButton.classList.toggle('loading');
+}
+
+
 const mediaForm = document.getElementById('media') as HTMLFormElement;
 const mediaStatus = document.getElementById('media-status') as HTMLLabelElement;
 const uploadButton = document.getElementById('upload-button') as HTMLButtonElement;

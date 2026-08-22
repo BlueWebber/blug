@@ -91,4 +91,65 @@ adminRouter.post('/post',
   }
 )
 
+adminRouter.put("/post/:postId",  
+  authJwt(OnDenied.Redirect, {audience: enums.Role.ADMIN}, "/admin"), 
+  validateJson(postSchema, 400), 
+  async (req, res) => {
+    const { title, body, thumbnailUrl }: PostType = res.locals.value;
+    const postId = req.params['postId'] as string;
+    const htmlBody = mdToHtml(body);
+    const plainBody = mdToPlaintext(body);
+    const excerpt = plainBody.slice(0, 255);
+
+    const postInDb = await prisma.post.findUnique({
+      where: {
+        id: postId
+      }
+    });
+
+    if (!postInDb) {
+      return res.status(404).json({message: "Post Not Found"});
+    }
+
+    const editedPost = await prisma.post.update({
+      where: {
+        id: postId
+      },
+      data: {
+        title,
+        body: htmlBody,
+        excerpt,
+        thumbnailUrl
+      }
+    });
+
+    return res.status(200).json({
+      editedPost
+    });
+  }
+)
+
+adminRouter.delete("/post/:postId", 
+  authJwt(OnDenied.Redirect, {audience: enums.Role.ADMIN}, "/admin"), 
+  async (req, res) => {
+  const postId = req.params['postId'] as string;
+  const postInDb = await prisma.post.findUnique({
+      where: {
+        id: postId
+      }
+    });
+
+  if (!postInDb) {
+    return res.status(404).json({message: "Post Not Found"});
+  }
+
+  await prisma.post.delete({
+    where: {
+      id: postId
+    }
+  });
+
+  return res.status(204).end();
+})
+
 export { adminRouter as default };

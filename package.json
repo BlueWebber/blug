@@ -12,6 +12,7 @@
   "dependencies": {
     "@prisma/adapter-pg": "^7.9.1",
     "@prisma/client": "^7.9.1",
+    "@types/turndown": "^5.0.6",
     "argon2": "^0.45.1",
     "cookie-parser": "^1.4.7",
     "dotenv": "^17.4.2",
@@ -22,7 +23,8 @@
     "pg": "^8.23.0",
     "prisma": "^7.9.1",
     "pug": "^3.0.4",
-    "showdown": "^2.1.0"
+    "showdown": "^2.1.0",
+    "turndown": "^7.2.4"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
