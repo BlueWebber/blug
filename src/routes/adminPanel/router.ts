@@ -63,11 +63,11 @@ type PostType = {
 const postSchema = Joi.object<PostType>({
   title: Joi.string().max(255).required(),
   body: Joi.string().max(255).required(),
-  thumbnailUrl: Joi.string().max(255).required()
+  thumbnailUrl: Joi.string().max(255).required().label("thumbnail URL")
 })
 
 
-adminRouter.post('/create-post', 
+adminRouter.post('/post', 
   authJwt(OnDenied.Redirect, {audience: enums.Role.ADMIN}, "/admin"), 
   validateJson(postSchema, 400), 
   async (req, res) => {

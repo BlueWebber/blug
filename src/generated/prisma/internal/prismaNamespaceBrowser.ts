@@ -81,7 +81,8 @@ export const PostScalarFieldEnum = {
   excerpt: 'excerpt',
   body: 'body',
   createdAt: 'createdAt',
-  thumbnailUrl: 'thumbnailUrl'
+  thumbnailUrl: 'thumbnailUrl',
+  commentCount: 'commentCount'
 } as const
 
 export type PostScalarFieldEnum = (typeof PostScalarFieldEnum)[keyof typeof PostScalarFieldEnum]
@@ -132,8 +133,7 @@ export const ReactionScalarFieldEnum = {
   id: 'id',
   emoji: 'emoji',
   count: 'count',
-  postId: 'postId',
-  commentId: 'commentId'
+  postId: 'postId'
 } as const
 
 export type ReactionScalarFieldEnum = (typeof ReactionScalarFieldEnum)[keyof typeof ReactionScalarFieldEnum]

@@ -14,6 +14,7 @@ model Post {
   body         String
   createdAt    DateTime   @default(now())
   thumbnailUrl String     @db.VarChar(2048)
+  commentCount Int        @default(0)
   comments     Comment[]
   reactions    Reaction[]
 }
@@ -54,7 +55,6 @@ model Comment {
   body            String     @db.VarChar(5000)
   createdAt       DateTime   @default(now())
   editedAt        DateTime?  @default(now())
-  reactions       Reaction[]
   comments        Comment[]  @relation("comments")
   parentPost      Post       @relation(fields: [parentPostId], references: [id])
   parentPostId    String
@@ -83,8 +83,6 @@ model Reaction {
   count         Int             @default(1)
   post          Post            @relation(fields: [postId], references: [id])
   postId        String
-  comment       Comment?        @relation(fields: [commentId], references: [id])
-  commentId     String?
   users         User[]
   userReactions UserReactions[]
 }
@@ -92,8 +90,9 @@ model Reaction {
 model UserReactions {
   id         String   @id @default(uuid())
   createdAt  DateTime @default(now())
-  user       User     @relation(fields: [userId], references: [id])
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   userId     String
-  reaction   Reaction @relation(fields: [reactionId], references: [id])
+  reaction   Reaction @relation(fields: [reactionId], references: [id], onDelete: Cascade)
   reactionId String
+  @@unique([reactionId, userId])
 }

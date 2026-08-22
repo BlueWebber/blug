@@ -18,8 +18,8 @@ block append content
         a(href= "/posts/" + post.id)
           label= post.title
           p= post.excerpt
-          img(src= post.imgUrl alt= post.imgAlt)
-        div(class="reactions" data-for= post.id)
+          img(src= post.thumbnailUrl alt= post.imgAlt)
+        div(class="reactions" data-for= post.id data-disabled= loggedOut)
           each reaction in post.reactions 
             if (reaction.isOwn) 
               span(class="own-reaction" data-reaction= reaction.emoji data-count = reaction.count data-for= post.id)

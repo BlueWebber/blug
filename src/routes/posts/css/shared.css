@@ -63,3 +63,11 @@ p {
     display: flex !important;
     z-index: 3;
 }
+
+hr {
+    margin: 1rem 0rem;
+}
+
+div[data-disabled=true] {
+    pointer-events: none;
+}

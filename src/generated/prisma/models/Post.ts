@@ -20,8 +20,18 @@ export type PostModel = runtime.Types.Result.DefaultSelection<Prisma.$PostPayloa
 
 export type AggregatePost = {
   _count: PostCountAggregateOutputType | null
+  _avg: PostAvgAggregateOutputType | null
+  _sum: PostSumAggregateOutputType | null
   _min: PostMinAggregateOutputType | null
   _max: PostMaxAggregateOutputType | null
+}
+
+export type PostAvgAggregateOutputType = {
+  commentCount: number | null
+}
+
+export type PostSumAggregateOutputType = {
+  commentCount: number | null
 }
 
 export type PostMinAggregateOutputType = {
@@ -31,6 +41,7 @@ export type PostMinAggregateOutputType = {
   body: string | null
   createdAt: Date | null
   thumbnailUrl: string | null
+  commentCount: number | null
 }
 
 export type PostMaxAggregateOutputType = {
@@ -40,6 +51,7 @@ export type PostMaxAggregateOutputType = {
   body: string | null
   createdAt: Date | null
   thumbnailUrl: string | null
+  commentCount: number | null
 }
 
 export type PostCountAggregateOutputType = {
@@ -49,9 +61,18 @@ export type PostCountAggregateOutputType = {
   body: number
   createdAt: number
   thumbnailUrl: number
+  commentCount: number
   _all: number
 }
 
+
+export type PostAvgAggregateInputType = {
+  commentCount?: true
+}
+
+export type PostSumAggregateInputType = {
+  commentCount?: true
+}
 
 export type PostMinAggregateInputType = {
   id?: true
@@ -60,6 +81,7 @@ export type PostMinAggregateInputType = {
   body?: true
   createdAt?: true
   thumbnailUrl?: true
+  commentCount?: true
 }
 
 export type PostMaxAggregateInputType = {
@@ -69,6 +91,7 @@ export type PostMaxAggregateInputType = {
   body?: true
   createdAt?: true
   thumbnailUrl?: true
+  commentCount?: true
 }
 
 export type PostCountAggregateInputType = {
@@ -78,6 +101,7 @@ export type PostCountAggregateInputType = {
   body?: true
   createdAt?: true
   thumbnailUrl?: true
+  commentCount?: true
   _all?: true
 }
 
@@ -119,6 +143,18 @@ export type PostAggregateArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: PostAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: PostSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: PostMinAggregateInputType
@@ -149,6 +185,8 @@ export type PostGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
   take?: number
   skip?: number
   _count?: PostCountAggregateInputType | true
+  _avg?: PostAvgAggregateInputType
+  _sum?: PostSumAggregateInputType
   _min?: PostMinAggregateInputType
   _max?: PostMaxAggregateInputType
 }
@@ -160,7 +198,10 @@ export type PostGroupByOutputType = {
   body: string
   createdAt: Date
   thumbnailUrl: string
+  commentCount: number
   _count: PostCountAggregateOutputType | null
+  _avg: PostAvgAggregateOutputType | null
+  _sum: PostSumAggregateOutputType | null
   _min: PostMinAggregateOutputType | null
   _max: PostMaxAggregateOutputType | null
 }
@@ -190,6 +231,7 @@ export type PostWhereInput = {
   body?: Prisma.StringFilter<"Post"> | string
   createdAt?: Prisma.DateTimeFilter<"Post"> | Date | string
   thumbnailUrl?: Prisma.StringFilter<"Post"> | string
+  commentCount?: Prisma.IntFilter<"Post"> | number
   comments?: Prisma.CommentListRelationFilter
   reactions?: Prisma.ReactionListRelationFilter
 }
@@ -201,6 +243,7 @@ export type PostOrderByWithRelationInput = {
   body?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   thumbnailUrl?: Prisma.SortOrder
+  commentCount?: Prisma.SortOrder
   comments?: Prisma.CommentOrderByRelationAggregateInput
   reactions?: Prisma.ReactionOrderByRelationAggregateInput
 }
@@ -215,6 +258,7 @@ export type PostWhereUniqueInput = Prisma.AtLeast<{
   body?: Prisma.StringFilter<"Post"> | string
   createdAt?: Prisma.DateTimeFilter<"Post"> | Date | string
   thumbnailUrl?: Prisma.StringFilter<"Post"> | string
+  commentCount?: Prisma.IntFilter<"Post"> | number
   comments?: Prisma.CommentListRelationFilter
   reactions?: Prisma.ReactionListRelationFilter
 }, "id">
@@ -226,9 +270,12 @@ export type PostOrderByWithAggregationInput = {
   body?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   thumbnailUrl?: Prisma.SortOrder
+  commentCount?: Prisma.SortOrder
   _count?: Prisma.PostCountOrderByAggregateInput
+  _avg?: Prisma.PostAvgOrderByAggregateInput
   _max?: Prisma.PostMaxOrderByAggregateInput
   _min?: Prisma.PostMinOrderByAggregateInput
+  _sum?: Prisma.PostSumOrderByAggregateInput
 }
 
 export type PostScalarWhereWithAggregatesInput = {
@@ -241,6 +288,7 @@ export type PostScalarWhereWithAggregatesInput = {
   body?: Prisma.StringWithAggregatesFilter<"Post"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Post"> | Date | string
   thumbnailUrl?: Prisma.StringWithAggregatesFilter<"Post"> | string
+  commentCount?: Prisma.IntWithAggregatesFilter<"Post"> | number
 }
 
 export type PostCreateInput = {
@@ -250,6 +298,7 @@ export type PostCreateInput = {
   body: string
   createdAt?: Date | string
   thumbnailUrl: string
+  commentCount?: number
   comments?: Prisma.CommentCreateNestedManyWithoutParentPostInput
   reactions?: Prisma.ReactionCreateNestedManyWithoutPostInput
 }
@@ -261,6 +310,7 @@ export type PostUncheckedCreateInput = {
   body: string
   createdAt?: Date | string
   thumbnailUrl: string
+  commentCount?: number
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutParentPostInput
   reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutPostInput
 }
@@ -272,6 +322,7 @@ export type PostUpdateInput = {
   body?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   thumbnailUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  commentCount?: Prisma.IntFieldUpdateOperationsInput | number
   comments?: Prisma.CommentUpdateManyWithoutParentPostNestedInput
   reactions?: Prisma.ReactionUpdateManyWithoutPostNestedInput
 }
@@ -283,6 +334,7 @@ export type PostUncheckedUpdateInput = {
   body?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   thumbnailUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  commentCount?: Prisma.IntFieldUpdateOperationsInput | number
   comments?: Prisma.CommentUncheckedUpdateManyWithoutParentPostNestedInput
   reactions?: Prisma.ReactionUncheckedUpdateManyWithoutPostNestedInput
 }
@@ -294,6 +346,7 @@ export type PostCreateManyInput = {
   body: string
   createdAt?: Date | string
   thumbnailUrl: string
+  commentCount?: number
 }
 
 export type PostUpdateManyMutationInput = {
@@ -303,6 +356,7 @@ export type PostUpdateManyMutationInput = {
   body?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   thumbnailUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  commentCount?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type PostUncheckedUpdateManyInput = {
@@ -312,6 +366,7 @@ export type PostUncheckedUpdateManyInput = {
   body?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   thumbnailUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  commentCount?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type PostCountOrderByAggregateInput = {
@@ -321,6 +376,11 @@ export type PostCountOrderByAggregateInput = {
   body?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   thumbnailUrl?: Prisma.SortOrder
+  commentCount?: Prisma.SortOrder
+}
+
+export type PostAvgOrderByAggregateInput = {
+  commentCount?: Prisma.SortOrder
 }
 
 export type PostMaxOrderByAggregateInput = {
@@ -330,6 +390,7 @@ export type PostMaxOrderByAggregateInput = {
   body?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   thumbnailUrl?: Prisma.SortOrder
+  commentCount?: Prisma.SortOrder
 }
 
 export type PostMinOrderByAggregateInput = {
@@ -339,6 +400,11 @@ export type PostMinOrderByAggregateInput = {
   body?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   thumbnailUrl?: Prisma.SortOrder
+  commentCount?: Prisma.SortOrder
+}
+
+export type PostSumOrderByAggregateInput = {
+  commentCount?: Prisma.SortOrder
 }
 
 export type PostScalarRelationFilter = {
@@ -352,6 +418,14 @@ export type StringFieldUpdateOperationsInput = {
 
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
+}
+
+export type IntFieldUpdateOperationsInput = {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
 export type PostCreateNestedOneWithoutCommentsInput = {
@@ -389,6 +463,7 @@ export type PostCreateWithoutCommentsInput = {
   body: string
   createdAt?: Date | string
   thumbnailUrl: string
+  commentCount?: number
   reactions?: Prisma.ReactionCreateNestedManyWithoutPostInput
 }
 
@@ -399,6 +474,7 @@ export type PostUncheckedCreateWithoutCommentsInput = {
   body: string
   createdAt?: Date | string
   thumbnailUrl: string
+  commentCount?: number
   reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutPostInput
 }
 
@@ -425,6 +501,7 @@ export type PostUpdateWithoutCommentsInput = {
   body?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   thumbnailUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  commentCount?: Prisma.IntFieldUpdateOperationsInput | number
   reactions?: Prisma.ReactionUpdateManyWithoutPostNestedInput
 }
 
@@ -435,6 +512,7 @@ export type PostUncheckedUpdateWithoutCommentsInput = {
   body?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   thumbnailUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  commentCount?: Prisma.IntFieldUpdateOperationsInput | number
   reactions?: Prisma.ReactionUncheckedUpdateManyWithoutPostNestedInput
 }
 
@@ -445,6 +523,7 @@ export type PostCreateWithoutReactionsInput = {
   body: string
   createdAt?: Date | string
   thumbnailUrl: string
+  commentCount?: number
   comments?: Prisma.CommentCreateNestedManyWithoutParentPostInput
 }
 
@@ -455,6 +534,7 @@ export type PostUncheckedCreateWithoutReactionsInput = {
   body: string
   createdAt?: Date | string
   thumbnailUrl: string
+  commentCount?: number
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutParentPostInput
 }
 
@@ -481,6 +561,7 @@ export type PostUpdateWithoutReactionsInput = {
   body?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   thumbnailUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  commentCount?: Prisma.IntFieldUpdateOperationsInput | number
   comments?: Prisma.CommentUpdateManyWithoutParentPostNestedInput
 }
 
@@ -491,6 +572,7 @@ export type PostUncheckedUpdateWithoutReactionsInput = {
   body?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   thumbnailUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  commentCount?: Prisma.IntFieldUpdateOperationsInput | number
   comments?: Prisma.CommentUncheckedUpdateManyWithoutParentPostNestedInput
 }
 
@@ -541,6 +623,7 @@ export type PostSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   body?: boolean
   createdAt?: boolean
   thumbnailUrl?: boolean
+  commentCount?: boolean
   comments?: boolean | Prisma.Post$commentsArgs<ExtArgs>
   reactions?: boolean | Prisma.Post$reactionsArgs<ExtArgs>
   _count?: boolean | Prisma.PostCountOutputTypeDefaultArgs<ExtArgs>
@@ -553,6 +636,7 @@ export type PostSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   body?: boolean
   createdAt?: boolean
   thumbnailUrl?: boolean
+  commentCount?: boolean
 }, ExtArgs["result"]["post"]>
 
 export type PostSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -562,6 +646,7 @@ export type PostSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   body?: boolean
   createdAt?: boolean
   thumbnailUrl?: boolean
+  commentCount?: boolean
 }, ExtArgs["result"]["post"]>
 
 export type PostSelectScalar = {
@@ -571,9 +656,10 @@ export type PostSelectScalar = {
   body?: boolean
   createdAt?: boolean
   thumbnailUrl?: boolean
+  commentCount?: boolean
 }
 
-export type PostOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "excerpt" | "body" | "createdAt" | "thumbnailUrl", ExtArgs["result"]["post"]>
+export type PostOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "excerpt" | "body" | "createdAt" | "thumbnailUrl" | "commentCount", ExtArgs["result"]["post"]>
 export type PostInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   comments?: boolean | Prisma.Post$commentsArgs<ExtArgs>
   reactions?: boolean | Prisma.Post$reactionsArgs<ExtArgs>
@@ -595,6 +681,7 @@ export type $PostPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     body: string
     createdAt: Date
     thumbnailUrl: string
+    commentCount: number
   }, ExtArgs["result"]["post"]>
   composites: {}
 }
@@ -1026,6 +1113,7 @@ export interface PostFieldRefs {
   readonly body: Prisma.FieldRef<"Post", 'String'>
   readonly createdAt: Prisma.FieldRef<"Post", 'DateTime'>
   readonly thumbnailUrl: Prisma.FieldRef<"Post", 'String'>
+  readonly commentCount: Prisma.FieldRef<"Post", 'Int'>
 }
     
 

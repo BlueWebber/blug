@@ -1,6 +1,6 @@
 import {static as expressStatic, Router} from 'express';
 import { join as pathJoin } from 'path';
-import { notFound, internalError } from './middleware/errorHandlers.ts';
+import { notFound, internalError, invalidJson } from './middleware/errorHandlers.ts';
 
 import postsRouter from './routes/posts/router.ts';
 import loginRouter from './routes/login/router.ts';
@@ -28,6 +28,7 @@ indexRouter.use('/admin', adminRouter);
 indexRouter.use('/media', mediaRouter);
 
 indexRouter.use(notFound);
+indexRouter.use(invalidJson);
 indexRouter.use(internalError);
 
 export default indexRouter;

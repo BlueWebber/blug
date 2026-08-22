@@ -17,6 +17,15 @@ export const notFound = (req: Request, res: Response, next: NextFunction) => {
     );
 };
 
+export const invalidJson = (err: Error, req: Request, res: Response, next: NextFunction) => {
+    if (err instanceof SyntaxError  && 'body' in err) {
+        return res.status(400).json({ 
+            message: 'Invalid JSON payload provided.' 
+        });
+    }
+    next();
+};
+
 export const internalError = (err: Error, req: Request, res: Response, next: NextFunction) => {
   console.log(err);
   if (res.locals.value) {

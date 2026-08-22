@@ -3,24 +3,30 @@ extends ../../global/index.pug
 block append head
   link(rel="stylesheet", href="/posts/css/shared.css")
   link(rel="stylesheet", href="/posts/css/post.css")
+  script(type="module" src="https://cdn.jsdelivr.net/npm/emoji-picker-element@^1/index.js")
+  script(type="module" src="/posts/js/post.js")
 
 block append content
-  div(id="post")
+  div(id="emoji-picker-div")
+    emoji-picker(id="emoji-picker")
+  div(id="post" data-id= post.id)
     span(class="comment-count")
       =post.commentCount + " 💬"
-    img(src= post.imgUrl alt= post.imgAlt)
+    img(src= post.thumbnailUrl alt= post.imgAlt)
     h1= post.title
     hr
     | !{post.body}
     hr
-    div(class="reactions")
-          each reaction in post.reactions 
-            if (reaction.isOwn) 
-              span(class="own-reaction")
-                =reaction.emoji + " " +  reaction.count
-            else 
-              span
-                =reaction.emoji + " " +  reaction.count
+    div(class="reactions" data-for= post.id data-disabled= loggedOut)
+      each reaction in post.reactions 
+        if (reaction.isOwn) 
+          span(class="own-reaction" data-reaction= reaction.emoji data-count = reaction.count data-for= post.id)
+            =reaction.emoji + " " +  reaction.count
+        else 
+          span(data-reaction= reaction.emoji data-count= reaction.count data-for= post.id)
+            =reaction.emoji + " " +  reaction.count
+      span(class="add-reaction" data-for= post.id)
+        | +
     hr
     h2
       | Comments

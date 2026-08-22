@@ -8,19 +8,12 @@ block append content
   div(id="forms")
     form(id="post")
       label(class="header")
-        | Post Create/Edit/Delete
-      select(name="action")
-        option(value="create")
-          | Create
-        option(value="edit")
-          | Edit 
-        option(value="delete")
-          | Delete
-      div(id="post-select")
+        | Create Post
       div(class="input-fields")
         input(name="title", placeholder="Title...")
+        input(name="thumbnailUrl" placeholder="Thumbnail URL...")
         textarea(name="body", placeholder="Body..." rows="8")
-      button(type="submit")
+      button(type="submit" id="post-button")
         | Submit
       label(class="status" id="post-status")
 

@@ -39,7 +39,6 @@ export type ReactionMinAggregateOutputType = {
   emoji: string | null
   count: number | null
   postId: string | null
-  commentId: string | null
 }
 
 export type ReactionMaxAggregateOutputType = {
@@ -47,7 +46,6 @@ export type ReactionMaxAggregateOutputType = {
   emoji: string | null
   count: number | null
   postId: string | null
-  commentId: string | null
 }
 
 export type ReactionCountAggregateOutputType = {
@@ -55,7 +53,6 @@ export type ReactionCountAggregateOutputType = {
   emoji: number
   count: number
   postId: number
-  commentId: number
   _all: number
 }
 
@@ -73,7 +70,6 @@ export type ReactionMinAggregateInputType = {
   emoji?: true
   count?: true
   postId?: true
-  commentId?: true
 }
 
 export type ReactionMaxAggregateInputType = {
@@ -81,7 +77,6 @@ export type ReactionMaxAggregateInputType = {
   emoji?: true
   count?: true
   postId?: true
-  commentId?: true
 }
 
 export type ReactionCountAggregateInputType = {
@@ -89,7 +84,6 @@ export type ReactionCountAggregateInputType = {
   emoji?: true
   count?: true
   postId?: true
-  commentId?: true
   _all?: true
 }
 
@@ -184,7 +178,6 @@ export type ReactionGroupByOutputType = {
   emoji: string
   count: number
   postId: string
-  commentId: string | null
   _count: ReactionCountAggregateOutputType | null
   _avg: ReactionAvgAggregateOutputType | null
   _sum: ReactionSumAggregateOutputType | null
@@ -215,9 +208,7 @@ export type ReactionWhereInput = {
   emoji?: Prisma.StringFilter<"Reaction"> | string
   count?: Prisma.IntFilter<"Reaction"> | number
   postId?: Prisma.StringFilter<"Reaction"> | string
-  commentId?: Prisma.StringNullableFilter<"Reaction"> | string | null
   post?: Prisma.XOR<Prisma.PostScalarRelationFilter, Prisma.PostWhereInput>
-  comment?: Prisma.XOR<Prisma.CommentNullableScalarRelationFilter, Prisma.CommentWhereInput> | null
   users?: Prisma.UserListRelationFilter
   userReactions?: Prisma.UserReactionsListRelationFilter
 }
@@ -227,9 +218,7 @@ export type ReactionOrderByWithRelationInput = {
   emoji?: Prisma.SortOrder
   count?: Prisma.SortOrder
   postId?: Prisma.SortOrder
-  commentId?: Prisma.SortOrderInput | Prisma.SortOrder
   post?: Prisma.PostOrderByWithRelationInput
-  comment?: Prisma.CommentOrderByWithRelationInput
   users?: Prisma.UserOrderByRelationAggregateInput
   userReactions?: Prisma.UserReactionsOrderByRelationAggregateInput
 }
@@ -242,9 +231,7 @@ export type ReactionWhereUniqueInput = Prisma.AtLeast<{
   emoji?: Prisma.StringFilter<"Reaction"> | string
   count?: Prisma.IntFilter<"Reaction"> | number
   postId?: Prisma.StringFilter<"Reaction"> | string
-  commentId?: Prisma.StringNullableFilter<"Reaction"> | string | null
   post?: Prisma.XOR<Prisma.PostScalarRelationFilter, Prisma.PostWhereInput>
-  comment?: Prisma.XOR<Prisma.CommentNullableScalarRelationFilter, Prisma.CommentWhereInput> | null
   users?: Prisma.UserListRelationFilter
   userReactions?: Prisma.UserReactionsListRelationFilter
 }, "id">
@@ -254,7 +241,6 @@ export type ReactionOrderByWithAggregationInput = {
   emoji?: Prisma.SortOrder
   count?: Prisma.SortOrder
   postId?: Prisma.SortOrder
-  commentId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ReactionCountOrderByAggregateInput
   _avg?: Prisma.ReactionAvgOrderByAggregateInput
   _max?: Prisma.ReactionMaxOrderByAggregateInput
@@ -270,7 +256,6 @@ export type ReactionScalarWhereWithAggregatesInput = {
   emoji?: Prisma.StringWithAggregatesFilter<"Reaction"> | string
   count?: Prisma.IntWithAggregatesFilter<"Reaction"> | number
   postId?: Prisma.StringWithAggregatesFilter<"Reaction"> | string
-  commentId?: Prisma.StringNullableWithAggregatesFilter<"Reaction"> | string | null
 }
 
 export type ReactionCreateInput = {
@@ -278,7 +263,6 @@ export type ReactionCreateInput = {
   emoji: string
   count?: number
   post: Prisma.PostCreateNestedOneWithoutReactionsInput
-  comment?: Prisma.CommentCreateNestedOneWithoutReactionsInput
   users?: Prisma.UserCreateNestedManyWithoutReactionsInput
   userReactions?: Prisma.UserReactionsCreateNestedManyWithoutReactionInput
 }
@@ -288,7 +272,6 @@ export type ReactionUncheckedCreateInput = {
   emoji: string
   count?: number
   postId: string
-  commentId?: string | null
   users?: Prisma.UserUncheckedCreateNestedManyWithoutReactionsInput
   userReactions?: Prisma.UserReactionsUncheckedCreateNestedManyWithoutReactionInput
 }
@@ -298,7 +281,6 @@ export type ReactionUpdateInput = {
   emoji?: Prisma.StringFieldUpdateOperationsInput | string
   count?: Prisma.IntFieldUpdateOperationsInput | number
   post?: Prisma.PostUpdateOneRequiredWithoutReactionsNestedInput
-  comment?: Prisma.CommentUpdateOneWithoutReactionsNestedInput
   users?: Prisma.UserUpdateManyWithoutReactionsNestedInput
   userReactions?: Prisma.UserReactionsUpdateManyWithoutReactionNestedInput
 }
@@ -308,7 +290,6 @@ export type ReactionUncheckedUpdateInput = {
   emoji?: Prisma.StringFieldUpdateOperationsInput | string
   count?: Prisma.IntFieldUpdateOperationsInput | number
   postId?: Prisma.StringFieldUpdateOperationsInput | string
-  commentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   users?: Prisma.UserUncheckedUpdateManyWithoutReactionsNestedInput
   userReactions?: Prisma.UserReactionsUncheckedUpdateManyWithoutReactionNestedInput
 }
@@ -318,7 +299,6 @@ export type ReactionCreateManyInput = {
   emoji: string
   count?: number
   postId: string
-  commentId?: string | null
 }
 
 export type ReactionUpdateManyMutationInput = {
@@ -332,7 +312,6 @@ export type ReactionUncheckedUpdateManyInput = {
   emoji?: Prisma.StringFieldUpdateOperationsInput | string
   count?: Prisma.IntFieldUpdateOperationsInput | number
   postId?: Prisma.StringFieldUpdateOperationsInput | string
-  commentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ReactionListRelationFilter = {
@@ -350,7 +329,6 @@ export type ReactionCountOrderByAggregateInput = {
   emoji?: Prisma.SortOrder
   count?: Prisma.SortOrder
   postId?: Prisma.SortOrder
-  commentId?: Prisma.SortOrder
 }
 
 export type ReactionAvgOrderByAggregateInput = {
@@ -362,7 +340,6 @@ export type ReactionMaxOrderByAggregateInput = {
   emoji?: Prisma.SortOrder
   count?: Prisma.SortOrder
   postId?: Prisma.SortOrder
-  commentId?: Prisma.SortOrder
 }
 
 export type ReactionMinOrderByAggregateInput = {
@@ -370,7 +347,6 @@ export type ReactionMinOrderByAggregateInput = {
   emoji?: Prisma.SortOrder
   count?: Prisma.SortOrder
   postId?: Prisma.SortOrder
-  commentId?: Prisma.SortOrder
 }
 
 export type ReactionSumOrderByAggregateInput = {
@@ -462,56 +438,6 @@ export type ReactionUncheckedUpdateManyWithoutUsersNestedInput = {
   deleteMany?: Prisma.ReactionScalarWhereInput | Prisma.ReactionScalarWhereInput[]
 }
 
-export type ReactionCreateNestedManyWithoutCommentInput = {
-  create?: Prisma.XOR<Prisma.ReactionCreateWithoutCommentInput, Prisma.ReactionUncheckedCreateWithoutCommentInput> | Prisma.ReactionCreateWithoutCommentInput[] | Prisma.ReactionUncheckedCreateWithoutCommentInput[]
-  connectOrCreate?: Prisma.ReactionCreateOrConnectWithoutCommentInput | Prisma.ReactionCreateOrConnectWithoutCommentInput[]
-  createMany?: Prisma.ReactionCreateManyCommentInputEnvelope
-  connect?: Prisma.ReactionWhereUniqueInput | Prisma.ReactionWhereUniqueInput[]
-}
-
-export type ReactionUncheckedCreateNestedManyWithoutCommentInput = {
-  create?: Prisma.XOR<Prisma.ReactionCreateWithoutCommentInput, Prisma.ReactionUncheckedCreateWithoutCommentInput> | Prisma.ReactionCreateWithoutCommentInput[] | Prisma.ReactionUncheckedCreateWithoutCommentInput[]
-  connectOrCreate?: Prisma.ReactionCreateOrConnectWithoutCommentInput | Prisma.ReactionCreateOrConnectWithoutCommentInput[]
-  createMany?: Prisma.ReactionCreateManyCommentInputEnvelope
-  connect?: Prisma.ReactionWhereUniqueInput | Prisma.ReactionWhereUniqueInput[]
-}
-
-export type ReactionUpdateManyWithoutCommentNestedInput = {
-  create?: Prisma.XOR<Prisma.ReactionCreateWithoutCommentInput, Prisma.ReactionUncheckedCreateWithoutCommentInput> | Prisma.ReactionCreateWithoutCommentInput[] | Prisma.ReactionUncheckedCreateWithoutCommentInput[]
-  connectOrCreate?: Prisma.ReactionCreateOrConnectWithoutCommentInput | Prisma.ReactionCreateOrConnectWithoutCommentInput[]
-  upsert?: Prisma.ReactionUpsertWithWhereUniqueWithoutCommentInput | Prisma.ReactionUpsertWithWhereUniqueWithoutCommentInput[]
-  createMany?: Prisma.ReactionCreateManyCommentInputEnvelope
-  set?: Prisma.ReactionWhereUniqueInput | Prisma.ReactionWhereUniqueInput[]
-  disconnect?: Prisma.ReactionWhereUniqueInput | Prisma.ReactionWhereUniqueInput[]
-  delete?: Prisma.ReactionWhereUniqueInput | Prisma.ReactionWhereUniqueInput[]
-  connect?: Prisma.ReactionWhereUniqueInput | Prisma.ReactionWhereUniqueInput[]
-  update?: Prisma.ReactionUpdateWithWhereUniqueWithoutCommentInput | Prisma.ReactionUpdateWithWhereUniqueWithoutCommentInput[]
-  updateMany?: Prisma.ReactionUpdateManyWithWhereWithoutCommentInput | Prisma.ReactionUpdateManyWithWhereWithoutCommentInput[]
-  deleteMany?: Prisma.ReactionScalarWhereInput | Prisma.ReactionScalarWhereInput[]
-}
-
-export type ReactionUncheckedUpdateManyWithoutCommentNestedInput = {
-  create?: Prisma.XOR<Prisma.ReactionCreateWithoutCommentInput, Prisma.ReactionUncheckedCreateWithoutCommentInput> | Prisma.ReactionCreateWithoutCommentInput[] | Prisma.ReactionUncheckedCreateWithoutCommentInput[]
-  connectOrCreate?: Prisma.ReactionCreateOrConnectWithoutCommentInput | Prisma.ReactionCreateOrConnectWithoutCommentInput[]
-  upsert?: Prisma.ReactionUpsertWithWhereUniqueWithoutCommentInput | Prisma.ReactionUpsertWithWhereUniqueWithoutCommentInput[]
-  createMany?: Prisma.ReactionCreateManyCommentInputEnvelope
-  set?: Prisma.ReactionWhereUniqueInput | Prisma.ReactionWhereUniqueInput[]
-  disconnect?: Prisma.ReactionWhereUniqueInput | Prisma.ReactionWhereUniqueInput[]
-  delete?: Prisma.ReactionWhereUniqueInput | Prisma.ReactionWhereUniqueInput[]
-  connect?: Prisma.ReactionWhereUniqueInput | Prisma.ReactionWhereUniqueInput[]
-  update?: Prisma.ReactionUpdateWithWhereUniqueWithoutCommentInput | Prisma.ReactionUpdateWithWhereUniqueWithoutCommentInput[]
-  updateMany?: Prisma.ReactionUpdateManyWithWhereWithoutCommentInput | Prisma.ReactionUpdateManyWithWhereWithoutCommentInput[]
-  deleteMany?: Prisma.ReactionScalarWhereInput | Prisma.ReactionScalarWhereInput[]
-}
-
-export type IntFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type ReactionCreateNestedOneWithoutUserReactionsInput = {
   create?: Prisma.XOR<Prisma.ReactionCreateWithoutUserReactionsInput, Prisma.ReactionUncheckedCreateWithoutUserReactionsInput>
   connectOrCreate?: Prisma.ReactionCreateOrConnectWithoutUserReactionsInput
@@ -530,7 +456,6 @@ export type ReactionCreateWithoutPostInput = {
   id?: string
   emoji: string
   count?: number
-  comment?: Prisma.CommentCreateNestedOneWithoutReactionsInput
   users?: Prisma.UserCreateNestedManyWithoutReactionsInput
   userReactions?: Prisma.UserReactionsCreateNestedManyWithoutReactionInput
 }
@@ -539,7 +464,6 @@ export type ReactionUncheckedCreateWithoutPostInput = {
   id?: string
   emoji: string
   count?: number
-  commentId?: string | null
   users?: Prisma.UserUncheckedCreateNestedManyWithoutReactionsInput
   userReactions?: Prisma.UserReactionsUncheckedCreateNestedManyWithoutReactionInput
 }
@@ -578,7 +502,6 @@ export type ReactionScalarWhereInput = {
   emoji?: Prisma.StringFilter<"Reaction"> | string
   count?: Prisma.IntFilter<"Reaction"> | number
   postId?: Prisma.StringFilter<"Reaction"> | string
-  commentId?: Prisma.StringNullableFilter<"Reaction"> | string | null
 }
 
 export type ReactionCreateWithoutUsersInput = {
@@ -586,7 +509,6 @@ export type ReactionCreateWithoutUsersInput = {
   emoji: string
   count?: number
   post: Prisma.PostCreateNestedOneWithoutReactionsInput
-  comment?: Prisma.CommentCreateNestedOneWithoutReactionsInput
   userReactions?: Prisma.UserReactionsCreateNestedManyWithoutReactionInput
 }
 
@@ -595,7 +517,6 @@ export type ReactionUncheckedCreateWithoutUsersInput = {
   emoji: string
   count?: number
   postId: string
-  commentId?: string | null
   userReactions?: Prisma.UserReactionsUncheckedCreateNestedManyWithoutReactionInput
 }
 
@@ -620,56 +541,11 @@ export type ReactionUpdateManyWithWhereWithoutUsersInput = {
   data: Prisma.XOR<Prisma.ReactionUpdateManyMutationInput, Prisma.ReactionUncheckedUpdateManyWithoutUsersInput>
 }
 
-export type ReactionCreateWithoutCommentInput = {
-  id?: string
-  emoji: string
-  count?: number
-  post: Prisma.PostCreateNestedOneWithoutReactionsInput
-  users?: Prisma.UserCreateNestedManyWithoutReactionsInput
-  userReactions?: Prisma.UserReactionsCreateNestedManyWithoutReactionInput
-}
-
-export type ReactionUncheckedCreateWithoutCommentInput = {
-  id?: string
-  emoji: string
-  count?: number
-  postId: string
-  users?: Prisma.UserUncheckedCreateNestedManyWithoutReactionsInput
-  userReactions?: Prisma.UserReactionsUncheckedCreateNestedManyWithoutReactionInput
-}
-
-export type ReactionCreateOrConnectWithoutCommentInput = {
-  where: Prisma.ReactionWhereUniqueInput
-  create: Prisma.XOR<Prisma.ReactionCreateWithoutCommentInput, Prisma.ReactionUncheckedCreateWithoutCommentInput>
-}
-
-export type ReactionCreateManyCommentInputEnvelope = {
-  data: Prisma.ReactionCreateManyCommentInput | Prisma.ReactionCreateManyCommentInput[]
-  skipDuplicates?: boolean
-}
-
-export type ReactionUpsertWithWhereUniqueWithoutCommentInput = {
-  where: Prisma.ReactionWhereUniqueInput
-  update: Prisma.XOR<Prisma.ReactionUpdateWithoutCommentInput, Prisma.ReactionUncheckedUpdateWithoutCommentInput>
-  create: Prisma.XOR<Prisma.ReactionCreateWithoutCommentInput, Prisma.ReactionUncheckedCreateWithoutCommentInput>
-}
-
-export type ReactionUpdateWithWhereUniqueWithoutCommentInput = {
-  where: Prisma.ReactionWhereUniqueInput
-  data: Prisma.XOR<Prisma.ReactionUpdateWithoutCommentInput, Prisma.ReactionUncheckedUpdateWithoutCommentInput>
-}
-
-export type ReactionUpdateManyWithWhereWithoutCommentInput = {
-  where: Prisma.ReactionScalarWhereInput
-  data: Prisma.XOR<Prisma.ReactionUpdateManyMutationInput, Prisma.ReactionUncheckedUpdateManyWithoutCommentInput>
-}
-
 export type ReactionCreateWithoutUserReactionsInput = {
   id?: string
   emoji: string
   count?: number
   post: Prisma.PostCreateNestedOneWithoutReactionsInput
-  comment?: Prisma.CommentCreateNestedOneWithoutReactionsInput
   users?: Prisma.UserCreateNestedManyWithoutReactionsInput
 }
 
@@ -678,7 +554,6 @@ export type ReactionUncheckedCreateWithoutUserReactionsInput = {
   emoji: string
   count?: number
   postId: string
-  commentId?: string | null
   users?: Prisma.UserUncheckedCreateNestedManyWithoutReactionsInput
 }
 
@@ -703,7 +578,6 @@ export type ReactionUpdateWithoutUserReactionsInput = {
   emoji?: Prisma.StringFieldUpdateOperationsInput | string
   count?: Prisma.IntFieldUpdateOperationsInput | number
   post?: Prisma.PostUpdateOneRequiredWithoutReactionsNestedInput
-  comment?: Prisma.CommentUpdateOneWithoutReactionsNestedInput
   users?: Prisma.UserUpdateManyWithoutReactionsNestedInput
 }
 
@@ -712,7 +586,6 @@ export type ReactionUncheckedUpdateWithoutUserReactionsInput = {
   emoji?: Prisma.StringFieldUpdateOperationsInput | string
   count?: Prisma.IntFieldUpdateOperationsInput | number
   postId?: Prisma.StringFieldUpdateOperationsInput | string
-  commentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   users?: Prisma.UserUncheckedUpdateManyWithoutReactionsNestedInput
 }
 
@@ -720,14 +593,12 @@ export type ReactionCreateManyPostInput = {
   id?: string
   emoji: string
   count?: number
-  commentId?: string | null
 }
 
 export type ReactionUpdateWithoutPostInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   emoji?: Prisma.StringFieldUpdateOperationsInput | string
   count?: Prisma.IntFieldUpdateOperationsInput | number
-  comment?: Prisma.CommentUpdateOneWithoutReactionsNestedInput
   users?: Prisma.UserUpdateManyWithoutReactionsNestedInput
   userReactions?: Prisma.UserReactionsUpdateManyWithoutReactionNestedInput
 }
@@ -736,7 +607,6 @@ export type ReactionUncheckedUpdateWithoutPostInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   emoji?: Prisma.StringFieldUpdateOperationsInput | string
   count?: Prisma.IntFieldUpdateOperationsInput | number
-  commentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   users?: Prisma.UserUncheckedUpdateManyWithoutReactionsNestedInput
   userReactions?: Prisma.UserReactionsUncheckedUpdateManyWithoutReactionNestedInput
 }
@@ -745,7 +615,6 @@ export type ReactionUncheckedUpdateManyWithoutPostInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   emoji?: Prisma.StringFieldUpdateOperationsInput | string
   count?: Prisma.IntFieldUpdateOperationsInput | number
-  commentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ReactionUpdateWithoutUsersInput = {
@@ -753,7 +622,6 @@ export type ReactionUpdateWithoutUsersInput = {
   emoji?: Prisma.StringFieldUpdateOperationsInput | string
   count?: Prisma.IntFieldUpdateOperationsInput | number
   post?: Prisma.PostUpdateOneRequiredWithoutReactionsNestedInput
-  comment?: Prisma.CommentUpdateOneWithoutReactionsNestedInput
   userReactions?: Prisma.UserReactionsUpdateManyWithoutReactionNestedInput
 }
 
@@ -762,44 +630,10 @@ export type ReactionUncheckedUpdateWithoutUsersInput = {
   emoji?: Prisma.StringFieldUpdateOperationsInput | string
   count?: Prisma.IntFieldUpdateOperationsInput | number
   postId?: Prisma.StringFieldUpdateOperationsInput | string
-  commentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userReactions?: Prisma.UserReactionsUncheckedUpdateManyWithoutReactionNestedInput
 }
 
 export type ReactionUncheckedUpdateManyWithoutUsersInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  emoji?: Prisma.StringFieldUpdateOperationsInput | string
-  count?: Prisma.IntFieldUpdateOperationsInput | number
-  postId?: Prisma.StringFieldUpdateOperationsInput | string
-  commentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-}
-
-export type ReactionCreateManyCommentInput = {
-  id?: string
-  emoji: string
-  count?: number
-  postId: string
-}
-
-export type ReactionUpdateWithoutCommentInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  emoji?: Prisma.StringFieldUpdateOperationsInput | string
-  count?: Prisma.IntFieldUpdateOperationsInput | number
-  post?: Prisma.PostUpdateOneRequiredWithoutReactionsNestedInput
-  users?: Prisma.UserUpdateManyWithoutReactionsNestedInput
-  userReactions?: Prisma.UserReactionsUpdateManyWithoutReactionNestedInput
-}
-
-export type ReactionUncheckedUpdateWithoutCommentInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  emoji?: Prisma.StringFieldUpdateOperationsInput | string
-  count?: Prisma.IntFieldUpdateOperationsInput | number
-  postId?: Prisma.StringFieldUpdateOperationsInput | string
-  users?: Prisma.UserUncheckedUpdateManyWithoutReactionsNestedInput
-  userReactions?: Prisma.UserReactionsUncheckedUpdateManyWithoutReactionNestedInput
-}
-
-export type ReactionUncheckedUpdateManyWithoutCommentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   emoji?: Prisma.StringFieldUpdateOperationsInput | string
   count?: Prisma.IntFieldUpdateOperationsInput | number
@@ -851,9 +685,7 @@ export type ReactionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   emoji?: boolean
   count?: boolean
   postId?: boolean
-  commentId?: boolean
   post?: boolean | Prisma.PostDefaultArgs<ExtArgs>
-  comment?: boolean | Prisma.Reaction$commentArgs<ExtArgs>
   users?: boolean | Prisma.Reaction$usersArgs<ExtArgs>
   userReactions?: boolean | Prisma.Reaction$userReactionsArgs<ExtArgs>
   _count?: boolean | Prisma.ReactionCountOutputTypeDefaultArgs<ExtArgs>
@@ -864,9 +696,7 @@ export type ReactionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   emoji?: boolean
   count?: boolean
   postId?: boolean
-  commentId?: boolean
   post?: boolean | Prisma.PostDefaultArgs<ExtArgs>
-  comment?: boolean | Prisma.Reaction$commentArgs<ExtArgs>
 }, ExtArgs["result"]["reaction"]>
 
 export type ReactionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -874,9 +704,7 @@ export type ReactionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   emoji?: boolean
   count?: boolean
   postId?: boolean
-  commentId?: boolean
   post?: boolean | Prisma.PostDefaultArgs<ExtArgs>
-  comment?: boolean | Prisma.Reaction$commentArgs<ExtArgs>
 }, ExtArgs["result"]["reaction"]>
 
 export type ReactionSelectScalar = {
@@ -884,31 +712,26 @@ export type ReactionSelectScalar = {
   emoji?: boolean
   count?: boolean
   postId?: boolean
-  commentId?: boolean
 }
 
-export type ReactionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "emoji" | "count" | "postId" | "commentId", ExtArgs["result"]["reaction"]>
+export type ReactionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "emoji" | "count" | "postId", ExtArgs["result"]["reaction"]>
 export type ReactionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   post?: boolean | Prisma.PostDefaultArgs<ExtArgs>
-  comment?: boolean | Prisma.Reaction$commentArgs<ExtArgs>
   users?: boolean | Prisma.Reaction$usersArgs<ExtArgs>
   userReactions?: boolean | Prisma.Reaction$userReactionsArgs<ExtArgs>
   _count?: boolean | Prisma.ReactionCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ReactionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   post?: boolean | Prisma.PostDefaultArgs<ExtArgs>
-  comment?: boolean | Prisma.Reaction$commentArgs<ExtArgs>
 }
 export type ReactionIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   post?: boolean | Prisma.PostDefaultArgs<ExtArgs>
-  comment?: boolean | Prisma.Reaction$commentArgs<ExtArgs>
 }
 
 export type $ReactionPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Reaction"
   objects: {
     post: Prisma.$PostPayload<ExtArgs>
-    comment: Prisma.$CommentPayload<ExtArgs> | null
     users: Prisma.$UserPayload<ExtArgs>[]
     userReactions: Prisma.$UserReactionsPayload<ExtArgs>[]
   }
@@ -917,7 +740,6 @@ export type $ReactionPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     emoji: string
     count: number
     postId: string
-    commentId: string | null
   }, ExtArgs["result"]["reaction"]>
   composites: {}
 }
@@ -1313,7 +1135,6 @@ readonly fields: ReactionFieldRefs;
 export interface Prisma__ReactionClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   post<T extends Prisma.PostDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PostDefaultArgs<ExtArgs>>): Prisma.Prisma__PostClient<runtime.Types.Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  comment<T extends Prisma.Reaction$commentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Reaction$commentArgs<ExtArgs>>): Prisma.Prisma__CommentClient<runtime.Types.Result.GetResult<Prisma.$CommentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   users<T extends Prisma.Reaction$usersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Reaction$usersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   userReactions<T extends Prisma.Reaction$userReactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Reaction$userReactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserReactionsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1349,7 +1170,6 @@ export interface ReactionFieldRefs {
   readonly emoji: Prisma.FieldRef<"Reaction", 'String'>
   readonly count: Prisma.FieldRef<"Reaction", 'Int'>
   readonly postId: Prisma.FieldRef<"Reaction", 'String'>
-  readonly commentId: Prisma.FieldRef<"Reaction", 'String'>
 }
     
 
@@ -1748,25 +1568,6 @@ export type ReactionDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Limit how many Reactions to delete.
    */
   limit?: number
-}
-
-/**
- * Reaction.comment
- */
-export type Reaction$commentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Comment
-   */
-  select?: Prisma.CommentSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Comment
-   */
-  omit?: Prisma.CommentOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.CommentInclude<ExtArgs> | null
-  where?: Prisma.CommentWhereInput
 }
 
 /**

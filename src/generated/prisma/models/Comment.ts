@@ -199,7 +199,6 @@ export type CommentWhereInput = {
   parentPostId?: Prisma.StringFilter<"Comment"> | string
   parentCommentId?: Prisma.StringNullableFilter<"Comment"> | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-  reactions?: Prisma.ReactionListRelationFilter
   comments?: Prisma.CommentListRelationFilter
   parentPost?: Prisma.XOR<Prisma.PostScalarRelationFilter, Prisma.PostWhereInput>
   parentComment?: Prisma.XOR<Prisma.CommentNullableScalarRelationFilter, Prisma.CommentWhereInput> | null
@@ -214,7 +213,6 @@ export type CommentOrderByWithRelationInput = {
   parentPostId?: Prisma.SortOrder
   parentCommentId?: Prisma.SortOrderInput | Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
-  reactions?: Prisma.ReactionOrderByRelationAggregateInput
   comments?: Prisma.CommentOrderByRelationAggregateInput
   parentPost?: Prisma.PostOrderByWithRelationInput
   parentComment?: Prisma.CommentOrderByWithRelationInput
@@ -232,7 +230,6 @@ export type CommentWhereUniqueInput = Prisma.AtLeast<{
   parentPostId?: Prisma.StringFilter<"Comment"> | string
   parentCommentId?: Prisma.StringNullableFilter<"Comment"> | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-  reactions?: Prisma.ReactionListRelationFilter
   comments?: Prisma.CommentListRelationFilter
   parentPost?: Prisma.XOR<Prisma.PostScalarRelationFilter, Prisma.PostWhereInput>
   parentComment?: Prisma.XOR<Prisma.CommentNullableScalarRelationFilter, Prisma.CommentWhereInput> | null
@@ -270,7 +267,6 @@ export type CommentCreateInput = {
   createdAt?: Date | string
   editedAt?: Date | string | null
   user: Prisma.UserCreateNestedOneWithoutCommentsInput
-  reactions?: Prisma.ReactionCreateNestedManyWithoutCommentInput
   comments?: Prisma.CommentCreateNestedManyWithoutParentCommentInput
   parentPost: Prisma.PostCreateNestedOneWithoutCommentsInput
   parentComment?: Prisma.CommentCreateNestedOneWithoutCommentsInput
@@ -284,7 +280,6 @@ export type CommentUncheckedCreateInput = {
   editedAt?: Date | string | null
   parentPostId: string
   parentCommentId?: string | null
-  reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutCommentInput
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutParentCommentInput
 }
 
@@ -294,7 +289,6 @@ export type CommentUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutCommentsNestedInput
-  reactions?: Prisma.ReactionUpdateManyWithoutCommentNestedInput
   comments?: Prisma.CommentUpdateManyWithoutParentCommentNestedInput
   parentPost?: Prisma.PostUpdateOneRequiredWithoutCommentsNestedInput
   parentComment?: Prisma.CommentUpdateOneWithoutCommentsNestedInput
@@ -308,7 +302,6 @@ export type CommentUncheckedUpdateInput = {
   editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   parentPostId?: Prisma.StringFieldUpdateOperationsInput | string
   parentCommentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  reactions?: Prisma.ReactionUncheckedUpdateManyWithoutCommentNestedInput
   comments?: Prisma.CommentUncheckedUpdateManyWithoutParentCommentNestedInput
 }
 
@@ -530,29 +523,12 @@ export type CommentUncheckedUpdateManyWithoutParentCommentNestedInput = {
   deleteMany?: Prisma.CommentScalarWhereInput | Prisma.CommentScalarWhereInput[]
 }
 
-export type CommentCreateNestedOneWithoutReactionsInput = {
-  create?: Prisma.XOR<Prisma.CommentCreateWithoutReactionsInput, Prisma.CommentUncheckedCreateWithoutReactionsInput>
-  connectOrCreate?: Prisma.CommentCreateOrConnectWithoutReactionsInput
-  connect?: Prisma.CommentWhereUniqueInput
-}
-
-export type CommentUpdateOneWithoutReactionsNestedInput = {
-  create?: Prisma.XOR<Prisma.CommentCreateWithoutReactionsInput, Prisma.CommentUncheckedCreateWithoutReactionsInput>
-  connectOrCreate?: Prisma.CommentCreateOrConnectWithoutReactionsInput
-  upsert?: Prisma.CommentUpsertWithoutReactionsInput
-  disconnect?: Prisma.CommentWhereInput | boolean
-  delete?: Prisma.CommentWhereInput | boolean
-  connect?: Prisma.CommentWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.CommentUpdateToOneWithWhereWithoutReactionsInput, Prisma.CommentUpdateWithoutReactionsInput>, Prisma.CommentUncheckedUpdateWithoutReactionsInput>
-}
-
 export type CommentCreateWithoutParentPostInput = {
   id?: string
   body: string
   createdAt?: Date | string
   editedAt?: Date | string | null
   user: Prisma.UserCreateNestedOneWithoutCommentsInput
-  reactions?: Prisma.ReactionCreateNestedManyWithoutCommentInput
   comments?: Prisma.CommentCreateNestedManyWithoutParentCommentInput
   parentComment?: Prisma.CommentCreateNestedOneWithoutCommentsInput
 }
@@ -564,7 +540,6 @@ export type CommentUncheckedCreateWithoutParentPostInput = {
   createdAt?: Date | string
   editedAt?: Date | string | null
   parentCommentId?: string | null
-  reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutCommentInput
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutParentCommentInput
 }
 
@@ -612,7 +587,6 @@ export type CommentCreateWithoutUserInput = {
   body: string
   createdAt?: Date | string
   editedAt?: Date | string | null
-  reactions?: Prisma.ReactionCreateNestedManyWithoutCommentInput
   comments?: Prisma.CommentCreateNestedManyWithoutParentCommentInput
   parentPost: Prisma.PostCreateNestedOneWithoutCommentsInput
   parentComment?: Prisma.CommentCreateNestedOneWithoutCommentsInput
@@ -625,7 +599,6 @@ export type CommentUncheckedCreateWithoutUserInput = {
   editedAt?: Date | string | null
   parentPostId: string
   parentCommentId?: string | null
-  reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutCommentInput
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutParentCommentInput
 }
 
@@ -661,7 +634,6 @@ export type CommentCreateWithoutParentCommentInput = {
   createdAt?: Date | string
   editedAt?: Date | string | null
   user: Prisma.UserCreateNestedOneWithoutCommentsInput
-  reactions?: Prisma.ReactionCreateNestedManyWithoutCommentInput
   comments?: Prisma.CommentCreateNestedManyWithoutParentCommentInput
   parentPost: Prisma.PostCreateNestedOneWithoutCommentsInput
 }
@@ -673,7 +645,6 @@ export type CommentUncheckedCreateWithoutParentCommentInput = {
   createdAt?: Date | string
   editedAt?: Date | string | null
   parentPostId: string
-  reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutCommentInput
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutParentCommentInput
 }
 
@@ -693,7 +664,6 @@ export type CommentCreateWithoutCommentsInput = {
   createdAt?: Date | string
   editedAt?: Date | string | null
   user: Prisma.UserCreateNestedOneWithoutCommentsInput
-  reactions?: Prisma.ReactionCreateNestedManyWithoutCommentInput
   parentPost: Prisma.PostCreateNestedOneWithoutCommentsInput
   parentComment?: Prisma.CommentCreateNestedOneWithoutCommentsInput
 }
@@ -706,7 +676,6 @@ export type CommentUncheckedCreateWithoutCommentsInput = {
   editedAt?: Date | string | null
   parentPostId: string
   parentCommentId?: string | null
-  reactions?: Prisma.ReactionUncheckedCreateNestedManyWithoutCommentInput
 }
 
 export type CommentCreateOrConnectWithoutCommentsInput = {
@@ -747,7 +716,6 @@ export type CommentUpdateWithoutCommentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutCommentsNestedInput
-  reactions?: Prisma.ReactionUpdateManyWithoutCommentNestedInput
   parentPost?: Prisma.PostUpdateOneRequiredWithoutCommentsNestedInput
   parentComment?: Prisma.CommentUpdateOneWithoutCommentsNestedInput
 }
@@ -760,67 +728,6 @@ export type CommentUncheckedUpdateWithoutCommentsInput = {
   editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   parentPostId?: Prisma.StringFieldUpdateOperationsInput | string
   parentCommentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  reactions?: Prisma.ReactionUncheckedUpdateManyWithoutCommentNestedInput
-}
-
-export type CommentCreateWithoutReactionsInput = {
-  id?: string
-  body: string
-  createdAt?: Date | string
-  editedAt?: Date | string | null
-  user: Prisma.UserCreateNestedOneWithoutCommentsInput
-  comments?: Prisma.CommentCreateNestedManyWithoutParentCommentInput
-  parentPost: Prisma.PostCreateNestedOneWithoutCommentsInput
-  parentComment?: Prisma.CommentCreateNestedOneWithoutCommentsInput
-}
-
-export type CommentUncheckedCreateWithoutReactionsInput = {
-  id?: string
-  userId: string
-  body: string
-  createdAt?: Date | string
-  editedAt?: Date | string | null
-  parentPostId: string
-  parentCommentId?: string | null
-  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutParentCommentInput
-}
-
-export type CommentCreateOrConnectWithoutReactionsInput = {
-  where: Prisma.CommentWhereUniqueInput
-  create: Prisma.XOR<Prisma.CommentCreateWithoutReactionsInput, Prisma.CommentUncheckedCreateWithoutReactionsInput>
-}
-
-export type CommentUpsertWithoutReactionsInput = {
-  update: Prisma.XOR<Prisma.CommentUpdateWithoutReactionsInput, Prisma.CommentUncheckedUpdateWithoutReactionsInput>
-  create: Prisma.XOR<Prisma.CommentCreateWithoutReactionsInput, Prisma.CommentUncheckedCreateWithoutReactionsInput>
-  where?: Prisma.CommentWhereInput
-}
-
-export type CommentUpdateToOneWithWhereWithoutReactionsInput = {
-  where?: Prisma.CommentWhereInput
-  data: Prisma.XOR<Prisma.CommentUpdateWithoutReactionsInput, Prisma.CommentUncheckedUpdateWithoutReactionsInput>
-}
-
-export type CommentUpdateWithoutReactionsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  body?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  user?: Prisma.UserUpdateOneRequiredWithoutCommentsNestedInput
-  comments?: Prisma.CommentUpdateManyWithoutParentCommentNestedInput
-  parentPost?: Prisma.PostUpdateOneRequiredWithoutCommentsNestedInput
-  parentComment?: Prisma.CommentUpdateOneWithoutCommentsNestedInput
-}
-
-export type CommentUncheckedUpdateWithoutReactionsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
-  body?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  parentPostId?: Prisma.StringFieldUpdateOperationsInput | string
-  parentCommentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  comments?: Prisma.CommentUncheckedUpdateManyWithoutParentCommentNestedInput
 }
 
 export type CommentCreateManyParentPostInput = {
@@ -838,7 +745,6 @@ export type CommentUpdateWithoutParentPostInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutCommentsNestedInput
-  reactions?: Prisma.ReactionUpdateManyWithoutCommentNestedInput
   comments?: Prisma.CommentUpdateManyWithoutParentCommentNestedInput
   parentComment?: Prisma.CommentUpdateOneWithoutCommentsNestedInput
 }
@@ -850,7 +756,6 @@ export type CommentUncheckedUpdateWithoutParentPostInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   parentCommentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  reactions?: Prisma.ReactionUncheckedUpdateManyWithoutCommentNestedInput
   comments?: Prisma.CommentUncheckedUpdateManyWithoutParentCommentNestedInput
 }
 
@@ -877,7 +782,6 @@ export type CommentUpdateWithoutUserInput = {
   body?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  reactions?: Prisma.ReactionUpdateManyWithoutCommentNestedInput
   comments?: Prisma.CommentUpdateManyWithoutParentCommentNestedInput
   parentPost?: Prisma.PostUpdateOneRequiredWithoutCommentsNestedInput
   parentComment?: Prisma.CommentUpdateOneWithoutCommentsNestedInput
@@ -890,7 +794,6 @@ export type CommentUncheckedUpdateWithoutUserInput = {
   editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   parentPostId?: Prisma.StringFieldUpdateOperationsInput | string
   parentCommentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  reactions?: Prisma.ReactionUncheckedUpdateManyWithoutCommentNestedInput
   comments?: Prisma.CommentUncheckedUpdateManyWithoutParentCommentNestedInput
 }
 
@@ -918,7 +821,6 @@ export type CommentUpdateWithoutParentCommentInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutCommentsNestedInput
-  reactions?: Prisma.ReactionUpdateManyWithoutCommentNestedInput
   comments?: Prisma.CommentUpdateManyWithoutParentCommentNestedInput
   parentPost?: Prisma.PostUpdateOneRequiredWithoutCommentsNestedInput
 }
@@ -930,7 +832,6 @@ export type CommentUncheckedUpdateWithoutParentCommentInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   parentPostId?: Prisma.StringFieldUpdateOperationsInput | string
-  reactions?: Prisma.ReactionUncheckedUpdateManyWithoutCommentNestedInput
   comments?: Prisma.CommentUncheckedUpdateManyWithoutParentCommentNestedInput
 }
 
@@ -949,12 +850,10 @@ export type CommentUncheckedUpdateManyWithoutParentCommentInput = {
  */
 
 export type CommentCountOutputType = {
-  reactions: number
   comments: number
 }
 
 export type CommentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  reactions?: boolean | CommentCountOutputTypeCountReactionsArgs
   comments?: boolean | CommentCountOutputTypeCountCommentsArgs
 }
 
@@ -966,13 +865,6 @@ export type CommentCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Exte
    * Select specific fields to fetch from the CommentCountOutputType
    */
   select?: Prisma.CommentCountOutputTypeSelect<ExtArgs> | null
-}
-
-/**
- * CommentCountOutputType without action
- */
-export type CommentCountOutputTypeCountReactionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.ReactionWhereInput
 }
 
 /**
@@ -992,7 +884,6 @@ export type CommentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   parentPostId?: boolean
   parentCommentId?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  reactions?: boolean | Prisma.Comment$reactionsArgs<ExtArgs>
   comments?: boolean | Prisma.Comment$commentsArgs<ExtArgs>
   parentPost?: boolean | Prisma.PostDefaultArgs<ExtArgs>
   parentComment?: boolean | Prisma.Comment$parentCommentArgs<ExtArgs>
@@ -1038,7 +929,6 @@ export type CommentSelectScalar = {
 export type CommentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "body" | "createdAt" | "editedAt" | "parentPostId" | "parentCommentId", ExtArgs["result"]["comment"]>
 export type CommentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  reactions?: boolean | Prisma.Comment$reactionsArgs<ExtArgs>
   comments?: boolean | Prisma.Comment$commentsArgs<ExtArgs>
   parentPost?: boolean | Prisma.PostDefaultArgs<ExtArgs>
   parentComment?: boolean | Prisma.Comment$parentCommentArgs<ExtArgs>
@@ -1059,7 +949,6 @@ export type $CommentPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   name: "Comment"
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
-    reactions: Prisma.$ReactionPayload<ExtArgs>[]
     comments: Prisma.$CommentPayload<ExtArgs>[]
     parentPost: Prisma.$PostPayload<ExtArgs>
     parentComment: Prisma.$CommentPayload<ExtArgs> | null
@@ -1467,7 +1356,6 @@ readonly fields: CommentFieldRefs;
 export interface Prisma__CommentClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  reactions<T extends Prisma.Comment$reactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Comment$reactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   comments<T extends Prisma.Comment$commentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Comment$commentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   parentPost<T extends Prisma.PostDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PostDefaultArgs<ExtArgs>>): Prisma.Prisma__PostClient<runtime.Types.Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   parentComment<T extends Prisma.Comment$parentCommentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Comment$parentCommentArgs<ExtArgs>>): Prisma.Prisma__CommentClient<runtime.Types.Result.GetResult<Prisma.$CommentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -1905,30 +1793,6 @@ export type CommentDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Limit how many Comments to delete.
    */
   limit?: number
-}
-
-/**
- * Comment.reactions
- */
-export type Comment$reactionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Reaction
-   */
-  select?: Prisma.ReactionSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Reaction
-   */
-  omit?: Prisma.ReactionOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ReactionInclude<ExtArgs> | null
-  where?: Prisma.ReactionWhereInput
-  orderBy?: Prisma.ReactionOrderByWithRelationInput | Prisma.ReactionOrderByWithRelationInput[]
-  cursor?: Prisma.ReactionWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.ReactionScalarFieldEnum | Prisma.ReactionScalarFieldEnum[]
 }
 
 /**

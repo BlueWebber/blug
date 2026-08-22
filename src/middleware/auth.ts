@@ -13,7 +13,8 @@ export enum OnDenied {
 
 const errorDir = pathJoin(__dirname, 'routes', 'errorHandler');
 
-export const authJwt = (onDenied: OnDenied, opts: jwt.VerifyOptions = {}, redirectUrl?: string, extras: Record<string, any> = {},) => (req: Request, res: Response, next: NextFunction) => {
+export const authJwt = (onDenied: OnDenied, opts: jwt.VerifyOptions = {}, redirectUrl?: string, extras: Record<string, any> = {},) => 
+  (req: Request, res: Response, next: NextFunction) => {
   const token = req.cookies[config.authCookieName];
   if (!token) {
     if (onDenied === OnDenied.Json) {
@@ -40,5 +41,22 @@ export const authJwt = (onDenied: OnDenied, opts: jwt.VerifyOptions = {}, redire
   }
 
   res.locals.jwtPayload = payload;
+  next();
+}
+
+export const getJwt = (req: Request, res: Response, next: NextFunction) => {
+  const token = req.cookies[config.authCookieName];
+  if (!token) {
+    return next();
+  }
+
+  const payload = verifyToken(token);
+
+  if (!payload) {
+    return res.status(403).json({message: "Not Authorized"});
+  }
+
+  res.locals.jwtPayload = payload;
+
   next();
 }

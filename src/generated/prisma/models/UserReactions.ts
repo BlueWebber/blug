@@ -189,6 +189,7 @@ export type UserReactionsOrderByWithRelationInput = {
 
 export type UserReactionsWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  reactionId_userId?: Prisma.UserReactionsReactionIdUserIdCompoundUniqueInput
   AND?: Prisma.UserReactionsWhereInput | Prisma.UserReactionsWhereInput[]
   OR?: Prisma.UserReactionsWhereInput[]
   NOT?: Prisma.UserReactionsWhereInput | Prisma.UserReactionsWhereInput[]
@@ -197,7 +198,7 @@ export type UserReactionsWhereUniqueInput = Prisma.AtLeast<{
   reactionId?: Prisma.StringFilter<"UserReactions"> | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   reaction?: Prisma.XOR<Prisma.ReactionScalarRelationFilter, Prisma.ReactionWhereInput>
-}, "id">
+}, "id" | "reactionId_userId">
 
 export type UserReactionsOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -274,6 +275,11 @@ export type UserReactionsListRelationFilter = {
 
 export type UserReactionsOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type UserReactionsReactionIdUserIdCompoundUniqueInput = {
+  reactionId: string
+  userId: string
 }
 
 export type UserReactionsCountOrderByAggregateInput = {
