@@ -36,6 +36,7 @@ model User {
   username         String         @db.VarChar(30) @unique
   passwordhash     String         @db.VarChar(255)
   email            String         @db.VarChar(255)
+  bio              String?        @db.VarChar(255)
   verificationCode String?        @db.VarChar(10)
   role             Role           @default(USER)
   state            UserState      @default(VERIFICATION)

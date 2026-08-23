@@ -1,0 +1,44 @@
+extends ../../global/index.pug
+
+block append head
+  link(rel="stylesheet", href="/profiles/css/index.css")
+  script(type="module" src="/profiles/js/index.js")
+
+block append content
+  div(id="change-pfp-prompt" class="closed")
+    div
+      div(id="pfp-input-frame")
+      input(id="pfp-input" type="file" accept=".png, .jpg, .jpeg, image/png, image/jpeg")
+      img(id="pfp-preview" src="/public/folder.png")
+      div(id="pfp-controls")
+        button(id="accept-pfp")
+          | Accept
+        button(id="cancel-pfp")
+          | Cancel
+        input(type="range" id="pfp-size" min="20" max="200" value="50")
+  div(id="container")
+    div(id="pfp")
+      if (profile.pfp)
+        img(src= profile.pfp)
+      else 
+        img(src="/public/sapphire.png")
+      button(class="edit-button" id="change-pfp-button")
+        | ✏️
+    div(id="username")
+      label 
+        =profile.username
+    div(id="email")
+      label
+        =profile.email
+    div(id="bio")
+      if (profile.bio)
+        p
+          =profile.bio
+      else 
+        label(class="greyed-out")
+          | No Bio
+      button(class="edit-button")
+        | ✏️
+    div(id="actions")
+      button(id="delete-account") Delete Account
+  canvas(id="gutter")

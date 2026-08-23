@@ -1,0 +1,197 @@
+#container {
+    width: 100%;
+    height: 100%;
+    padding: 1rem;
+    display: grid;
+    grid-template-columns: 12rem auto;
+    grid-template-rows: 6rem 6rem auto 4rem;
+    grid-template-areas: 
+        "pfp username"        
+        "pfp email"        
+        "bio bio"        
+        "actions actions";
+    gap: 1rem;
+
+    & > div {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: stretch;
+        width: 100%;
+        height: 100%;
+        padding: 3rem;
+        border: 1px solid var(--text);
+        border-radius: 15px;
+        background-color: var(--shaded);
+    }
+}
+
+#pfp {
+    grid-area: pfp;
+    padding: 1rem !important;
+
+    & > img {
+        border: 2px solid var(--text);
+        border-radius: 50%;
+        object-fit: contain;
+        padding: 1rem;
+        background-color: var(--button-shadow);
+        width: 100%;
+        height: 100%;
+    }
+}
+
+#username {
+    grid-area: username;
+}
+
+#bio {
+    grid-area: bio;
+}
+
+#email {
+    grid-area: email;
+}
+
+#actions {
+    grid-area: actions;
+    padding: 2.5rem !important;
+
+    & > #delete-account {
+        background-color: var(--error-background);
+        box-shadow: 0px 0px 10px var(--error);
+    }
+}
+
+.edit-button {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    height: 2.5rem;
+    width: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#change-pfp-prompt {
+    z-index: 2;
+    position: absolute;
+    background-color: var(--shaded);
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    padding-top: 5rem;
+
+
+    & > div {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        width: 15rem;
+        height: 15rem;
+        max-width: 15rem;
+        max-height: 15rem;
+        aspect-ratio: 1;
+        background-color: var(--nav);
+        border-radius: 10px;
+        border: 2px solid var(--button-background);
+        box-shadow: 0px 0px 10px var(--button-shadow);
+        padding: 1rem;
+
+
+        &:hover {
+            cursor: pointer;
+        }
+
+        & > img, & > input, #pfp-input-frame, #pfp-controls {
+            position: absolute;
+        }
+
+        #pfp-controls {
+            bottom: -70%;
+            width: 15rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            display: none;
+
+            & > #cancel-pfp {
+                background-color: var(--error);
+                box-shadow: 0px 0px 15px var(--error-background);
+            }
+
+            & > input {
+                padding: 0 !important;
+                box-shadow: none !important;
+
+                &:hover {
+                   box-shadow: none !important; 
+                }
+            }
+        }
+
+        & > #pfp-input-frame {
+            width: 100%;
+            height: 100%;
+            max-height: 100%;
+            max-width: 100%;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            border: 3px solid var(--text);
+            box-shadow: 0px 0px 10rem var(--background);
+            display: none;
+        }
+
+        & > input {
+            width: 100%;
+            height: 100%;
+            border: none;
+            font-size: 0;
+            cursor: pointer;
+            z-index: 2;
+            
+            &::file-selector-button {
+                opacity: 0;
+                width: 0px;
+                height: 0px;
+                border: none;
+                outline: none;
+            }
+
+            &:hover, &:focus, &:active {
+                border: none;
+                transform: none;
+            }
+        }
+
+        & > img {
+            object-fit: cover;
+            width: 80%;
+            height: 80%;
+            overflow: visible;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+    }
+
+    &.closed {
+        display: none;
+    }
+
+    &.customize {
+        & > div {
+            & > input {
+                z-index: 0;
+                pointer-events: none;
+            }
+
+            & > #pfp-input-frame, & > #pfp-controls {
+                display: flex;
+            }
+        }
+    }
+}
