@@ -2,7 +2,6 @@ import type {Request, Response, NextFunction} from "express";
 import jwt from 'jsonwebtoken';
 import { verifyToken } from "../utils/jwt.ts";
 import { join as pathJoin } from 'path';
-import {renderFile} from 'pug';
 import config from "../express.config.ts";
 
 export enum OnDenied {
@@ -20,7 +19,7 @@ export const authJwt = (onDenied: OnDenied, opts: jwt.VerifyOptions = {}, redire
     if (onDenied === OnDenied.Json) {
         return res.status(401).json({message: "Not Authenticated"});
     } else if (onDenied === OnDenied.Page) {
-        return res.status(401).send(renderFile(pathJoin(errorDir, 'html', 'index.pug'), {title: "401", err: {code: "401", desc: "Not Authenticated to view this page!"}}));
+        return res.status(401).render(pathJoin(errorDir, 'html', 'index.pug'), {title: "401", err: {code: "401", desc: "Not Authenticated to view this page!"}});
     } else if (redirectUrl) {
         return res.redirect(redirectUrl);
     }
@@ -34,7 +33,7 @@ export const authJwt = (onDenied: OnDenied, opts: jwt.VerifyOptions = {}, redire
     if (onDenied === OnDenied.Json) {
         return res.status(403).json({message: "Not Authorized"});
     } else if (onDenied === OnDenied.Page) {
-        return res.status(403).send(renderFile(pathJoin(errorDir, 'html', 'index.pug'), {title: "403", err: {code: "403", desc: "Not Authorized to view this page!"}}));
+        return res.status(403).render(pathJoin(errorDir, 'html', 'index.pug'), {title: "403", err: {code: "403", desc: "Not Authorized to view this page!"}});
     } else if (redirectUrl) {
         return res.redirect(redirectUrl);
     }

@@ -1,6 +1,5 @@
 import type {Request, Response, NextFunction} from 'express';
 import { join as pathJoin } from 'path';
-import {renderFile} from 'pug';
 
 const errorDir = pathJoin(import.meta.dirname, '..', 'routes', 'errorHandler');
 
@@ -9,11 +8,9 @@ export const notFound = (req: Request, res: Response, next: NextFunction) => {
     return res.status(404).json({message: "Not Found"});
   };
 
-  return res.status(404).send(
-    renderFile(
-            pathJoin(errorDir, 'html', 'index.pug'), 
-            {title: "404", err: {code: "404", desc: "Sorry, this page doesn't exist!"}}
-        )
+  return res.status(404).render(
+      pathJoin(errorDir, 'html', 'index.pug'), 
+      {title: "404", err: {code: "404", desc: "Sorry, this page doesn't exist!"}}
     );
 };
 
@@ -32,10 +29,8 @@ export const internalError = (err: Error, req: Request, res: Response, next: Nex
     return res.status(500).json({message: "Internal Error"});
   }
 
-  return res.status(500).send(
-    renderFile(
-            pathJoin(errorDir, 'html', 'index.pug'), 
-            {title: "500", err: {code: "500", desc: "Sorry, technical difficulties!"}}
-        )
+  return res.status(500).render(
+      pathJoin(errorDir, 'html', 'index.pug'), 
+      {title: "500", err: {code: "500", desc: "Sorry, technical difficulties!"}}
     );
 };
