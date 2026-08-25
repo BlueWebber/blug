@@ -1,63 +1,41 @@
-const changePfpPrompt = document.getElementById("change-pfp-prompt") as HTMLDivElement;
-const changePfpInput = document.getElementById("pfp-input") as HTMLInputElement;
-const changePfpButton = document.getElementById("change-pfp-button") as HTMLButtonElement;
-const pfpPreview = document.getElementById("pfp-preview") as HTMLImageElement;
-const pfpSize = document.getElementById("pfp-size") as HTMLInputElement;
-const pfpAcceptButton = document.getElementById("accept-pfp") as HTMLButtonElement;
-const pfpCancelButton = document.getElementById("cancel-pfp") as HTMLButtonElement;
+const bioBox = document.getElementById("bio") as HTMLDivElement;
+const editBioButton = document.getElementById("edit-bio") as HTMLButtonElement;
+const cancelBioButton = document.getElementById("cancel-bio") as HTMLButtonElement;
+const editBioTextarea = document.getElementById("edit-bio-textarea") as HTMLTextAreaElement;
+const bioText = document.getElementById("bio-text") as HTMLParagraphElement;
 
-let pfpFile: File | null = null;
-let pfpZoom = "0";
+let editing = false;
 
-const toggleCustomize = (file?: File) => {
-    if (file) {
-        changePfpPrompt.classList.add("customize");
-        changePfpPrompt.onclick = () => {};
-        const objectUrl = URL.createObjectURL(file); 
-        pfpPreview.src = objectUrl;
-        pfpPreview.onload = () => {
-            URL.revokeObjectURL(objectUrl);
-            pfpFile = file;
-        };
+editBioButton.onclick = async () => {
+    if (editing) {
+        if (editBioTextarea.value === bioText.innerText) {
+            return;
+        }
+        bioBox.classList.toggle("loading");
+        await fetch('/profiles/me/edit', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                bio: editBioTextarea.value
+            })
+        })
+        bioBox.classList.toggle("loading");
+        editing = false;
     } else {
-        pfpPreview.src = "/public/folder.png";
-        changePfpPrompt.classList.remove("customize");
-        changePfpPrompt.onclick = () => changePfpPrompt.classList.add("closed");
-        changePfpInput.files = null;
-        pfpFile = null;
+        editing = true;
+        setTimeout(() => {
+            editBioTextarea.focus();
+            editBioTextarea.setSelectionRange(bioText.innerText.length, bioText.innerText.length);
+        }, 50);
     }
+    bioText.innerText = editBioTextarea.value;
+    bioBox.classList.toggle("editing");
 }
 
-changePfpInput.onclick = (e) => {
-    e.stopPropagation();
+cancelBioButton.onclick = () => {
+    editBioTextarea.value = bioText.innerText;
+    bioBox.classList.toggle("editing");
+    editing = false;
 }
-
-changePfpButton.onclick = () => changePfpPrompt.classList.remove("closed");
-
-changePfpPrompt.onclick = () => changePfpPrompt.classList.add("closed");
-
-pfpCancelButton.onclick = () => {
-    toggleCustomize()
-    changePfpPrompt.classList.add("closed");
-};
-
-changePfpInput.addEventListener('change', () => {
-  if (!changePfpInput.files) {
-    toggleCustomize();
-  }
-
-  const file = changePfpInput.files; // Get the selected file
-
-  if (file && file[0]) {
-    toggleCustomize(file[0]);
-  } else {
-    toggleCustomize();
-  }
-});
-
-pfpSize.addEventListener("change", () => {
-    console.log(pfpSize.value);
-    pfpZoom = pfpSize.value;
-    pfpPreview.style.width = `${pfpZoom}%`;
-    pfpPreview.style.height = `${pfpZoom}%`;
-})

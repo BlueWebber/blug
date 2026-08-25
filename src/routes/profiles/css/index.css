@@ -1,5 +1,6 @@
 #container {
     width: 100%;
+    max-width: 50rem;
     height: 100%;
     padding: 1rem;
     display: grid;
@@ -39,6 +40,7 @@
         background-color: var(--button-shadow);
         width: 100%;
         height: 100%;
+        filter: drop-shadow(0px 0px 10px var(--text));
     }
 }
 
@@ -48,6 +50,34 @@
 
 #bio {
     grid-area: bio;
+
+    & > p {
+        text-align: left;
+    }
+
+    & > textarea, & > label, & > #cancel-bio {
+        display: none;
+    }
+
+    & > label {
+        position: absolute;
+        bottom: 0.5rem;
+        height: 100%;
+    }
+
+    &.editing {
+        & > p {
+            display: none;
+        }
+
+        & > textarea, & > #label, & > #cancel-bio {
+            display: flex;
+        }
+
+        & > #edit-bio {
+            background-color: var(--success);
+        }
+    }
 }
 
 #email {
@@ -73,125 +103,24 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    box-shadow: 0px 0px 15px var(--button-background);
 }
 
-#change-pfp-prompt {
-    z-index: 2;
-    position: absolute;
-    background-color: var(--shaded);
-    width: 100%;
-    height: 100%;
-    display: flex;
-    justify-content: center;
-    padding-top: 5rem;
+#cancel-bio {
+    top: auto;
+    bottom: 1rem;
+}
 
-
-    & > div {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        position: relative;
-        width: 15rem;
-        height: 15rem;
-        max-width: 15rem;
-        max-height: 15rem;
-        aspect-ratio: 1;
-        background-color: var(--nav);
-        border-radius: 10px;
-        border: 2px solid var(--button-background);
-        box-shadow: 0px 0px 10px var(--button-shadow);
-        padding: 1rem;
-
-
-        &:hover {
-            cursor: pointer;
-        }
-
-        & > img, & > input, #pfp-input-frame, #pfp-controls {
-            position: absolute;
-        }
-
-        #pfp-controls {
-            bottom: -70%;
-            width: 15rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-            display: none;
-
-            & > #cancel-pfp {
-                background-color: var(--error);
-                box-shadow: 0px 0px 15px var(--error-background);
-            }
-
-            & > input {
-                padding: 0 !important;
-                box-shadow: none !important;
-
-                &:hover {
-                   box-shadow: none !important; 
-                }
-            }
-        }
-
-        & > #pfp-input-frame {
-            width: 100%;
-            height: 100%;
-            max-height: 100%;
-            max-width: 100%;
-            aspect-ratio: 1;
-            border-radius: 50%;
-            border: 3px solid var(--text);
-            box-shadow: 0px 0px 10rem var(--background);
-            display: none;
-        }
-
-        & > input {
-            width: 100%;
-            height: 100%;
-            border: none;
-            font-size: 0;
-            cursor: pointer;
-            z-index: 2;
-            
-            &::file-selector-button {
-                opacity: 0;
-                width: 0px;
-                height: 0px;
-                border: none;
-                outline: none;
-            }
-
-            &:hover, &:focus, &:active {
-                border: none;
-                transform: none;
-            }
-        }
-
-        & > img {
-            object-fit: cover;
-            width: 80%;
-            height: 80%;
-            overflow: visible;
-            user-select: none;
-            -webkit-user-drag: none;
-        }
-    }
-
-    &.closed {
-        display: none;
-    }
-
-    &.customize {
-        & > div {
-            & > input {
-                z-index: 0;
-                pointer-events: none;
-            }
-
-            & > #pfp-input-frame, & > #pfp-controls {
-                display: flex;
-            }
-        }
+@media (max-width: 35rem) {
+    #container {
+        padding: 0;
+        grid-template-columns: auto;
+        grid-template-rows: auto;
+        grid-template-areas: 
+        "pfp"        
+        "username"
+        "email"        
+        "bio"        
+        "actions";
     }
 }

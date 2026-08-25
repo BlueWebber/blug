@@ -73,7 +73,7 @@ adminRouter.post('/post',
     const { title, body, thumbnailUrl }: PostType = res.locals.value;
     const htmlBody = mdToHtml(body);
     const plainBody = mdToPlaintext(body);
-    const excerpt = plainBody.slice(0, 255);
+    const excerpt = plainBody.slice(0, 254);
 
     const post = await prisma.post.create({
       data: {
@@ -98,7 +98,7 @@ adminRouter.put("/post/:postId",
     const postId = req.params['postId'] as string;
     const htmlBody = mdToHtml(body);
     const plainBody = mdToPlaintext(body);
-    const excerpt = plainBody.slice(0, 255);
+    const excerpt = plainBody.slice(0, 254);
 
     const postInDb = await prisma.post.findUnique({
       where: {
