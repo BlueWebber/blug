@@ -35,7 +35,7 @@ model User {
   id               String         @id @default(uuid())
   username         String         @db.VarChar(30) @unique
   passwordhash     String         @db.VarChar(255)
-  email            String         @db.VarChar(255)
+  email            String         @db.VarChar(255) @unique
   bio              String?        @db.VarChar(255)
   verificationCode String?        @db.VarChar(10)
   role             Role           @default(USER)

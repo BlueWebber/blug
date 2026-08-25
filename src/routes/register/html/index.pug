@@ -2,13 +2,17 @@ extends ../../global/index.pug
 
 block append head
   link(rel="stylesheet", href="/register/css/index.css")
+  script(defer type="module" src="/register/js/index.js")
+
 
 block append content
   div(id="register-form")
-    form(action="none")
-      input(name="username" placeholder="Unique Username..." autofocus=true)
-      input(name="password" type="password" placeholder="Password...")
-      input(name="confirm-password" type="password" placeholder="Confirm Password...")
-      button
+    form(action="none" id="register-form-element")
+      input(name="username" placeholder="Unique Username..." maxlength="30" autofocus)
+      input(name="email" type="email" placeholder="Unique Email..." maxlength="254")
+      input(name="password" type="password" placeholder="Password..." maxlength="128")
+      input(name="confirm-password" type="password" placeholder="Confirm Password..." maxlength="128")
+      button(id="submit" type="submit")
         | Register
+      label(id="message" class="error")
   canvas(id="gutter")

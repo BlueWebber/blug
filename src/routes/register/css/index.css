@@ -3,6 +3,7 @@
     box-shadow: 0px 0px 20px var(--logo-shadow);
     padding: 2rem;
     border-radius: 15px;
+    max-width: calc(100% - 2rem);
 
     & > form {
         display: flex;

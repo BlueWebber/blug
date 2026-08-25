@@ -8,7 +8,6 @@ const css = pathJoin(__dirname, 'css');
 
 
 const loginRouter = Router();
-loginRouter.use('/static', expressStatic(staticFiles));
 loginRouter.use('/js', expressStatic(js));
 loginRouter.use('/css', expressStatic(css));
 
