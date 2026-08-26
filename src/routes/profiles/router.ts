@@ -2,7 +2,7 @@ import {static as expressStatic, Router} from 'express';
 import { join as pathJoin } from 'path';
 import Joi from 'joi';
 import argon2 from "argon2";
-import { authJwt, OnDenied } from '../../middleware/auth.ts';
+import { authJwt, getJwt, OnDenied } from '../../middleware/auth.ts';
 import { validateJson } from '../../middleware/jsonValidator.ts';
 import { prisma, enums } from '../../db.ts';
 import type { JwtPayload } from 'jsonwebtoken';
@@ -39,21 +39,28 @@ profilesRouter.get('/me', authJwt(OnDenied.Redirect, {}, "/profiles/login"), asy
     }});
 });
 
-type UserType = {
+type UserBase = {
   username: string;
   password: string;
+}
+
+type UserType = UserBase & {
   email: string;
 }
 
 const userSchema = Joi.object<UserType>({
-  username: Joi.string().min(8).max(30),
-  password: Joi.string().min(8).max(128),
-  email: Joi.string().email().min(6).max(254),
+  username: Joi.string().min(8).alphanum().max(30).required(),
+  password: Joi.string().min(8).max(128).required(),
+  email: Joi.string().email({minDomainSegments: 2}).min(6).max(254).required(),
 })
 
-profilesRouter.post('/register', 
+profilesRouter.post('/register',
+  getJwt, 
   validateJson(userSchema, 400),
   async (req, res) => {
+    if (res.locals.jwtPayload) {
+      return res.redirect('/');
+    }
     const { username, password, email }: UserType = res.locals.value;
     const usernameInDb = await prisma.user.findUnique({
       where: {
@@ -89,6 +96,45 @@ profilesRouter.post('/register',
     return res.redirect("/");
   }
 ) 
+
+const userLoginSchema = Joi.object<UserBase>({
+  username: Joi.alternatives()
+    .try(
+      Joi.string().min(8).alphanum().max(30),
+       Joi.string().email({minDomainSegments: 2}).min(6).max(254).required()
+    )
+    .required(),
+  password: Joi.string().min(8).max(128).required(),
+})
+
+profilesRouter.post("/login",
+  getJwt,
+  validateJson(userLoginSchema, 400),
+  async (req, res) => {
+    if (res.locals.jwtPayload) {
+      return res.redirect('/');
+    }
+
+    const { username, password }: UserBase = res.locals.value;
+    const isEmail = username.includes('@');
+    const usernameInDb = await prisma.user.findUnique({
+      where: isEmail ? {
+        email: username
+      } : {
+        username
+      }
+    })
+
+    await argon2.verify("$argon2id$v=19$m=65536,p=4,t=3$ERDmVH4yGnJRvwKQEDKN/A$D5ZUiNpgwc/ABRLvcZxUU6C/ukVr/OSYJXE/hinjKGM", "hello");
+
+    if (!usernameInDb || !(await argon2.verify(usernameInDb.passwordhash, password))) {
+      return res.status(401).json({message: "Incorrect Username or Password"})
+    }
+
+    res.cookie(config.authCookieName, createToken(usernameInDb.id, usernameInDb.role, config.authDuration));
+    return res.redirect("/");
+  }
+)
 
 profilesRouter.get("/logout", 
   authJwt(OnDenied.Redirect, {}, "/profiles/login"), 
