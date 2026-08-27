@@ -7,8 +7,8 @@ block append head
 block append content
   div(id="login-form")
     form(id="login-form-element" action="none")
-      input(name="username" placeholder="Username..." autofocus=true)
-      input(name="password" type="password" placeholder="Password...")
+      input(name="username" placeholder="Username..." autofocus=true minlength="8" maxlength="30")
+      input(name="password" type="password" placeholder="Password..." minlength="8" maxlength="128")
       button(id="submit" type="submit")
         | Login
       label(id="message" class="error")
