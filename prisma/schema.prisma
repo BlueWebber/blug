@@ -52,6 +52,7 @@ model User {
 model Comment {
   id              String     @id @default(uuid())
   user            User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  username        String     @db.VarChar(30)
   userId          String
   body            String     @db.VarChar(5000)
   createdAt       DateTime   @default(now())

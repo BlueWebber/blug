@@ -34,3 +34,15 @@ export const internalError = (err: Error, req: Request, res: Response, next: Nex
       {title: "500", err: {code: "500", desc: "Sorry, technical difficulties!"}}
     );
 };
+
+export const rejectArrayParams = (req: Request, res: Response, next: NextFunction) => {
+  const hasArrayParam = Object.values(req.params).some(param => Array.isArray(param));
+
+  if (hasArrayParam) {
+    return res.status(400).json({
+      message: 'Route parameters cannot be arrays'
+    });
+  }
+
+  next();
+}

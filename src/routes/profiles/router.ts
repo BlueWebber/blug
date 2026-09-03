@@ -2,7 +2,7 @@ import {static as expressStatic, Router} from 'express';
 import { join as pathJoin } from 'path';
 import Joi from 'joi';
 import argon2 from "argon2";
-import { authJwt, getJwt, OnDenied } from '../../middleware/auth.ts';
+import { authJwt, OnDenied } from '../../middleware/auth.ts';
 import { validateJson } from '../../middleware/jsonValidator.ts';
 import { prisma, enums } from '../../db.ts';
 import type { JwtPayload } from 'jsonwebtoken';
@@ -55,7 +55,6 @@ const userSchema = Joi.object<UserType>({
 })
 
 profilesRouter.post('/register',
-  getJwt, 
   validateJson(userSchema, 400),
   async (req, res) => {
     if (res.locals.jwtPayload) {
@@ -92,7 +91,7 @@ profilesRouter.post('/register',
          },
     });
 
-    res.cookie(config.authCookieName, createToken(user.id, user.role, config.authDuration));
+    res.cookie(config.authCookieName, await createToken(user.id, user.role, config.authDuration));
     return res.redirect("/");
   }
 ) 
@@ -108,7 +107,6 @@ const userLoginSchema = Joi.object<UserBase>({
 })
 
 profilesRouter.post("/login",
-  getJwt,
   validateJson(userLoginSchema, 400),
   async (req, res) => {
     if (res.locals.jwtPayload) {
@@ -131,7 +129,7 @@ profilesRouter.post("/login",
       return res.status(401).json({message: "Incorrect Username or Password"})
     }
 
-    res.cookie(config.authCookieName, createToken(usernameInDb.id, usernameInDb.role, config.authDuration));
+    res.cookie(config.authCookieName, await createToken(usernameInDb.id, usernameInDb.role, config.authDuration));
     return res.redirect("/");
   }
 )

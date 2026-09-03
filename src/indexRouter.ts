@@ -1,6 +1,6 @@
 import {static as expressStatic, Router} from 'express';
 import { join as pathJoin } from 'path';
-import { notFound, internalError, invalidJson } from './middleware/errorHandlers.ts';
+import { notFound, internalError, invalidJson, rejectArrayParams } from './middleware/errorHandlers.ts';
 import { getJwt } from './middleware/auth.ts';
 
 import postsRouter from './routes/posts/router.ts';
@@ -19,6 +19,7 @@ const publicDir = pathJoin(globalDir, 'public');
 
 const indexRouter = Router();
 
+indexRouter.use(rejectArrayParams);
 indexRouter.use(getJwt);
 indexRouter.use('/', homeRouter);
 indexRouter.use('/public', expressStatic(publicDir));
@@ -31,8 +32,8 @@ indexRouter.use('/profiles', profilesRouter);
 indexRouter.use('/admin', adminRouter);
 indexRouter.use('/media', mediaRouter);
 
+indexRouter.use(internalError);
 indexRouter.use(notFound);
 indexRouter.use(invalidJson);
-indexRouter.use(internalError);
 
 export default indexRouter;

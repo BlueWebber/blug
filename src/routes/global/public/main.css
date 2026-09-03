@@ -141,6 +141,8 @@ button, input[type="submit"] {
     padding: 0.5rem;
     outline: none;
     transition: 0.15s ease-in;
+    box-shadow: 0px 0px 5px var(--button-shadow);
+    
     &:hover {
         cursor: pointer;
         box-shadow: 0px 0px 10px var(--button-shadow);
@@ -343,6 +345,7 @@ footer {
 
 .loading {
     position: relative;
+    pointer-events: none;
     pointer-events: none;
 
     &:after {

@@ -937,6 +937,7 @@ export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof User
 
 export const CommentScalarFieldEnum = {
   id: 'id',
+  username: 'username',
   userId: 'userId',
   body: 'body',
   createdAt: 'createdAt',

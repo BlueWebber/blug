@@ -40,7 +40,7 @@ adminRouter.post('/login', validateJson(userSchema, 401), async (req, res) => {
   const user = await prisma.user.findUnique({ where: {username: username}});
 
   if (user && await argon2.verify(user.passwordhash, password)) {
-    res.cookie(config.authCookieName, createToken(user.id, user.role, config.authDuration));
+    res.cookie(config.authCookieName, await createToken(user.id, user.role, config.authDuration));
     return res.status(204).end();
   } 
 

@@ -1,10 +1,12 @@
 import jwt from 'jsonwebtoken';
 import type ms from 'ms';
-import { enums } from "../db.ts";
+import { enums, prisma } from "../db.ts";
 import config from '../express.config.ts';
 
-export const createToken = (subject: string, audience: enums.Role, expiresIn: ms.StringValue, extras?: Record<string, any>) => {
-    return jwt.sign(extras || {}, 
+export const createToken = async (subject: string, audience: enums.Role, expiresIn: ms.StringValue, extras: Record<string, any> = {}) => {
+    const username = (await prisma.user.findUnique({where: {id: subject}}))?.username;
+
+    return jwt.sign({username, ...extras}, 
         process.env.JWT_SECRET as string, 
         { 
             algorithm: config.jwtAlgorithm,

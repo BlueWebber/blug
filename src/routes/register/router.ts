@@ -1,6 +1,5 @@
 import {static as expressStatic, Router} from 'express';
 import { join as pathJoin } from 'path';
-import { getJwt } from '../../middleware/auth.ts';
 const __dirname = import.meta.dirname;
 const html = pathJoin(__dirname, 'html');
 const js = pathJoin(__dirname, 'js');
@@ -11,7 +10,7 @@ const registerRouter = Router();
 registerRouter.use('/js', expressStatic(js));
 registerRouter.use('/css', expressStatic(css));
 
-registerRouter.get('/', getJwt, (req, res) => {
+registerRouter.get('/', (req, res) => {
   if (res.locals.jwtPayload) {
     return res.redirect('/');
   }

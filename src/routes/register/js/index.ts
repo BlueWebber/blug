@@ -17,19 +17,19 @@ registerForm.onsubmit = async (event) => {
 
     try {
         const response = await fetch('/profiles/register', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData)
-    });
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(formData)
+        });
 
-    if (!response.ok) {
-      const json = await response.json();
-      message.innerText = json.message;
-    } else {
-      window.location.href = "/"
-    }
+        if (!response.ok) {
+            const json = await response.json();
+            message.innerText = json.message;
+        } else {
+            window.location.href = "/"
+        }
     
     } catch (error) {
         message.innerText = "Internal Error";

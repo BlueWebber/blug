@@ -26,6 +26,7 @@ export type AggregateComment = {
 
 export type CommentMinAggregateOutputType = {
   id: string | null
+  username: string | null
   userId: string | null
   body: string | null
   createdAt: Date | null
@@ -36,6 +37,7 @@ export type CommentMinAggregateOutputType = {
 
 export type CommentMaxAggregateOutputType = {
   id: string | null
+  username: string | null
   userId: string | null
   body: string | null
   createdAt: Date | null
@@ -46,6 +48,7 @@ export type CommentMaxAggregateOutputType = {
 
 export type CommentCountAggregateOutputType = {
   id: number
+  username: number
   userId: number
   body: number
   createdAt: number
@@ -58,6 +61,7 @@ export type CommentCountAggregateOutputType = {
 
 export type CommentMinAggregateInputType = {
   id?: true
+  username?: true
   userId?: true
   body?: true
   createdAt?: true
@@ -68,6 +72,7 @@ export type CommentMinAggregateInputType = {
 
 export type CommentMaxAggregateInputType = {
   id?: true
+  username?: true
   userId?: true
   body?: true
   createdAt?: true
@@ -78,6 +83,7 @@ export type CommentMaxAggregateInputType = {
 
 export type CommentCountAggregateInputType = {
   id?: true
+  username?: true
   userId?: true
   body?: true
   createdAt?: true
@@ -161,6 +167,7 @@ export type CommentGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
 
 export type CommentGroupByOutputType = {
   id: string
+  username: string
   userId: string
   body: string
   createdAt: Date
@@ -192,6 +199,7 @@ export type CommentWhereInput = {
   OR?: Prisma.CommentWhereInput[]
   NOT?: Prisma.CommentWhereInput | Prisma.CommentWhereInput[]
   id?: Prisma.StringFilter<"Comment"> | string
+  username?: Prisma.StringFilter<"Comment"> | string
   userId?: Prisma.StringFilter<"Comment"> | string
   body?: Prisma.StringFilter<"Comment"> | string
   createdAt?: Prisma.DateTimeFilter<"Comment"> | Date | string
@@ -206,6 +214,7 @@ export type CommentWhereInput = {
 
 export type CommentOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  username?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   body?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -223,6 +232,7 @@ export type CommentWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.CommentWhereInput | Prisma.CommentWhereInput[]
   OR?: Prisma.CommentWhereInput[]
   NOT?: Prisma.CommentWhereInput | Prisma.CommentWhereInput[]
+  username?: Prisma.StringFilter<"Comment"> | string
   userId?: Prisma.StringFilter<"Comment"> | string
   body?: Prisma.StringFilter<"Comment"> | string
   createdAt?: Prisma.DateTimeFilter<"Comment"> | Date | string
@@ -237,6 +247,7 @@ export type CommentWhereUniqueInput = Prisma.AtLeast<{
 
 export type CommentOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  username?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   body?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -253,6 +264,7 @@ export type CommentScalarWhereWithAggregatesInput = {
   OR?: Prisma.CommentScalarWhereWithAggregatesInput[]
   NOT?: Prisma.CommentScalarWhereWithAggregatesInput | Prisma.CommentScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Comment"> | string
+  username?: Prisma.StringWithAggregatesFilter<"Comment"> | string
   userId?: Prisma.StringWithAggregatesFilter<"Comment"> | string
   body?: Prisma.StringWithAggregatesFilter<"Comment"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Comment"> | Date | string
@@ -263,6 +275,7 @@ export type CommentScalarWhereWithAggregatesInput = {
 
 export type CommentCreateInput = {
   id?: string
+  username: string
   body: string
   createdAt?: Date | string
   editedAt?: Date | string | null
@@ -274,6 +287,7 @@ export type CommentCreateInput = {
 
 export type CommentUncheckedCreateInput = {
   id?: string
+  username: string
   userId: string
   body: string
   createdAt?: Date | string
@@ -285,6 +299,7 @@ export type CommentUncheckedCreateInput = {
 
 export type CommentUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
   body?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -296,6 +311,7 @@ export type CommentUpdateInput = {
 
 export type CommentUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   body?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -307,6 +323,7 @@ export type CommentUncheckedUpdateInput = {
 
 export type CommentCreateManyInput = {
   id?: string
+  username: string
   userId: string
   body: string
   createdAt?: Date | string
@@ -317,6 +334,7 @@ export type CommentCreateManyInput = {
 
 export type CommentUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
   body?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -324,6 +342,7 @@ export type CommentUpdateManyMutationInput = {
 
 export type CommentUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   body?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -349,6 +368,7 @@ export type CommentNullableScalarRelationFilter = {
 
 export type CommentCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  username?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   body?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -359,6 +379,7 @@ export type CommentCountOrderByAggregateInput = {
 
 export type CommentMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  username?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   body?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -369,6 +390,7 @@ export type CommentMaxOrderByAggregateInput = {
 
 export type CommentMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  username?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   body?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -525,6 +547,7 @@ export type CommentUncheckedUpdateManyWithoutParentCommentNestedInput = {
 
 export type CommentCreateWithoutParentPostInput = {
   id?: string
+  username: string
   body: string
   createdAt?: Date | string
   editedAt?: Date | string | null
@@ -535,6 +558,7 @@ export type CommentCreateWithoutParentPostInput = {
 
 export type CommentUncheckedCreateWithoutParentPostInput = {
   id?: string
+  username: string
   userId: string
   body: string
   createdAt?: Date | string
@@ -574,6 +598,7 @@ export type CommentScalarWhereInput = {
   OR?: Prisma.CommentScalarWhereInput[]
   NOT?: Prisma.CommentScalarWhereInput | Prisma.CommentScalarWhereInput[]
   id?: Prisma.StringFilter<"Comment"> | string
+  username?: Prisma.StringFilter<"Comment"> | string
   userId?: Prisma.StringFilter<"Comment"> | string
   body?: Prisma.StringFilter<"Comment"> | string
   createdAt?: Prisma.DateTimeFilter<"Comment"> | Date | string
@@ -584,6 +609,7 @@ export type CommentScalarWhereInput = {
 
 export type CommentCreateWithoutUserInput = {
   id?: string
+  username: string
   body: string
   createdAt?: Date | string
   editedAt?: Date | string | null
@@ -594,6 +620,7 @@ export type CommentCreateWithoutUserInput = {
 
 export type CommentUncheckedCreateWithoutUserInput = {
   id?: string
+  username: string
   body: string
   createdAt?: Date | string
   editedAt?: Date | string | null
@@ -630,6 +657,7 @@ export type CommentUpdateManyWithWhereWithoutUserInput = {
 
 export type CommentCreateWithoutParentCommentInput = {
   id?: string
+  username: string
   body: string
   createdAt?: Date | string
   editedAt?: Date | string | null
@@ -640,6 +668,7 @@ export type CommentCreateWithoutParentCommentInput = {
 
 export type CommentUncheckedCreateWithoutParentCommentInput = {
   id?: string
+  username: string
   userId: string
   body: string
   createdAt?: Date | string
@@ -660,6 +689,7 @@ export type CommentCreateManyParentCommentInputEnvelope = {
 
 export type CommentCreateWithoutCommentsInput = {
   id?: string
+  username: string
   body: string
   createdAt?: Date | string
   editedAt?: Date | string | null
@@ -670,6 +700,7 @@ export type CommentCreateWithoutCommentsInput = {
 
 export type CommentUncheckedCreateWithoutCommentsInput = {
   id?: string
+  username: string
   userId: string
   body: string
   createdAt?: Date | string
@@ -712,6 +743,7 @@ export type CommentUpdateToOneWithWhereWithoutCommentsInput = {
 
 export type CommentUpdateWithoutCommentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
   body?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -722,6 +754,7 @@ export type CommentUpdateWithoutCommentsInput = {
 
 export type CommentUncheckedUpdateWithoutCommentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   body?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -732,6 +765,7 @@ export type CommentUncheckedUpdateWithoutCommentsInput = {
 
 export type CommentCreateManyParentPostInput = {
   id?: string
+  username: string
   userId: string
   body: string
   createdAt?: Date | string
@@ -741,6 +775,7 @@ export type CommentCreateManyParentPostInput = {
 
 export type CommentUpdateWithoutParentPostInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
   body?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -751,6 +786,7 @@ export type CommentUpdateWithoutParentPostInput = {
 
 export type CommentUncheckedUpdateWithoutParentPostInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   body?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -761,6 +797,7 @@ export type CommentUncheckedUpdateWithoutParentPostInput = {
 
 export type CommentUncheckedUpdateManyWithoutParentPostInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   body?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -770,6 +807,7 @@ export type CommentUncheckedUpdateManyWithoutParentPostInput = {
 
 export type CommentCreateManyUserInput = {
   id?: string
+  username: string
   body: string
   createdAt?: Date | string
   editedAt?: Date | string | null
@@ -779,6 +817,7 @@ export type CommentCreateManyUserInput = {
 
 export type CommentUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
   body?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -789,6 +828,7 @@ export type CommentUpdateWithoutUserInput = {
 
 export type CommentUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
   body?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -799,6 +839,7 @@ export type CommentUncheckedUpdateWithoutUserInput = {
 
 export type CommentUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
   body?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -808,6 +849,7 @@ export type CommentUncheckedUpdateManyWithoutUserInput = {
 
 export type CommentCreateManyParentCommentInput = {
   id?: string
+  username: string
   userId: string
   body: string
   createdAt?: Date | string
@@ -817,6 +859,7 @@ export type CommentCreateManyParentCommentInput = {
 
 export type CommentUpdateWithoutParentCommentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
   body?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   editedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -827,6 +870,7 @@ export type CommentUpdateWithoutParentCommentInput = {
 
 export type CommentUncheckedUpdateWithoutParentCommentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   body?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -837,6 +881,7 @@ export type CommentUncheckedUpdateWithoutParentCommentInput = {
 
 export type CommentUncheckedUpdateManyWithoutParentCommentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   body?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -877,6 +922,7 @@ export type CommentCountOutputTypeCountCommentsArgs<ExtArgs extends runtime.Type
 
 export type CommentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  username?: boolean
   userId?: boolean
   body?: boolean
   createdAt?: boolean
@@ -892,6 +938,7 @@ export type CommentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
 
 export type CommentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  username?: boolean
   userId?: boolean
   body?: boolean
   createdAt?: boolean
@@ -905,6 +952,7 @@ export type CommentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
 
 export type CommentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  username?: boolean
   userId?: boolean
   body?: boolean
   createdAt?: boolean
@@ -918,6 +966,7 @@ export type CommentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
 
 export type CommentSelectScalar = {
   id?: boolean
+  username?: boolean
   userId?: boolean
   body?: boolean
   createdAt?: boolean
@@ -926,7 +975,7 @@ export type CommentSelectScalar = {
   parentCommentId?: boolean
 }
 
-export type CommentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "body" | "createdAt" | "editedAt" | "parentPostId" | "parentCommentId", ExtArgs["result"]["comment"]>
+export type CommentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "username" | "userId" | "body" | "createdAt" | "editedAt" | "parentPostId" | "parentCommentId", ExtArgs["result"]["comment"]>
 export type CommentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   comments?: boolean | Prisma.Comment$commentsArgs<ExtArgs>
@@ -955,6 +1004,7 @@ export type $CommentPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    username: string
     userId: string
     body: string
     createdAt: Date
@@ -1389,6 +1439,7 @@ export interface Prisma__CommentClient<T, Null = never, ExtArgs extends runtime.
  */
 export interface CommentFieldRefs {
   readonly id: Prisma.FieldRef<"Comment", 'String'>
+  readonly username: Prisma.FieldRef<"Comment", 'String'>
   readonly userId: Prisma.FieldRef<"Comment", 'String'>
   readonly body: Prisma.FieldRef<"Comment", 'String'>
   readonly createdAt: Prisma.FieldRef<"Comment", 'DateTime'>

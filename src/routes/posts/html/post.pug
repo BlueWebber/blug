@@ -9,7 +9,7 @@ block append head
 block append content
   div(id="emoji-picker-div")
     emoji-picker(id="emoji-picker")
-  div(id="post" data-id= post.id)
+  div(id="post" data-id= post.id comment-id= commentId)
     span(class="comment-count")
       =post.commentCount + " 💬"
     img(src= post.thumbnailUrl alt= post.imgAlt)
@@ -30,4 +30,16 @@ block append content
     hr
     h2
       | Comments
+    div(class="comment-input" id="main-comment-input")
+      textarea(id="main-comment-textarea" name="comment" maxlength="5000" autofocus)
+      div
+        button(type="submit" id="comment-form-submit")
+          | ➤
+        button(type="button" id="comment-form-delete")
+          | ✖
+    hr
+    if (jwtPayload)
+      div(id="comments-container" data-username= jwtPayload.username data-user-id= jwtPayload.sub)
+    else 
+      div(id="comments-container")
     canvas(id="gutter")
