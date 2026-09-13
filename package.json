@@ -8,7 +8,8 @@
   "main": "build/index.js",
   "scripts": {
     "buildAndRunWindows": "npx tsc && npx copyfiles -u 1 -e \"uploads\" \"src/**/*.html\" \"src/**/*.html\" \"*.env\" \"src/**/*.css\" \"src/**/*.pug\" \"src/**/*.png\" \"src/**/*.svg\" \"src/**/*.jpg\" build/src && node ./build/src/index.js",
-    "dbMigrate": "npx prisma migrate dev && npx prisma generate"
+    "dbMigrate": "npx prisma migrate dev && npx prisma generate",
+    "dbMigrateProd": "npx prisma migrate deploy && npx prisma generate"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.9.1",
@@ -43,5 +44,11 @@
     "tsx": "^4.23.12",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.67.0"
+  },
+  "allowScripts": {
+    "prisma@7.9.1": true,
+    "argon2@0.45.1": true,
+    "@prisma/engines@7.9.1": true,
+    "esbuild@0.28.2": true
   }
 }

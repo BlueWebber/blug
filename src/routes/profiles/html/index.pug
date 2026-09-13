@@ -22,16 +22,22 @@ block append content
         p(id="bio-text")
           =profile.bio
       else 
-        p(id="bio-text")
-          | Type your bio here.
+        if (isOwn)
+          p(id="bio-text")
+            | Type your bio here.
+        else
+          p(id="bio-text")
+            | This user has not set a bio yet.
       textarea(id="edit-bio-textarea" maxlength="255" autofocus)
           =profile.bio
       label
         | Max Length: 255
-      button(id="edit-bio" class="edit-button")
-        | ✎
-      button(id="cancel-bio" class="edit-button")
-        | ✖
-    div(id="actions")
-      button(id="delete-account") Delete Account
+      if (isOwn)
+        button(id="edit-bio" class="edit-button")
+          | ✎
+        button(id="cancel-bio" class="edit-button")
+          | ✖
+    if (isOwn)
+      div(id="actions")
+        button(id="delete-account") Delete Account
     canvas(id="gutter")

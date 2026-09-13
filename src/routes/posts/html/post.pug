@@ -17,7 +17,7 @@ block append content
     hr
     | !{post.body}
     hr
-    div(class="reactions" data-for= post.id data-disabled= loggedOut)
+    div(class=jwtPayload ? "reactions" : "reactions not-logged-in" data-for= post.id data-disabled= loggedOut)
       each reaction in post.reactions 
         if (reaction.isOwn) 
           span(class="own-reaction" data-reaction= reaction.emoji data-count = reaction.count data-for= post.id)
@@ -31,7 +31,7 @@ block append content
     h2
       | Comments
     div(class="comment-input" id="main-comment-input")
-      textarea(id="main-comment-textarea" name="comment" maxlength="5000" autofocus)
+      textarea(id="main-comment-textarea" name="comment" minlength="5" maxlength="5000" autofocus)
       div
         button(type="submit" id="comment-form-submit")
           | ➤
