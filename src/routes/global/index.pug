@@ -42,7 +42,7 @@ html(lang="en")
                     a(href="/login") Login
                 a(href="/contact") Contact
         img(id="background-image" src="/public/sapphire.png")
-        main
+        main(data-logged-in =(jwtPayload ? "true" : "false"))
             block content
         footer 
             | Made with 💗 by BlueWebber
