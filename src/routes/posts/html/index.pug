@@ -3,8 +3,8 @@ extends ../../global/index.pug
 block append head
   link(rel="stylesheet", href="/posts/css/shared.css")
   link(rel="stylesheet", href="/posts/css/index.css")
-  script(type="module" src="https://cdn.jsdelivr.net/npm/emoji-picker-element@^1/index.js")
-  script(defer type="module" src="/posts/js/index.js")
+  script(type="module", nonce=cspNonce, src="https://cdn.jsdelivr.net/npm/emoji-picker-element@^1/index.js")
+  script(defer, type="module", nonce=cspNonce, src="/posts/js/index.js")
 
 block append content
   div(id="emoji-picker-div")

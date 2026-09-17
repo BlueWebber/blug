@@ -75,6 +75,7 @@ type UserBase = {
 
 type UserType = UserBase & {
   email: string;
+  "g-recaptcha-response": string;
 };
 
 const userSchema = Joi.object<UserType>({
@@ -85,6 +86,10 @@ const userSchema = Joi.object<UserType>({
     .min(6)
     .max(254)
     .required(),
+  "g-recaptcha-response": Joi.string().trim().required().messages({
+    "string.empty": "Please complete the reCAPTCHA challenge.",
+    "any.required": "reCAPTCHA token is missing.",
+  }),
 });
 
 profilesRouter.post(
@@ -94,7 +99,27 @@ profilesRouter.post(
     if (res.locals.jwtPayload) {
       return res.redirect("/");
     }
+
     const { username, password, email }: UserType = res.locals.value;
+    const recaptchaToken = res.locals["g-recaptcha-response"];
+
+    try {
+      const verifyUrl = `https://google.com?secret=${res.locals.recaptcha.secretKey}&response=${recaptchaToken}`;
+      const response = await fetch(verifyUrl, { method: "POST" });
+      const data = await response.json();
+
+      if (!data.success) {
+        return res
+          .status(400)
+          .json({ message: "reCAPTCHA verification failed. Bot detected." });
+      }
+    } catch (error) {
+      console.error("reCAPTCHA Verification Error:", error);
+      return res
+        .status(500)
+        .json({ message: "Internal server error during verification." });
+    }
+
     const usernameInDb = await prisma.user.findUnique({
       where: {
         username,
