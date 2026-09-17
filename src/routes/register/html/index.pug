@@ -15,6 +15,6 @@ block append content
       input(name="confirm-password" type="password" placeholder="Confirm Password..." minlength="8" maxlength="128")
       button(id="submit" type="submit")
         | Register
-      div(class="g-recaptcha" data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI")
+      div(class="g-recaptcha" data-sitekey =captcha.siteKey)
       label(id="message" class="error")
   canvas(id="gutter")
