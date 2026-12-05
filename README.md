@@ -1,5 +1,7 @@
 # Blug
 
+[![CI](https://github.com/BlueWebber/blug/actions/workflows/ci.yml/badge.svg)](https://github.com/BlueWebber/blug/actions/workflows/ci.yml)
+
 A server-rendered blogging platform. One admin writes posts in Markdown and manages a media library. Readers can
 create accounts, comment in threads and react to posts with emoji.
 

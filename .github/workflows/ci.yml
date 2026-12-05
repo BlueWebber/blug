@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Type-check, build and test on both OSes, so path-handling differences
+  # show up. No database here: the DB-backed tests skip.
+  test:
+    name: test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # postinstall runs prisma generate
+      - run: npm ci
+
+      - run: npx tsc --noEmit
+
+      - run: npm run build
+
+      - run: npm test
+
+  # Service containers only run on Linux runners, and a service can't be
+  # switched on for one matrix entry only, so the database run is its own
+  # ubuntu job.
+  test-db:
+    name: test with Postgres (ubuntu-latest)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: blug
+          POSTGRES_PASSWORD: blug
+          POSTGRES_DB: blug
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U blug -d blug"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      # Throwaway credentials for the job's own container; not a secret.
+      DB_URL: postgresql://blug:blug@localhost:5432/blug
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # postinstall runs prisma generate
+      - run: npm ci
+
+      - run: npx prisma migrate deploy
+
+      - run: npm test

@@ -12,8 +12,9 @@ const { default: app } = await import("../app.ts");
 const { default: config } = await import("../express.config.ts");
 const { prisma } = await import("../db.ts");
 
-// None of these tests need a database: DB_URL points at a closed port (see
-// env.ts), and the one test that goes past reCAPTCHA stubs the Prisma calls.
+// None of these tests need a database: unless DB_URL is set, it points at a
+// closed port (see env.ts), and the one test that goes past reCAPTCHA stubs
+// the Prisma calls. DB-backed tests live in db.test.ts.
 
 const sign = (audience: "USER" | "ADMIN", opts: jwt.SignOptions = {}) =>
   jwt.sign({ username: "testuser1" }, process.env.JWT_SECRET as string, {
