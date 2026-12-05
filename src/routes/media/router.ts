@@ -5,7 +5,7 @@ import { enums } from '../../db.ts';
 import { imageUpload } from '../../middleware/media.ts';
 import config from '../../express.config.ts';
 import { readdir, unlink } from 'node:fs/promises';
-import { join as pathJoin } from "path";
+import { basename, dirname, resolve as resolvePath } from "path";
 
 const mediaRouter = Router();
 mediaRouter.use('/', expressStatic(config.uploads));
@@ -38,10 +38,31 @@ mediaRouter.post('/',
 mediaRouter.delete('/:title', 
   authJwt(OnDenied.Redirect, {audience: enums.Role.ADMIN}, "/admin"), 
   async (req, res) => {
-    let mediaTitle = req.params['title'] as string;
-    mediaTitle = mediaTitle.replace("..", "").replace("/", "").replace("\\", "");
-    const path = pathJoin(config.uploads, mediaTitle);
-    await unlink(path);
+    // Express has already decoded the param, so "..%2F..%2Fx" arrives as
+    // "../../x". Refuse anything that isn't a bare file name, then check the
+    // resolved path is still directly inside the uploads folder.
+    const mediaTitle = req.params['title'] as string;
+    const fileName = basename(mediaTitle);
+    const uploadsDir = resolvePath(config.uploads);
+    const path = resolvePath(uploadsDir, fileName);
+
+    if (
+      fileName !== mediaTitle ||
+      fileName === "." ||
+      fileName === ".." ||
+      dirname(path) !== uploadsDir
+    ) {
+      return res.status(400).json({ message: "Invalid media name" });
+    }
+
+    try {
+      await unlink(path);
+    } catch (err) {
+      if ((err as NodeJS.ErrnoException).code === "ENOENT") {
+        return res.status(404).json({ message: "Media Not Found" });
+      }
+      throw err;
+    }
     return res.status(204).end();
   }
 )
