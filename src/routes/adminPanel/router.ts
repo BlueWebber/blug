@@ -8,6 +8,7 @@ import  { createToken } from "../../utils/jwt.ts";
 import { validateJson } from '../../middleware/jsonValidator.ts';
 import { authJwt, OnDenied } from '../../middleware/auth.ts';
 import config from "../../express.config.ts";
+import { setAuthCookie } from "../../utils/authCookie.ts";
 
 const __dirname = import.meta.dirname;
 const html = pathJoin(__dirname, 'html');
@@ -40,7 +41,7 @@ adminRouter.post('/login', validateJson(userSchema, 401), async (req, res) => {
   const user = await prisma.user.findUnique({ where: {username: username}});
 
   if (user && await argon2.verify(user.passwordhash, password)) {
-    res.cookie(config.authCookieName, await createToken(user.id, user.role, config.authDuration));
+    setAuthCookie(res, await createToken(user.id, user.role, config.authDuration));
     return res.status(204).end();
   } 
 

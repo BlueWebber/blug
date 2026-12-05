@@ -8,6 +8,7 @@ import { prisma, enums } from "../../db.ts";
 import type { JwtPayload } from "jsonwebtoken";
 import { createToken } from "../../utils/jwt.ts";
 import config from "../../express.config.ts";
+import { clearAuthCookie, setAuthCookie } from "../../utils/authCookie.ts";
 
 const __dirname = import.meta.dirname;
 const html = pathJoin(__dirname, "html");
@@ -161,8 +162,8 @@ profilesRouter.post(
       },
     });
 
-    res.cookie(
-      config.authCookieName,
+    setAuthCookie(
+      res,
       await createToken(user.id, user.role, config.authDuration),
     );
     return res.redirect("/");
@@ -213,8 +214,8 @@ profilesRouter.post(
         .json({ message: "Incorrect Username or Password" });
     }
 
-    res.cookie(
-      config.authCookieName,
+    setAuthCookie(
+      res,
       await createToken(
         usernameInDb.id,
         usernameInDb.role,
@@ -229,7 +230,7 @@ profilesRouter.get(
   "/logout",
   authJwt(OnDenied.Redirect, {}, "/profiles/login"),
   (req, res) => {
-    res.cookie(config.authCookieName, "");
+    clearAuthCookie(res);
     res.redirect("/");
   },
 );

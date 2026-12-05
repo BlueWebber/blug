@@ -54,6 +54,15 @@ describe("OnDenied.Page renders the error page", () => {
     const body = await res.text();
     assert.match(body, /Error: 403/);
     assert.match(body, /Not Authorized to view this page!/);
+
+    // The bad cookie is cleared with the same flags it was set with.
+    const cleared = res.headers.get("set-cookie") ?? "";
+    assert.match(cleared, new RegExp(`^${config.authCookieName}=;`));
+    assert.match(cleared, /HttpOnly/);
+    assert.match(cleared, /Secure/);
+    assert.match(cleared, /SameSite=Lax/);
+    assert.match(cleared, /Path=\//);
+    assert.match(cleared, /Expires=Thu, 01 Jan 1970/);
   });
 
   test("the handler is never reached", () => {

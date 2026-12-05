@@ -3,6 +3,7 @@ import jwt from "jsonwebtoken";
 import { verifyToken } from "../utils/jwt.ts";
 import { join as pathJoin } from "path";
 import config from "../express.config.ts";
+import { clearAuthCookie } from "../utils/authCookie.ts";
 
 export enum OnDenied {
   Redirect,
@@ -73,7 +74,7 @@ export const authJwt =
       !payload ||
       !Object.keys(extras).every((key) => extras[key] === payload[key])
     ) {
-      res.cookie(config.authCookieName, "");
+      clearAuthCookie(res);
       return deny(res, onDenied, notAuthorized, redirectUrl);
     }
 
