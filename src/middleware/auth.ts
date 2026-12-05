@@ -12,6 +12,48 @@ export enum OnDenied {
 
 const errorDir = pathJoin(__dirname, "routes", "errorHandler");
 
+type Denial = {
+  status: 401 | 403;
+  message: string;
+  desc: string;
+};
+
+const notAuthenticated: Denial = {
+  status: 401,
+  message: "Not Authenticated",
+  desc: "Not Authenticated to view this page!",
+};
+
+const notAuthorized: Denial = {
+  status: 403,
+  message: "Not Authorized",
+  desc: "Not Authorized to view this page!",
+};
+
+// Every path through here ends the response. Anything that doesn't match a
+// more specific branch (e.g. Redirect with no redirectUrl) falls back to JSON.
+const deny = (
+  res: Response,
+  onDenied: OnDenied,
+  denial: Denial,
+  redirectUrl?: string,
+) => {
+  if (onDenied === OnDenied.Redirect && redirectUrl) {
+    return res.redirect(redirectUrl);
+  }
+
+  if (onDenied === OnDenied.Page) {
+    return res
+      .status(denial.status)
+      .render(pathJoin(errorDir, "html", "index.pug"), {
+        title: String(denial.status),
+        err: { code: String(denial.status), desc: denial.desc },
+      });
+  }
+
+  return res.status(denial.status).json({ message: denial.message });
+};
+
 export const authJwt =
   (
     onDenied: OnDenied,
@@ -20,18 +62,9 @@ export const authJwt =
     extras: Record<string, unknown> = {},
   ) =>
   (req: Request, res: Response, next: NextFunction) => {
-    const token = req.cookies[config.authCookieName];
-    if (!token) {
-      if (onDenied === OnDenied.Json) {
-        return res.status(401).json({ message: "Not Authenticated" });
-      } else if (onDenied === OnDenied.Page) {
-        return res.status(401).render(pathJoin(errorDir, "html", "index.pug"), {
-          title: "401",
-          err: { code: "401", desc: "Not Authenticated to view this page!" },
-        });
-      } else if (redirectUrl) {
-        return res.redirect(redirectUrl);
-      }
+    const token = req.cookies?.[config.authCookieName];
+    if (!token || typeof token !== "string") {
+      return deny(res, onDenied, notAuthenticated, redirectUrl);
     }
 
     const payload = verifyToken(token, opts);
@@ -41,17 +74,7 @@ export const authJwt =
       !Object.keys(extras).every((key) => extras[key] === payload[key])
     ) {
       res.cookie(config.authCookieName, "");
-
-      if (onDenied === OnDenied.Json) {
-        return res.status(403).json({ message: "Not Authorized" });
-      } else if (onDenied === OnDenied.Page) {
-        return res.status(403).render(pathJoin(errorDir, "html", "index.pug"), {
-          title: "403",
-          err: { code: "403", desc: "Not Authorized to view this page!" },
-        });
-      } else if (redirectUrl) {
-        return res.redirect(redirectUrl);
-      }
+      return deny(res, onDenied, notAuthorized, redirectUrl);
     }
 
     res.locals.jwtPayload = payload;

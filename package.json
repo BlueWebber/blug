@@ -9,7 +9,8 @@
   "scripts": {
     "buildAndRunWindows": "npx tsc && npx copyfiles -u 1 -e \"uploads\" \"src/**/*.html\" \"src/**/*.html\" \"*.env\" \"src/**/*.css\" \"src/**/*.pug\" \"src/**/*.png\" \"src/**/*.svg\" \"src/**/*.jpg\" build/src && node ./build/src/index.js",
     "dbMigrate": "npx prisma migrate dev && npx prisma generate",
-    "dbMigrateProd": "npx prisma migrate deploy && npx prisma generate"
+    "dbMigrateProd": "npx prisma migrate deploy && npx prisma generate",
+    "test": "node --import tsx --test \"src/tests/**/*.test.ts\""
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.9.1",
