@@ -101,23 +101,34 @@ profilesRouter.post(
     }
 
     const { username, password, email }: UserType = res.locals.value;
-    const recaptchaToken = res.locals["g-recaptcha-response"];
+    const recaptchaToken: string = res.locals.value["g-recaptcha-response"];
 
+    const verifyBody = new URLSearchParams({
+      secret: res.locals.captcha.siteSecret ?? "",
+      response: recaptchaToken,
+    });
+    if (req.ip) {
+      verifyBody.set("remoteip", req.ip);
+    }
+
+    let verification: { success?: boolean };
     try {
-      const verifyUrl = `https://google.com?secret=${res.locals.recaptcha.secretKey}&response=${recaptchaToken}`;
-      const response = await fetch(verifyUrl, { method: "POST" });
-      const data = await response.json();
-
-      if (!data.success) {
-        return res
-          .status(400)
-          .json({ message: "reCAPTCHA verification failed. Bot detected." });
-      }
+      const response = await fetch(
+        "https://www.google.com/recaptcha/api/siteverify",
+        { method: "POST", body: verifyBody },
+      );
+      verification = await response.json();
     } catch (error) {
       console.error("reCAPTCHA Verification Error:", error);
       return res
         .status(500)
         .json({ message: "Internal server error during verification." });
+    }
+
+    if (verification?.success !== true) {
+      return res
+        .status(400)
+        .json({ message: "reCAPTCHA verification failed. Bot detected." });
     }
 
     const usernameInDb = await prisma.user.findUnique({
