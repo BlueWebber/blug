@@ -7,6 +7,7 @@
   "type": "module",
   "main": "build/index.js",
   "scripts": {
+    "postinstall": "prisma generate",
     "buildAndRunWindows": "npx tsc && npx copyfiles -u 1 -e \"uploads\" \"src/**/*.html\" \"src/**/*.html\" \"*.env\" \"src/**/*.css\" \"src/**/*.pug\" \"src/**/*.png\" \"src/**/*.svg\" \"src/**/*.jpg\" build/src && node ./build/src/index.js",
     "dbMigrate": "npx prisma migrate dev && npx prisma generate",
     "dbMigrateProd": "npx prisma migrate deploy && npx prisma generate",

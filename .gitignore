@@ -5,3 +5,4 @@ build
 secrets
 /uploads
 .env
+src/generated/
