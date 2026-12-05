@@ -67,11 +67,15 @@ The setup scripts write a `.env` file and an `uploads/` folder at the project ro
 from their own location, so they work from any directory. From the project root:
 
 ```sh
-npx tsx src/setupScripts/createDbConnector.ts <db-user> <db-password> <host> <port> <db-name> <max-connections>
+npx tsx src/setupScripts/createDbConnector.ts <db-user> <host> <port> <db-name> <max-connections>
 npx tsx src/setupScripts/createJwtSecret.ts
 npx tsx src/setupScripts/createRecaptcha.ts <recaptcha-site-key> <recaptcha-secret-key>
 npx tsx src/setupScripts/createUploadsFolder.ts
 ```
+
+`createDbConnector.ts` asks for the database password twice, without echoing it, so it stays out of your shell
+history. You can pass it as a sixth argument instead, but then it ends up in your shell history. The user name,
+password and database name are URL-encoded in `DB_URL`, so characters like `@` or `:` are fine.
 
 The resulting `.env`:
 

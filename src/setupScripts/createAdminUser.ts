@@ -1,57 +1,16 @@
 // username - email - [password]
 // Without a password argument, the password is read from stdin with echo off,
 // so it doesn't end up in shell history.
-import { createInterface } from "node:readline";
-import { Writable } from "node:stream";
 import path from "path";
 import dotenv from "dotenv";
 import argon2 from "argon2";
 import Joi from "joi";
 import { projectRoot } from "./envHandler.ts";
+import { promptHidden } from "./promptHidden.ts";
 import {
   emailRule,
   passwordRule,
 } from "../utils/userValidation.ts";
-
-// Asks each question in turn. Lines come from readline's async iterator,
-// which buffers them, so piped input with several lines works too.
-const promptHidden = async (queries: string[]): Promise<string[]> => {
-  let muted = false;
-  // readline echoes typed characters through `output`; drop them while muted.
-  const output = new Writable({
-    write(chunk, encoding, callback) {
-      if (!muted) {
-        process.stdout.write(chunk, encoding);
-      }
-      callback();
-    },
-  });
-  const rl = createInterface({
-    input: process.stdin,
-    output,
-    terminal: Boolean(process.stdin.isTTY),
-  });
-  const lines = rl[Symbol.asyncIterator]();
-
-  const answers: string[] = [];
-  try {
-    for (const query of queries) {
-      process.stdout.write(query);
-      muted = true;
-      const line = await lines.next();
-      muted = false;
-      process.stdout.write("\n");
-      if (line.done) {
-        throw new Error("No password given on stdin");
-      }
-      answers.push(line.value);
-    }
-  } finally {
-    muted = false;
-    rl.close();
-  }
-  return answers;
-};
 
 const adminSchema = Joi.object({
   username: Joi.string().max(30).required(),
