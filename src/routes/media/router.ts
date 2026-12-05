@@ -7,6 +7,9 @@ import config from '../../express.config.ts';
 import { readdir, unlink } from 'node:fs/promises';
 import { basename, dirname, resolve as resolvePath } from "path";
 
+// No leading dot, no path separators.
+const safeMediaName = /^[A-Za-z0-9_-][A-Za-z0-9._-]*$/;
+
 const mediaRouter = Router();
 mediaRouter.use('/', expressStatic(config.uploads));
 
@@ -39,9 +42,16 @@ mediaRouter.delete('/:title',
   authJwt(OnDenied.Redirect, {audience: enums.Role.ADMIN}, "/admin"), 
   async (req, res) => {
     // Express has already decoded the param, so "..%2F..%2Fx" arrives as
-    // "../../x". Refuse anything that isn't a bare file name, then check the
-    // resolved path is still directly inside the uploads folder.
+    // "../../x". Only allow the characters our file names use (UUID names
+    // and legacy media-<timestamp>-<random>.<ext> names): this rejects "/" and
+    // backslash on every OS (on Linux a backslash is an ordinary filename
+    // character, so basename() alone lets it through). Then refuse
+    // anything that isn't a bare file name, and check the resolved path is
+    // still directly inside the uploads folder.
     const mediaTitle = req.params['title'] as string;
+    if (!safeMediaName.test(mediaTitle)) {
+      return res.status(400).json({ message: "Invalid media name" });
+    }
     const fileName = basename(mediaTitle);
     const uploadsDir = resolvePath(config.uploads);
     const path = resolvePath(uploadsDir, fileName);

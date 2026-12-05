@@ -292,6 +292,29 @@ describe("DELETE /media/:title", () => {
     });
   }
 
+  for (const name of [".hidden", "a%20b.png", "%3Cx%3E.png", "x%3A.png"]) {
+    test(`${name} is rejected by the name allowlist`, async () => {
+      const res = await request(app).delete(`/media/${name}`).set("Cookie", admin());
+      assert.equal(res.status, 400);
+    });
+  }
+
+  test("a legacy media-<timestamp>-<random>.<ext> name is deleted", async () => {
+    const legacy = "media-1724000000000-123456789.png";
+    await writeFile(pathJoin(uploadsDir, legacy), png);
+    const res = await request(app).delete(`/media/${legacy}`).set("Cookie", admin());
+    assert.equal(res.status, 204);
+    assert.equal(existsSync(pathJoin(uploadsDir, legacy)), false);
+  });
+
+  test("a <uuid>.<ext> name is deleted", async () => {
+    const name = "0b6f2c4e-8d1a-4f3b-9c2e-5a7d8e9f0a1b.webp";
+    await writeFile(pathJoin(uploadsDir, name), png);
+    const res = await request(app).delete(`/media/${name}`).set("Cookie", admin());
+    assert.equal(res.status, 204);
+    assert.equal(existsSync(pathJoin(uploadsDir, name)), false);
+  });
+
   test("a missing file returns 404", async () => {
     const res = await request(app).delete("/media/nope.png").set("Cookie", admin());
     assert.equal(res.status, 404);
