@@ -5,13 +5,15 @@
   "license": "ISC",
   "author": "BlueWebber",
   "type": "module",
-  "main": "build/index.js",
+  "main": "build/src/index.js",
   "scripts": {
     "postinstall": "prisma generate",
-    "buildAndRunWindows": "npx tsc && npx copyfiles -u 1 -e \"uploads\" \"src/**/*.html\" \"src/**/*.html\" \"*.env\" \"src/**/*.css\" \"src/**/*.pug\" \"src/**/*.png\" \"src/**/*.svg\" \"src/**/*.jpg\" build/src && node ./build/src/index.js",
+    "build": "tsc && copyfiles -u 1 \"src/**/*.pug\" \"src/**/*.css\" \"src/**/*.png\" \"src/**/*.svg\" \"src/**/*.jpg\" build/src",
+    "start": "node build/src/index.js",
+    "dev": "tsx watch src/index.ts",
+    "test": "node --import tsx --test \"src/tests/**/*.test.ts\"",
     "dbMigrate": "npx prisma migrate dev && npx prisma generate",
-    "dbMigrateProd": "npx prisma migrate deploy && npx prisma generate",
-    "test": "node --import tsx --test \"src/tests/**/*.test.ts\""
+    "dbMigrateProd": "npx prisma migrate deploy && npx prisma generate"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.9.1",

@@ -1,8 +1,13 @@
-import { join as pathJoin } from "path";
+import { basename, join as pathJoin } from "path";
 import ms from "ms";
 import type { Algorithm } from "jsonwebtoken";
 import type { RequestHandler } from "express";
 const __dirname = import.meta.dirname;
+// This file runs from src/ under tsx and from build/src/ once compiled.
+const projectRoot =
+  basename(pathJoin(__dirname, "..")) === "build"
+    ? pathJoin(__dirname, "..", "..")
+    : pathJoin(__dirname, "..");
 
 type Config = {
   port: number;
@@ -30,7 +35,7 @@ const config: Config = {
   authCookieName: "auth",
   authDuration: "1d",
   jwtAlgorithm: "HS256",
-  uploads: pathJoin(__dirname, "..", "..", "uploads"),
+  uploads: pathJoin(projectRoot, "uploads"),
   contentSecuritySrc: {
     "default-src": `'self'`,
     "script-src": [
