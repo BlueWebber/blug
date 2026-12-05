@@ -7,6 +7,11 @@ import { validateJson } from "../../middleware/jsonValidator.ts";
 import { prisma, enums } from "../../db.ts";
 import type { JwtPayload } from "jsonwebtoken";
 import { createToken } from "../../utils/jwt.ts";
+import {
+  emailRule,
+  passwordRule,
+  usernameRule,
+} from "../../utils/userValidation.ts";
 import config from "../../express.config.ts";
 import { clearAuthCookie, setAuthCookie } from "../../utils/authCookie.ts";
 
@@ -80,13 +85,9 @@ type UserType = UserBase & {
 };
 
 const userSchema = Joi.object<UserType>({
-  username: Joi.string().min(8).alphanum().max(30).required(),
-  password: Joi.string().min(8).max(128).required(),
-  email: Joi.string()
-    .email({ minDomainSegments: 2 })
-    .min(6)
-    .max(254)
-    .required(),
+  username: usernameRule.required(),
+  password: passwordRule.required(),
+  email: emailRule.required(),
   "g-recaptcha-response": Joi.string().trim().required().messages({
     "string.empty": "Please complete the reCAPTCHA challenge.",
     "any.required": "reCAPTCHA token is missing.",

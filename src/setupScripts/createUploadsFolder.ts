@@ -1,7 +1,8 @@
 import fs from 'fs';
 import path from 'path';
+import { projectRoot } from './envHandler.ts';
 
-const uploadsPath = path.resolve(process.cwd(), '..',  '..', 'uploads');
+const uploadsPath = path.join(projectRoot, 'uploads');
 
 if (!fs.existsSync(uploadsPath)) {
     fs.mkdirSync(uploadsPath);

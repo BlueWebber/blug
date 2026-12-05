@@ -1,8 +1,11 @@
 import fs from "fs";
 import path from "path";
 
+// src/setupScripts -> project root, wherever the script is run from.
+const projectRoot = path.resolve(import.meta.dirname, "..", "..");
+
 function setEnvValue(key: string, value: string) {
-  const envPath = path.resolve(process.cwd(), "..", "..", ".env");
+  const envPath = path.join(projectRoot, ".env");
   if (!fs.existsSync(envPath)) {
     fs.writeFileSync(envPath, "", "utf8");
     console.log("Created Env File");
@@ -23,4 +26,4 @@ function setEnvValue(key: string, value: string) {
   fs.writeFileSync(envPath, envContent.join("\n"), "utf8");
 }
 
-export { setEnvValue };
+export { setEnvValue, projectRoot };
