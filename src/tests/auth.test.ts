@@ -146,3 +146,28 @@ describe("authJwt fails closed", () => {
     );
   });
 });
+
+describe("verifyToken pins the algorithm", async () => {
+  const { verifyToken } = await import("../utils/jwt.ts");
+  const secret = process.env.JWT_SECRET as string;
+
+  test("accepts the configured algorithm", () => {
+    const token = jwt.sign({ a: 1 }, secret, { algorithm: config.jwtAlgorithm });
+    assert.equal(verifyToken(token)?.["a"], 1);
+  });
+
+  test("rejects another HMAC algorithm signed with the same secret", () => {
+    const token = jwt.sign({ a: 1 }, secret, { algorithm: "HS512" });
+    assert.equal(verifyToken(token), null);
+  });
+
+  test("callers can't widen the allowed algorithms", () => {
+    const token = jwt.sign({ a: 1 }, secret, { algorithm: "HS512" });
+    assert.equal(verifyToken(token, { algorithms: ["HS256", "HS512"] }), null);
+  });
+
+  test("rejects alg: none", () => {
+    const token = jwt.sign({ a: 1 }, null as never, { algorithm: "none" });
+    assert.equal(verifyToken(token), null);
+  });
+});

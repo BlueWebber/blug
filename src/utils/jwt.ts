@@ -19,7 +19,11 @@ export const createToken = async (subject: string, audience: enums.Role, expires
 
 export const verifyToken = (token: string, opts?: jwt.VerifyOptions): jwt.JwtPayload | null => {
     try {
-        return jwt.verify(token, process.env.JWT_SECRET as string, opts) as jwt.JwtPayload;
+        // algorithms goes last so a caller can't widen it.
+        return jwt.verify(token, process.env.JWT_SECRET as string, {
+            ...opts,
+            algorithms: [config.jwtAlgorithm],
+        }) as jwt.JwtPayload;
     } catch {
         return null;
     }
