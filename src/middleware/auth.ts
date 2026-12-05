@@ -10,7 +10,7 @@ export enum OnDenied {
   Page,
 }
 
-const errorDir = pathJoin(__dirname, "routes", "errorHandler");
+const errorDir = pathJoin(import.meta.dirname, "..", "routes", "errorHandler");
 
 type Denial = {
   status: 401 | 403;
