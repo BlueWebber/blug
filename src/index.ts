@@ -1,3 +1,5 @@
+// Load .env before any module reads process.env at import time (e.g. PORT).
+import "dotenv/config";
 import express from "express";
 import cookieParser from "cookie-parser";
 import generateNonce from "./middleware/nonce.ts";

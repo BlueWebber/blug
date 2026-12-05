@@ -25,7 +25,7 @@ type Config = {
 };
 
 const config: Config = {
-  port: 3000,
+  port: Number(process.env.PORT) || 3000,
   locals: {
     compileDebug: false,
     cache: true,
